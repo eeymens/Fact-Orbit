@@ -1,0 +1,18 @@
+{
+  "id": "004-gps-einstein",
+  "number": 4,
+  "theme": "physics",
+  "title": "Your GPS Only Works Because of Einstein",
+  "script": "Your phone's GPS only works because of Einstein. GPS satellites carry atomic clocks. Because they move fast, special relativity slows their clocks down. Because they're far from Earth's gravity, general relativity speeds them up. The net result is about thirty eight microseconds faster every day. Without correcting that, GPS positions would drift by around ten kilometers a day.",
+  "image_prompts": [
+    "GPS satellite orbiting above Earth with glowing signal waves",
+    "glowing atomic clock mechanism, futuristic blue light",
+    "curved spacetime grid around Earth with satellites orbiting"
+  ],
+  "description": "Relativity makes GPS satellite clocks tick faster, and engineers correct for it every day.",
+  "tags": [
+    "relativity",
+    "einstein",
+    "gps"
+  ]
+}

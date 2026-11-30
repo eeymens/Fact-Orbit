@@ -1,0 +1,18 @@
+{
+  "id": "006-tardigrades-space",
+  "number": 6,
+  "theme": "biology",
+  "title": "The Animal That Survived Space",
+  "script": "Some animals have survived the vacuum of space. In 2007, scientists sent tardigrades, tiny animals less than a millimeter long, into orbit on the FOTON M3 mission and exposed them directly to space. Many survived the vacuum, and a few even survived the harsh solar radiation. Their trick is drying out into a nearly lifeless state, then coming back to life with water.",
+  "image_prompts": [
+    "microscopic tardigrade water bear in soft glowing light, artistic",
+    "tiny capsule orbiting Earth above the atmosphere",
+    "drop of water on green moss, macro, soft bokeh"
+  ],
+  "description": "Tardigrades survived direct exposure to space on the FOTON-M3 mission in 2007.",
+  "tags": [
+    "tardigrade",
+    "animals",
+    "space"
+  ]
+}

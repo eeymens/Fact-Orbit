@@ -1,0 +1,17 @@
+{
+  "id": "001-venus-day",
+  "number": 1,
+  "theme": "space",
+  "title": "A Day on Venus Is Longer Than Its Year",
+  "script": "A day on Venus is longer than its year. Venus takes about 243 Earth days to spin once on its axis, but only about 225 days to orbit the Sun. And it spins backwards compared to most planets. So on Venus, the Sun rises in the west and sets in the east. Not that you'd see it through those thick clouds.",
+  "image_prompts": [
+    "planet Venus with thick swirling yellow clouds glowing in sunlight, dark space",
+    "surface of Venus under a thick orange hazy sky, volcanic plains",
+    "Venus slowly rotating in front of a distant bright sun, cosmic scale"
+  ],
+  "description": "Venus spins so slowly that its day lasts longer than its year.",
+  "tags": [
+    "venus",
+    "planets"
+  ]
+}

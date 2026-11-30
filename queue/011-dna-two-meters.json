@@ -1,0 +1,17 @@
+{
+  "id": "011-dna-two-meters",
+  "number": 11,
+  "theme": "biology",
+  "title": "Two Meters of DNA in Every Cell",
+  "script": "Most cells in your body hide about two meters of DNA. If you unwound the DNA from just one of your cells and laid it end to end, it would stretch about two meters. It fits inside a nucleus a few millionths of a meter wide by wrapping tightly around proteins, like thread on tiny spools. All together, your DNA could reach the Sun and back many times.",
+  "image_prompts": [
+    "glowing abstract double helix strands, soft blue and purple light",
+    "abstract tightly coiled glowing threads inside a sphere, dreamy",
+    "long glowing ribbon stretching into space toward a distant sun"
+  ],
+  "description": "The DNA in a single human cell is about two meters long when unwound.",
+  "tags": [
+    "dna",
+    "human body"
+  ]
+}

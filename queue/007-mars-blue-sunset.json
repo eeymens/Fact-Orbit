@@ -1,0 +1,17 @@
+{
+  "id": "007-mars-blue-sunset",
+  "number": 7,
+  "theme": "space",
+  "title": "Sunsets on Mars Are Blue",
+  "script": "On Mars, sunsets are blue. During the day, the Martian sky looks dusty and butterscotch colored. But at sunset, fine dust in the air scatters blue light forward, toward the direction of the Sun. So the glow around the setting Sun turns blue. NASA's rovers have photographed it. It's the exact opposite of Earth, where sunsets turn red.",
+  "image_prompts": [
+    "blue sunset glow over a dusty red Martian landscape, small distant sun",
+    "butterscotch colored hazy sky above rocky Mars desert",
+    "rover silhouette on Mars hill at twilight with blue sky glow"
+  ],
+  "description": "Dust in Mars' atmosphere makes its sunsets glow blue.",
+  "tags": [
+    "mars",
+    "nasa"
+  ]
+}

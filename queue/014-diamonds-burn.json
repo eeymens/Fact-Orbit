@@ -1,0 +1,17 @@
+{
+  "id": "014-diamonds-burn",
+  "number": 14,
+  "theme": "chemistry",
+  "title": "Diamonds Can Burn",
+  "script": "Diamonds can burn. A diamond is pure carbon, the same element as charcoal, just arranged in an incredibly strong crystal. Heat it to around seven to nine hundred degrees Celsius in air, and it reacts with oxygen and slowly burns into carbon dioxide. In pure oxygen, it glows brightly and can disappear completely. So diamonds aren't forever after all.",
+  "image_prompts": [
+    "sparkling diamond on black background, dramatic light",
+    "diamond glowing red hot in flames, macro",
+    "black charcoal and a shining diamond side by side, artistic lighting"
+  ],
+  "description": "Diamonds are pure carbon and can burn in oxygen at high temperatures.",
+  "tags": [
+    "diamond",
+    "carbon"
+  ]
+}

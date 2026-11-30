@@ -1,0 +1,17 @@
+{
+  "id": "010-lightning-hotter-than-sun",
+  "number": 10,
+  "theme": "physics",
+  "title": "Lightning Is Five Times Hotter Than the Sun",
+  "script": "A lightning bolt is about five times hotter than the surface of the Sun. In a fraction of a second, lightning heats the air around it to about thirty thousand degrees Celsius. The Sun's surface is around five and a half thousand degrees. That sudden heating makes the air expand explosively, and the shockwave it creates is what you hear as thunder.",
+  "image_prompts": [
+    "massive lightning bolt striking from dark storm clouds at night",
+    "glowing white hot plasma channel, extreme close up",
+    "storm clouds lit from within by lightning over a dark plain"
+  ],
+  "description": "Lightning heats air to around 30,000°C, about five times the Sun's surface temperature.",
+  "tags": [
+    "lightning",
+    "weather"
+  ]
+}

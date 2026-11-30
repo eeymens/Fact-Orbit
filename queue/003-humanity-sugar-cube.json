@@ -1,0 +1,17 @@
+{
+  "id": "003-humanity-sugar-cube",
+  "number": 3,
+  "theme": "physics",
+  "title": "All of Humanity Could Fit in a Sugar Cube",
+  "script": "All eight billion humans could fit inside a sugar cube. Atoms are almost entirely empty space. If an atom were the size of a stadium, its nucleus would be like a marble in the middle. Squeeze out all that empty space from every person on Earth, and what's left would fit in a sugar cube. It would just weigh hundreds of millions of tons.",
+  "image_prompts": [
+    "glowing atom with tiny bright nucleus and vast empty space, electron cloud",
+    "single sugar cube glowing with intense energy on a dark table",
+    "huge empty stadium at night with a single glowing marble at the center"
+  ],
+  "description": "Atoms are mostly empty space, so humanity's matter could be compressed into a sugar cube.",
+  "tags": [
+    "atoms",
+    "quantum"
+  ]
+}

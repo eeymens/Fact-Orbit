@@ -1,0 +1,7 @@
+kokoro>=0.9.4
+soundfile
+numpy
+requests
+pillow
+google-api-python-client>=2.100
+google-auth>=2.20

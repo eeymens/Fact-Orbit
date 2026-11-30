@@ -1,0 +1,18 @@
+{
+  "id": "013-helium-sun-first",
+  "number": 13,
+  "theme": "chemistry",
+  "title": "Helium Was Found on the Sun First",
+  "script": "Helium was discovered on the Sun before it was found on Earth. During a solar eclipse in 1868, astronomers studying sunlight saw a bright yellow line in its spectrum that matched no known element. It was named after Helios, the Greek god of the Sun. Scientists only found helium on Earth in 1895, even though it's the second most common element in the universe.",
+  "image_prompts": [
+    "total solar eclipse with glowing corona, dark sky",
+    "rainbow light spectrum with a bright yellow line, dark background",
+    "glowing balloons floating against a starry sky"
+  ],
+  "description": "Helium was first detected in the Sun's spectrum in 1868, decades before it was found on Earth.",
+  "tags": [
+    "helium",
+    "elements",
+    "history of science"
+  ]
+}

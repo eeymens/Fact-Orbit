@@ -1,0 +1,17 @@
+{
+  "id": "008-olympus-mons",
+  "number": 8,
+  "theme": "space",
+  "title": "A Volcano Two and a Half Times Taller Than Everest",
+  "script": "The tallest volcano in the solar system is on Mars. Olympus Mons is about twenty two kilometers tall. That's around two and a half times the height of Mount Everest. It's also about six hundred kilometers wide. Its slopes are so gentle and so wide that if you stood on it, the summit would be hidden beyond the horizon.",
+  "image_prompts": [
+    "enormous shield volcano on Mars seen from orbit, huge caldera",
+    "gentle red rocky slope stretching to the horizon on Mars",
+    "towering Martian volcano rising above thin clouds, dramatic scale"
+  ],
+  "description": "Olympus Mons on Mars is the tallest volcano in the solar system.",
+  "tags": [
+    "mars",
+    "volcano"
+  ]
+}

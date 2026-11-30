@@ -1,0 +1,17 @@
+{
+  "id": "012-banana-berry",
+  "number": 12,
+  "theme": "biology",
+  "title": "Bananas Are Berries but Strawberries Aren't",
+  "script": "Botanically, a banana is a berry, but a strawberry isn't. To botanists, a berry grows from a single flower with one ovary and has its seeds inside the flesh. Bananas, grapes, tomatoes and even avocados qualify. Strawberries don't. Those little dots on the outside are actually tiny separate fruits, each holding its own seed.",
+  "image_prompts": [
+    "bunch of bananas in warm cinematic light, dark background",
+    "macro of strawberry surface with tiny seeds, soft bokeh",
+    "tomatoes grapes and avocado arranged artistically, dramatic light"
+  ],
+  "description": "By the botanical definition, bananas are berries and strawberries are not.",
+  "tags": [
+    "botany",
+    "fruit"
+  ]
+}

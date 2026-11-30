@@ -1,0 +1,17 @@
+{
+  "id": "002-neutron-star-teaspoon",
+  "number": 2,
+  "theme": "space",
+  "title": "A Teaspoon That Weighs Billions of Tons",
+  "script": "A teaspoon of neutron star would weigh billions of tons. When a giant star dies, its core can collapse, squeezing more mass than our Sun into a ball only about twenty kilometers wide. That's the size of a city. The pressure is so extreme that protons and electrons merge into neutrons. The result is matter as dense as an atomic nucleus.",
+  "image_prompts": [
+    "supernova explosion with brilliant shockwave, glowing gas clouds",
+    "small intensely glowing neutron star with blue light beams, magnetic field lines",
+    "tiny glowing sphere of extremely dense matter on a silver spoon, dark cosmic background"
+  ],
+  "description": "Neutron stars are so dense that a teaspoon of their matter would weigh billions of tons.",
+  "tags": [
+    "neutron star",
+    "stars"
+  ]
+}

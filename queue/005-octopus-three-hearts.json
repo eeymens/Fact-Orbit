@@ -1,0 +1,18 @@
+{
+  "id": "005-octopus-three-hearts",
+  "number": 5,
+  "theme": "biology",
+  "title": "Three Hearts and Blue Blood",
+  "script": "An octopus has three hearts and blue blood. Two hearts pump blood through the gills, and the third pumps it to the rest of the body. Its blood carries oxygen with a copper based molecule called hemocyanin, which makes it blue. And here's the strange part: the main heart stops beating when the octopus swims. That's one reason octopuses prefer to crawl.",
+  "image_prompts": [
+    "octopus gliding through deep blue ocean water, soft light rays",
+    "close up of octopus skin and tentacles, abstract textures",
+    "glowing blue liquid flowing in abstract organic shapes"
+  ],
+  "description": "Octopuses have three hearts and copper-based blue blood.",
+  "tags": [
+    "octopus",
+    "animals",
+    "ocean"
+  ]
+}

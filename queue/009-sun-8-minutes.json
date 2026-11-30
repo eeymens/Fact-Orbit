@@ -1,0 +1,17 @@
+{
+  "id": "009-sun-8-minutes",
+  "number": 9,
+  "theme": "physics",
+  "title": "You Have Never Seen the Sun as It Is Now",
+  "script": "You have never seen the Sun as it is right now. Sunlight takes about eight minutes and twenty seconds to travel a hundred and fifty million kilometers to Earth. So the Sun you see is always eight minutes old. If it suddenly vanished, you'd keep seeing it for those eight minutes, and Earth would keep orbiting too, because gravity also travels at the speed of light.",
+  "image_prompts": [
+    "beams of sunlight traveling through space toward a small blue Earth",
+    "the Sun glowing with solar flares, close up",
+    "Earth orbiting the Sun along a glowing path, cosmic scale"
+  ],
+  "description": "Sunlight takes about 8 minutes 20 seconds to reach Earth.",
+  "tags": [
+    "sun",
+    "light"
+  ]
+}
