@@ -97,9 +97,11 @@ def run(key=None):
     for url in topic["sources"]:
         if not episode.trusted(url):
             raise SystemExit(f"Not a trusted source: {url}")
-        r = requests.get(url, headers=verify.UA, timeout=40)
-        if r.status_code == 200:
-            pages[url] = verify.plain(r.text)
+        text, note = verify.fetch(url)
+        if text:
+            pages[url] = text
+        else:
+            print(f"  skipped {url}: {note}")
     if not pages:
         raise SystemExit("None of the sources opened")
     print(f"Topic: {topic['id']} ({len(pages)} source pages)")
