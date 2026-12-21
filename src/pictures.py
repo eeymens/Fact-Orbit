@@ -48,14 +48,14 @@ def nasa(nasa_id, out):
     return who, f"Photo: {who}, https://images.nasa.gov/details/{nasa_id}"
 
 
-def ai(prompt, seed, out):
+def ai(prompt, out):
     """FLUX.1 schnell on Cloudflare Workers AI, free daily allowance."""
     if not (config.CF_ACCOUNT_ID and config.CF_API_TOKEN):
         raise RuntimeError("CF_ACCOUNT_ID / CF_API_TOKEN missing")
     url = f"https://api.cloudflare.com/client/v4/accounts/{config.CF_ACCOUNT_ID}/ai/run/{config.CF_IMAGE_MODEL}"
     last = ""
     for n in range(4):
-        r = requests.post(url, json={"prompt": prompt + ", vertical composition, no text, no letters, no watermark", "steps": 6, "seed": seed},
+        r = requests.post(url, json={"prompt": prompt + ", vertical composition, no text, no letters, no watermark", "steps": 6},
                           headers={"Authorization": f"Bearer {config.CF_API_TOKEN}"}, timeout=120)
         img = (r.json().get("result") or {}).get("image") if r.status_code == 200 else None
         if img:
@@ -70,7 +70,7 @@ def prepare(ep):
     """Downloads what the scenes ask for. Returns a copy of the episode with file paths and credits."""
     ep = copy.deepcopy(ep)
     credits = []
-    for i, sc in enumerate(ep["scenes"]):
+    for sc in ep["scenes"]:
         p = sc.setdefault("params", {})
         key = p.get("nasa_id") or p.get("ai_prompt")
         if not key:
@@ -80,7 +80,7 @@ def prepare(ep):
         path = folder / (hashlib.sha1(key.encode()).hexdigest()[:14] + ".img")
         note = path.with_suffix(".txt")
         if not (path.exists() and note.exists()):
-            who, credit = nasa(p["nasa_id"], path) if p.get("nasa_id") else ai(p["ai_prompt"], ep["number"] * 10 + i, path)
+            who, credit = nasa(p["nasa_id"], path) if p.get("nasa_id") else ai(p["ai_prompt"], path)
             note.write_text(f"{who}\n{credit}", encoding="utf-8")
         p["credit"], line = note.read_text(encoding="utf-8").split("\n", 1)
         p["file"] = str(path)

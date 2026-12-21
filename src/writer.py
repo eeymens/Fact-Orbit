@@ -68,6 +68,10 @@ def faults(ep, pages):
     loose = numbers(json.dumps([[s["say"], s.get("params", {})] for s in ep["scenes"]])) - numbers(alltext)
     if loose:
         bad.append(f"numbers that are not in the sources: {', '.join(sorted(loose))}")
+    if any(not re.search(r"[.!?]$", s["say"].strip()) for s in ep["scenes"]):
+        bad.append("end every spoken sentence with . ! or ?")
+    if len(ep["title"].split()) < 4:
+        bad.append("the title must state the surprise in at least 4 words")
     if len({s["visual"] for s in ep["scenes"]}) < 3:
         bad.append("use at least 3 different visuals")
     return bad

@@ -36,7 +36,7 @@ class SecretWhitespace(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as d, mock.patch.object(requests.Session, "send", fake_send):
             out = Path(d) / "x.jpg"
-            pictures.ai("planet", 1, out)
+            pictures.ai("planet", out)
             self.assertEqual(out.read_bytes(), b"img")
         self.assertEqual(sent[0].headers["Authorization"], "Bearer value-CF_API_TOKEN")
         self.assertIn("/accounts/value-CF_ACCOUNT_ID/", sent[0].url)
