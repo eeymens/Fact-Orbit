@@ -28,6 +28,8 @@ GitHub'da: **Actions → Preview** aynı videoları bulutta üretir, çalışman
 ## Neden günde 2 video otomatik değil?
 YouTube, 16 Temmuz 2026'da netleştirdiği [para kazanma kuralında](https://support.google.com/youtube/answer/1311392) şunları para kazanamaz sayıyor: görsel geçişleri, şablon hikâyeler ve seri üretim izlenimi veren yapay zekâ içeriği. Bu kanalın ilk tasarımı (3 yapay zekâ görseli + yakınlaştırma) tam olarak buydu. Şimdiki kurallar riski azaltır, sıfırlamaz: kararı kanala bakan kişi verir. Az ve özenli video, çok ve benzer videodan güvenli.
 
+**Taslak metnine güvenme.** Ücretsiz model denemede sayıları doğru kopyaladı ama bir çay kaşığının ağırlığını bütün yıldıza yazdı. Alıntı kontrolü bunu yakalayamaz, metni okuyan biri yakalar.
+
 Bir taslağı videoya çevirmek için ona **kendi konusunu anlatan en az bir sahne** çiz (`src/scenes/`). `generic.py` içindekiler yardımcı parçalardır.
 
 ## Lisanslar

@@ -338,6 +338,8 @@ class Kit:
         if scale <= 0 or a <= 0:
             return
         w = self.width(s, size, f)
+        if w + size > 920:
+            size, w = size * 920 / (w + size), w * 920 / (w + size)
         self.c.save()
         self.c.translate(x, y)
         self.c.rotate(rot)
