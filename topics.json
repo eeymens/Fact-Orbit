@@ -1,0 +1,17 @@
+{
+  "about": "Topic bank. 'writer' and the weekly batch take the next idea for the day's theme. Move an idea out when its video is in queue/ or done/.",
+  "topics": [
+    {"id": "neutron-star-teaspoon", "theme": "space", "idea": "A teaspoon of neutron star weighs billions of tons, and the star is only as wide as a city", "sources": ["https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html", "https://science.nasa.gov/universe/stories/quick-reads/whats-inside-a-dead-star/"]},
+    {"id": "olympus-mons", "theme": "space", "idea": "The tallest volcano we know is on Mars and is so wide you could not see its edge", "sources": ["https://science.nasa.gov/photojournal/pj-olympus-mons-26/", "https://core2.gsfc.nasa.gov/research/volc/olympus.html"]},
+    {"id": "sunlight-age", "theme": "space", "idea": "Sunlight reaches you in 8 minutes but its energy left the core long, long ago", "sources": ["https://spdf.gsfc.nasa.gov/pub/documents/old/websites/sunearthday.nasa.gov/2007/locations/ttt_sunlight.php"]},
+    {"id": "gps-einstein", "theme": "physics", "idea": "Your phone's map would drift by kilometres a day without Einstein", "sources": ["https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html"]},
+    {"id": "tardigrade-space", "theme": "biology", "idea": "An animal under a millimetre long survived open space", "sources": ["https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space"]},
+    {"id": "dna-two-metres", "theme": "biology", "idea": "Two metres of DNA fold into a nucleus you cannot see", "sources": ["https://www.ncbi.nlm.nih.gov/sites/books/NBK26834/"]},
+    {"id": "banana-berry", "theme": "biology", "idea": "Bananas are berries, strawberries are not", "sources": ["https://www.lsop.colostate.edu/?p=4277"]},
+    {"id": "helium-sun-first", "theme": "chemistry", "idea": "Helium was found on the Sun decades before anyone found it on Earth", "sources": ["https://www.aps.org/apsnews/2014/08/discovery-of-helium-1868", "https://www.smithsonianmag.com/history/how-scientists-discovered-helium-first-alien-element-1868-180970057/"]},
+    {"id": "diamonds-burn", "theme": "chemistry", "idea": "Diamonds can burn, and they leave almost nothing behind", "sources": ["https://wtamu.edu/~cbaird/sq/2014/03/27/can-you-light-diamond-on-fire/"]}
+  ],
+  "dropped": [
+    {"id": "humanity-sugar-cube", "why": "The 'atoms are empty space' picture it rests on is a popular oversimplification, so it would draw fair corrections in the comments"}
+  ]
+}

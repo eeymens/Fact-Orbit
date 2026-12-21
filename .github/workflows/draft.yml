@@ -1,0 +1,38 @@
+name: Draft
+
+# Lets a free text model write a draft from the topic bank. The draft is an artifact to read, nothing more.
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Topic id from topics.json (empty: today's theme)"
+        default: ""
+  pull_request:
+    paths: ["src/writer.py", ".github/workflows/draft.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      TOPIC: ${{ inputs.topic }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - run: python -m src.main draft "$TOPIC"
+      - name: Render the draft
+        run: for f in drafts/*.json; do python -m src.main render "$(basename "$f" .json)"; done
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: draft
+          path: |
+            drafts/*.json
+            work/*/final.mp4
+            work/*/sheet.jpg
+          retention-days: 14

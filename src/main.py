@@ -1,76 +1,116 @@
-"""Takes the next job from queue/, makes the video, uploads it, moves the job to done/."""
+"""Command line.
+
+  python -m src.main check               every rule for every queued episode
+  python -m src.main verify  [id]        open the sources and look for the quoted words
+  python -m src.main render  [id|all]    make the video, never uploads
+  python -m src.main draft   [topic-id]  machine-written draft into drafts/, never posted
+  python -m src.main post                verify + render + upload the next approved episode (off by default)
+"""
 import json
 import shutil
 import sys
 from datetime import datetime, timezone
 
-from . import config, images, render, subs, tts
+from . import config, episode
 
 
-def next_job():
-    jobs = sorted(config.QUEUE_DIR.glob("*.json"))
-    return jobs[0] if jobs else None
+def queued(key=None):
+    paths = sorted(config.QUEUE_DIR.glob("*.json")) + sorted(config.DRAFT_DIR.glob("*.json"))
+    if key and key != "all":
+        paths = [p for p in paths if p.name.startswith(key)]
+        if not paths:
+            raise SystemExit(f"No episode starts with '{key}'")
+    elif key is None:
+        paths = paths[:1]
+    return [p for p in paths if p.parent == config.QUEUE_DIR or (key and key != "all")]
 
 
-def build_title(job: dict) -> str:
-    return f"{job['title']} #shorts"
+def cmd_check(_=None):
+    done, bad = episode.everything(), 0
+    for p in sorted(config.QUEUE_DIR.glob("*.json")):
+        probs = episode.problems(episode.load(p), done)
+        bad += len(probs)
+        print(("OK   " if not probs else "FAIL ") + p.name, *(f"\n     - {x}" for x in probs))
+    return 1 if bad else 0
 
 
-def build_description(job: dict) -> str:
-    theme_tags = " ".join(f"#{t}" for t in config.THEME_TAGS.get(job["theme"], ["science"]))
-    return (
-        f"{job.get('description', job['title'])}\n\n"
-        f"{config.CHANNEL_NAME} — Fact #{job['number']}. Two science facts every day.\n\n"
-        f"Visuals and narration are AI-generated. Facts are checked before publishing.\n\n"
-        f"#shorts #science #facts {theme_tags}"
-    )
+def _verify(ep):
+    from . import verify
+    res = verify.check(ep)
+    for ok, text, info in res:
+        print(f"  {'found  ' if ok else 'MISSING'} {text}\n          {info}")
+    return all(ok for ok, _, _ in res)
 
 
-def main() -> int:
-    path = next_job()
-    if path is None:
-        print("Queue is empty — nothing to post.")
-        return 0
+def cmd_verify(key="all"):
+    ok = True
+    for p in queued(key):
+        print(p.name)
+        ok &= _verify(episode.load(p))
+    return 0 if ok else 1
 
-    job = json.loads(path.read_text(encoding="utf-8"))
-    print(f"Job: {path.name} — {job['title']}")
 
-    work = config.WORK_DIR / job["id"]
-    if work.exists():
-        shutil.rmtree(work)
+def make(ep):
+    from . import pictures, render, tts
+    work = config.WORK_DIR / ep["id"]
+    shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
+    ep = pictures.prepare(ep)
+    voice, spans, words = tts.narrate(ep)
+    print(f"{ep['id']}: {spans[-1][1]:.1f}s, {len(words)} words, {len(spans)} scenes")
+    if spans[-1][1] > 59:
+        raise SystemExit("Over 59 seconds")
+    video = render.render(ep, voice, spans, words, work)
+    render.sheet(ep, spans, words, work / "sheet.jpg")
+    (work / "timing.json").write_text(json.dumps({"spans": spans, "words": words}, indent=1))
+    print(f"  {video}")
+    return video
 
-    duration, words = tts.synthesize(job["script"], work / "voice.wav")
-    print(f"Voice: {duration:.1f}s, {len(words)} words")
 
-    imgs = []
-    for i, prompt in enumerate(job["image_prompts"]):
-        imgs.append(images.generate(prompt, job["theme"], work / f"img_{i}.jpg", seed=job["number"] * 10 + i))
-    print(f"Images: {len(imgs)}")
-
-    ass = subs.build(words, duration, job["number"], work / "captions.ass")
-    video = render.render(imgs, work / "voice.wav", ass, duration, work / "final.mp4")
-    print(f"Rendered: {video}")
-
-    if config.DRY_RUN or config.FAKE:
-        print("DRY RUN — not uploading, queue unchanged.")
-        return 0
-
-    tags = ["science", "facts", "shorts"] + config.THEME_TAGS.get(job["theme"], []) + job.get("tags", [])
-    vid = youtube_upload(video, job, tags)
-    print(f"Uploaded: https://youtube.com/shorts/{vid}")
-
-    job["youtube_id"] = vid
-    job["posted_at"] = datetime.now(timezone.utc).isoformat()
-    (config.DONE_DIR / path.name).write_text(json.dumps(job, indent=2, ensure_ascii=False), encoding="utf-8")
-    path.unlink()
+def cmd_render(key=None):
+    for p in queued(key):
+        ep = episode.load(p)
+        probs = episode.problems(ep, episode.everything()) if p.parent == config.QUEUE_DIR else []
+        if probs:
+            raise SystemExit(f"{p.name}: " + "; ".join(probs))
+        make(ep)
     return 0
 
 
-def youtube_upload(video, job, tags):
-    from . import youtube  # imported lazily so FAKE mode needs no Google libs
-    return youtube.upload(video, build_title(job), build_description(job), list(dict.fromkeys(tags)))
+def cmd_post(_=None):
+    from . import youtube
+    for p in sorted(config.QUEUE_DIR.glob("*.json")):
+        ep = episode.load(p)
+        if ep.get("approved") is True:
+            break
+    else:
+        print("Nothing approved in the queue. Nothing posted.")
+        return 0
+    youtube.guard(ep)                      # before spending minutes on a render
+    probs = episode.problems(ep, episode.everything())
+    if probs or not _verify(ep):
+        raise SystemExit(f"{p.name} failed its checks, not posting. {probs}")
+    video = make(ep)
+    vid = youtube.upload(video, ep)
+    print(f"Uploaded as {config.YT_PRIVACY}: https://youtube.com/shorts/{vid}")
+    ep.update(youtube_id=vid, posted_at=datetime.now(timezone.utc).isoformat(), privacy=config.YT_PRIVACY)
+    (config.DONE_DIR / p.name).write_text(json.dumps(ep, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    p.unlink()
+    return 0
+
+
+def cmd_draft(key=None):
+    from . import writer
+    return writer.run(key)
+
+
+def main(argv):
+    cmd = {"check": cmd_check, "verify": cmd_verify, "render": cmd_render, "draft": cmd_draft, "post": cmd_post}
+    if not argv or argv[0] not in cmd:
+        print(__doc__)
+        return 2
+    return cmd[argv[0]](*argv[1:2])
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

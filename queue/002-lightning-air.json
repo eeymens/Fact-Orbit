@@ -1,0 +1,42 @@
+{
+  "id": "002-lightning-air",
+  "number": 2,
+  "theme": "physics",
+  "format": "scale-climb",
+  "title": "Lightning isn't hot. The air is.",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "look": {"font": "Anton-Regular", "display": "Anton-Regular", "case": "upper",
+           "bg": "#0A0718", "ink": "#F4F1FF", "accent": "#C6FF3D", "accent2": "#9B7BFF", "dim": "#5A5080",
+           "size": 124, "cut": "flash"},
+  "music": {"mood": "tense", "seed": 23},
+  "scenes": [
+    {"say": "This flash is five times hotter than the surface of the Sun.",
+     "visual": "bolt_hook"},
+    {"say": "Lava? About 1,200 degrees Celsius. The Sun's surface? 5,500. The air in a lightning bolt? Nearly 28,000.",
+     "visual": "bolt_climb", "hold": 0.8},
+    {"say": "But lightning itself has no temperature. It's moving charge. Air is terrible at letting it through, so the air is what heats up.",
+     "visual": "bolt_air"},
+    {"say": "That air expands in an instant, then snaps back. That's thunder.",
+     "visual": "bolt_thunder", "hold": 0.3},
+    {"say": "Count the seconds from flash to boom and divide by three. That's how many kilometers away it hit. If you can hear it, get indoors.",
+     "visual": "bolt_count", "hold": 0.5}
+  ],
+  "claims": [
+    {"text": "Lightning heats air to about 50,000 °F (27,760 °C), about five times the Sun's surface",
+     "url": "https://www.weather.gov/safety/lightning-temperature", "publisher": "US National Weather Service", "quote": "50,000 degrees Fahrenheit"},
+    {"text": "Lightning has no temperature; resistance heats what it passes through",
+     "url": "https://www.weather.gov/safety/lightning-temperature", "publisher": "US National Weather Service", "quote": "does not have a temperature"},
+    {"text": "Air heats, expands, then contracts, which makes thunder",
+     "url": "https://www.weather.gov/safety/lightning-science-thunder", "publisher": "US National Weather Service", "quote": "expands and then contracts"},
+    {"text": "Five seconds per mile, so about three seconds per kilometre",
+     "url": "https://www.weather.gov/safety/lightning-science-thunder", "publisher": "US National Weather Service", "quote": "divide by 5"},
+    {"text": "The Sun's surface is about 5,500 °C",
+     "url": "https://science.nasa.gov/sun/facts/", "publisher": "NASA Science", "quote": "5,500"},
+    {"text": "Basaltic lava erupts at up to about 1,200 °C",
+     "url": "https://www.usgs.gov/faqs/how-hot-a-hawaiian-volcano", "publisher": "USGS", "quote": "about 1,170 degrees Celsius"}
+  ],
+  "description": "Lightning is moving charge. The air it forces its way through is what reaches about 27,760 °C (50,000 °F).",
+  "tags": ["lightning", "thunder", "weather"],
+  "approved": false
+}
