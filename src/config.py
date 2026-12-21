@@ -2,6 +2,12 @@
 import os
 from pathlib import Path
 
+
+def _secret(name: str) -> str:
+    """Pasted GitHub Secrets often end with a newline, which breaks HTTP headers."""
+    return os.getenv(name, "").strip()
+
+
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE_DIR = ROOT / "queue"
 DONE_DIR = ROOT / "done"
@@ -19,14 +25,14 @@ VOICE = os.getenv("VOICE", "af_heart")
 SPEECH_SPEED = float(os.getenv("SPEECH_SPEED", "1.05"))
 
 # Images (Cloudflare Workers AI)
-CF_ACCOUNT_ID = os.getenv("CF_ACCOUNT_ID", "")
-CF_API_TOKEN = os.getenv("CF_API_TOKEN", "")
+CF_ACCOUNT_ID = _secret("CF_ACCOUNT_ID")
+CF_API_TOKEN = _secret("CF_API_TOKEN")
 CF_MODEL = os.getenv("CF_MODEL", "@cf/black-forest-labs/flux-1-schnell")
 
 # YouTube
-YT_CLIENT_ID = os.getenv("YT_CLIENT_ID", "")
-YT_CLIENT_SECRET = os.getenv("YT_CLIENT_SECRET", "")
-YT_REFRESH_TOKEN = os.getenv("YT_REFRESH_TOKEN", "")
+YT_CLIENT_ID = _secret("YT_CLIENT_ID")
+YT_CLIENT_SECRET = _secret("YT_CLIENT_SECRET")
+YT_REFRESH_TOKEN = _secret("YT_REFRESH_TOKEN")
 YT_PRIVACY = os.getenv("YT_PRIVACY", "private")  # private | unlisted | public
 YT_CATEGORY = os.getenv("YT_CATEGORY", "28")  # 28 = Science & Technology
 
