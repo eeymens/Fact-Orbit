@@ -105,6 +105,15 @@ def still(ep, spans, words, t, path):
     surf.makeImageSnapshot().save(str(path), skia.kPNG)
 
 
+def cover(ep, spans, words, path):
+    """The hook at its fullest, without captions."""
+    film, surf = Film(ep, spans, words), skia.Surface(W, H)
+    c, s = surf.getCanvas(), film.scenes[0]
+    film._paint(c, s, s.d - .05)
+    Kit(c, film.look).cover(sprite("vignette", .55))
+    surf.makeImageSnapshot().save(str(path), skia.kJPEG, 92)
+
+
 def sheet(ep, spans, words, path, n=18, cols=6, times=None):
     """Contact sheet, for checking a video at a glance."""
     film = Film(ep, spans, words)

@@ -5,6 +5,7 @@
   python -m src.main render  [id|all]    make the video, never uploads
   python -m src.main draft   [topic-id]  machine-written draft into drafts/, never posted
   python -m src.main ready               say whether `post` would do anything, never fails
+  python -m src.main try-upload 001      render one episode and upload it as private, never published by itself
   python -m src.main post                render + upload the next approved episode (off by default)
 """
 import json
@@ -12,6 +13,7 @@ import os
 import shutil
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 
 from . import config, episode
 
@@ -64,6 +66,7 @@ def make(ep):
         raise SystemExit("Over 59 seconds")
     video = render.render(ep, voice, spans, words, work)
     render.sheet(ep, spans, words, work / "sheet.jpg")
+    render.cover(ep, spans, words, work / "cover.jpg")
     (work / "timing.json").write_text(json.dumps({"spans": spans, "words": words}, indent=1))
     print(f"  {video}")
     return video, ep      # ep now carries the picture credits
@@ -122,12 +125,13 @@ def cmd_post(_=None):
     if not _verify(ep):
         # Sources were checked before approval. A museum site being down today is no reason to skip a day.
         print("  A source did not answer today; it was verified before approval, so the post goes on.")
+    yt = youtube.connect()
     now = datetime.now(timezone.utc)
     slot = None
     if config.YT_PRIVACY == "public":
         slot = youtube.next_slot(now, [episode.load(x).get("publish_at") for x in config.DONE_DIR.glob("*.json")])
     video, full = make(ep)
-    vid = youtube.upload(video, full, slot)
+    vid = youtube.upload(yt, video, full, slot, Path(video).with_name("cover.jpg"))
     print(f"Uploaded: https://youtube.com/shorts/{vid}, " + (f"public at {slot:%Y-%m-%d %H:%M} UTC" if slot else config.YT_PRIVACY))
     ep.update(youtube_id=vid, posted_at=now.isoformat(), privacy=config.YT_PRIVACY)
     if slot:
@@ -137,13 +141,29 @@ def cmd_post(_=None):
     return 0
 
 
+def cmd_try(key="001"):
+    """Proves the YouTube connection. Needs only the keys: it opens no lock, approves nothing and moves no file."""
+    from . import youtube
+    p = queued(key or "001")[0]
+    yt = youtube.connect()
+    video, ep = make(episode.load(p))
+    vid = youtube.upload(yt, video, ep, cover=Path(video).with_name("cover.jpg"), trial=True)
+    line = f"Deneme videosu gizli olarak yüklendi: https://studio.youtube.com/video/{vid}/edit (bakıp silebilirsin)"
+    print(line)
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    return 0
+
+
 def cmd_draft(key=None):
     from . import writer
     return writer.run(key)
 
 
 def main(argv):
-    cmd = {"check": cmd_check, "verify": cmd_verify, "render": cmd_render, "draft": cmd_draft, "ready": cmd_ready, "post": cmd_post}
+    cmd = {"check": cmd_check, "verify": cmd_verify, "render": cmd_render, "draft": cmd_draft, "ready": cmd_ready, "post": cmd_post,
+           "try-upload": cmd_try}
     if not argv or argv[0] not in cmd:
         print(__doc__)
         return 2
