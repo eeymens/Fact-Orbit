@@ -16,6 +16,7 @@ Her gün **21.00** ve **02.00**'de (Türkiye, kış saati; New York'ta 13.00 ve 
 | `python -m src.main render 001` | Videoyu üretir, `work/` içine koyar, yüklemez |
 | `python -m src.main draft` | Konu listesinden yapay zekâ taslağı yazar, `drafts/` içine koyar |
 | `python -m src.main ready` | Yüklenecek bir şey var mı, yoksa neden yok, onu söyler |
+| `python -m src.main try-upload 001` | Bir bölümü **gizli** deneme olarak yükler, sadece YouTube anahtarı ister |
 | `python -m src.main post` | Sıradaki **onaylı** bölümü yükler (kilitli) |
 
 GitHub'da: **Actions → Preview** aynı videoları bulutta üretir, çalışmanın sayfasından indirirsin. Bu iş akışında YouTube anahtarı yoktur.
@@ -59,16 +60,22 @@ Tarayıcıda **sadece kanalın Google hesabı** açık olsun. En kolayı gizli p
 1. **Anahtarı oluştur:** [Google'ın kişisel uygulama sayfasını](https://console.cloud.google.com/auth/overview/personal) aç. Uygulama türü olarak **Desktop app** seç, şartları okuyup kabul et, **Continue**'ya bas.
 2. **Dosyayı indir:** Çıkan pencerede **Download JSON**'a bas. Pencereyi kapatınca bir daha indirilemiyor.
 3. **YouTube'u aç:** [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) sayfasında üstte **aynı proje** (genelde `personal-mode-app`) seçiliyken **Enable**'a bas.
-4. **Kalıcı izni al:** Bilgisayarında repo klasöründe:
+4. **Bağla:** Başlat menüsünden **PowerShell**'i aç, şu iki satırı yapıştır:
    ```
-   pip install google-auth-oauthlib
-   python scripts/get_youtube_token.py
+   irm https://raw.githubusercontent.com/eeymens/Fact-Orbit/main/scripts/get_youtube_token.py -OutFile yt.py
+   python yt.py
    ```
-   Tarayıcıda yine kanalın hesabını seç, izin ver.
-5. **GitHub'a ekle:** Ekrana çıkan 3 değeri [Secrets sayfasına](https://github.com/eeymens/Fact-Orbit/settings/secrets/actions) **New repository secret** ile tek tek ekle. İndirdiğin JSON'u sil. Bu değerleri kimseye, Claude'a da gönderme.
+   Betik JSON'u İndirilenler'de bulur, eksik paketi kurar ve tarayıcıyı açar. Yine kanalın hesabını seç, izin ver.
+5. **Anahtarlar GitHub'a gitsin:**
+   - Bilgisayarında GitHub CLI (`gh`) girişliyse betik 3 değeri kendisi yazar, ekranda göstermez. JSON'u silmeyi ve gizli deneme yüklemesini de sorar.
+   - Değilse 3 değeri ekrana yazar. [Secrets sayfasına](https://github.com/eeymens/Fact-Orbit/settings/secrets/actions) **New repository secret** ile tek tek ekle, sonra JSON'u sil. Bu değerleri kimseye, Claude'a da gönderme.
+
+### Denemek
+[Try YouTube upload](https://github.com/eeymens/Fact-Orbit/actions/workflows/try-upload.yml) → **Run workflow**. Seçtiğin bölümü **gizli** ve başlığında `TEST:` ile yükler. Yayın saati vermez, günlük akışı açmaz, bölümü kuyruktan almaz. Birkaç dakika sonra Studio'da görürsün, bakıp silersin.
 
 Takılırsan:
 - **`client_user_mismatch`:** Farklı hesapla girmişsin. Anahtarı oluşturan hesapla gir.
+- **`python` bulunamadı:** [python.org](https://www.python.org/downloads/)'dan kur, kurarken **Add python.exe to PATH** kutusunu işaretle.
 - **`API has not been used` ya da `accessNotConfigured`:** 3. adım başka projede yapılmış.
 - **"Google hasn't verified this app":** Kişisel sayfa yerine eski usul (External) proje açmışsın. Kendi uygulaman olduğu için **Advanced → Go to ...** ile geçebilirsin, ama o projede **Audience → Publish app** yapılmazsa izin 7 günde bir düşer. Kişisel sayfadan yeniden başlamak daha kolay.
 - **Kişisel sayfa kanal hesabında açılmıyorsa** ya da kanal bir marka hesabıysa: External yolunu kullan.
@@ -78,6 +85,10 @@ Takılırsan:
 2. [Variables sayfasına](https://github.com/eeymens/Fact-Orbit/settings/variables/actions) `UPLOAD_ENABLED` = `yes` ekle.
 3. **Actions → Post Short → Enable workflow**, sonra **Run workflow**. `YT_PRIVACY` boş olduğu için ilk video **gizli** gelir, Studio'da kontrol et.
 4. Doğru görünüyorsa `YT_PRIVACY` = `public` ekle. Bundan sonra günde 2 video kendi saatinde çıkar.
+
+**Kapak:** Her videoya ilk sahnesinden kapak eklenir. Bunun için kanalın [telefonla doğrulanmış](https://www.youtube.com/verify) olması gerekir. Değilse video yine çıkar, kapağı YouTube seçer.
+
+**Hata olursa:** Çalışma kırmızı olur, sana mail gelir ve kayıtta ne yapacağın yazar. Bölüm kuyrukta kalır, bir sonraki çalışmada yeniden denenir.
 
 **Durdurmak:** `UPLOAD_ENABLED`'ı sil. Yüklenmiş ama saati gelmemiş videoyu Studio'dan kaldırırsın.
 

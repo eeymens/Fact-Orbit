@@ -148,7 +148,8 @@ def desk(tmp_path, monkeypatch, ep):
     sent = []
     monkeypatch.setattr(main, "_verify", lambda e: True)
     monkeypatch.setattr(main, "make", lambda e: ("v.mp4", {**e, "credits": ["Photo: NASA"]}))
-    monkeypatch.setattr(youtube, "upload", lambda v, e, at: sent.append((e["id"], at, youtube.metadata(e, at))) or "abc")
+    monkeypatch.setattr(youtube, "connect", lambda: None)
+    monkeypatch.setattr(youtube, "upload", lambda yt, v, e, at, cover: sent.append((e["id"], at, youtube.metadata(e, at))) or "abc")
     monkeypatch.setattr(episode, "problems", lambda *a: [])
     for n, ok in ((1, False), (2, True), (3, True)):
         e = {**ep, "id": f"{n:03d}-x", "number": n, "approved": ok}
@@ -185,11 +186,97 @@ def test_ready_says_go(desk, monkeypatch, tmp_path):
     assert main.cmd_ready() == 0 and out.read_text() == "go=true\n"
 
 
-def test_token_script_explains_wrong_files(tmp_path):
+class FakeYouTube:
+    """Stands in for the API client and remembers what it was sent."""
+    def __init__(self, cover_error=None):
+        self.body, self.cover_error, self.covers = None, cover_error, 0
+
+    def videos(self):
+        return self
+
+    def insert(self, part, body, media_body):
+        self.body = body
+        return self
+
+    def next_chunk(self, num_retries=0):
+        return None, {"id": "abc"}
+
+    def thumbnails(self):
+        return self
+
+    def set(self, videoId, media_body):
+        return self
+
+    def execute(self, num_retries=0):
+        self.covers += 1
+        if self.cover_error:
+            raise self.cover_error
+
+
+@pytest.fixture
+def clip(tmp_path):
+    for n in ("final.mp4", "cover.jpg"):
+        (tmp_path / n).write_bytes(b"x")
+    return tmp_path / "final.mp4"
+
+
+def test_trial_is_private_whatever_the_settings_say(ep, clip, monkeypatch, tmp_path):
+    monkeypatch.setattr(config, "YT_PRIVACY", "public")
+    monkeypatch.setattr(config, "UPLOAD_ENABLED", False)          # the daily lock stays shut
+    yt, before = FakeYouTube(), sorted(config.QUEUE_DIR.iterdir())
+    monkeypatch.setattr(youtube, "connect", lambda: yt)
+    monkeypatch.setattr(main, "make", lambda e: (clip, e))
+    main.cmd_try("001")
+    assert yt.body["status"]["privacyStatus"] == "private" and "publishAt" not in yt.body["status"]
+    assert yt.body["snippet"]["title"].startswith("TEST: ") and yt.covers == 1
+    assert sorted(config.QUEUE_DIR.iterdir()) == before
+    with pytest.raises(PermissionError):                          # a normal upload of the same episode is still refused
+        youtube.upload(yt, clip, ep)
+    assert "publishAt" not in youtube.metadata(ep, NOW, trial=True)["status"]
+
+
+def test_refused_cover_never_fails_an_upload(ep, clip):
+    yt = FakeYouTube(cover_error=RuntimeError("forbidden"))
+    assert youtube.upload(yt, clip, ep, cover=clip.with_name("cover.jpg"), trial=True) == "abc"
+
+
+def test_errors_say_what_to_do(monkeypatch):
+    class E(Exception):
+        content = b'{"error": {"message": "m", "errors": [{"reason": "accessNotConfigured"}]}}'
+    assert "Enable" in youtube.explain(E("x"))
+    assert "get_youtube_token.py" in youtube.explain(Exception("('invalid_grant: Bad Request')"))
+    monkeypatch.setattr(config, "YT_REFRESH_TOKEN", "")
+    with pytest.raises(SystemExit, match="YT_REFRESH_TOKEN"):
+        youtube.connect()
+
+
+def test_turkish_video_has_turkish_text(ep):
+    s = youtube.metadata({**ep, "lang": "tr"})["snippet"]
+    assert s["defaultAudioLanguage"] == "tr" and "Kaynaklar:" in s["description"] and "Sources" not in s["description"]
+
+
+def token_script():
     import importlib.util
     spec = importlib.util.spec_from_file_location("tok", config.ROOT / "scripts" / "get_youtube_token.py")
     tok = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(tok)
+    return tok
+
+
+def test_token_script_hides_the_values(monkeypatch, capsys):
+    tok, calls = token_script(), []
+
+    def run(cmd, input=None, capture_output=False):
+        calls.append((cmd, input))
+        return type("R", (), {"returncode": 0, "stderr": b""})()
+    monkeypatch.setattr(tok.subprocess, "run", run)
+    assert tok.save_to_github("gh", {"YT_CLIENT_ID": "s3cret"})
+    assert calls == [(["gh", "secret", "set", "YT_CLIENT_ID", "--repo", tok.REPO], b"s3cret")]
+    assert "s3cret" not in capsys.readouterr().out
+
+
+def test_token_script_explains_wrong_files(tmp_path):
+    tok = token_script()
     f = tmp_path / "client_secret_1.json"
     assert "bulunamadı" in tok.check(None)
     for body, word in (("{", "okunamadı"), ('{"web": {}}', "Desktop app"), ('{"x": 1}', "OAuth"), ('{"installed": {}}', None)):
