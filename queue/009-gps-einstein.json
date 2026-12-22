@@ -1,0 +1,28 @@
+{
+  "id": "009-gps-einstein",
+  "number": 9,
+  "theme": "physics",
+  "format": "map-glitch",
+  "title": "Your map only works because of Einstein",
+  "voice": "am_michael",
+  "speed": 1.07,
+  "look": {"font": "Poppins-ExtraBold", "display": "Poppins-ExtraBold", "bg": "#10243A", "ink": "#FFFFFF", "accent": "#3DDC97", "accent2": "#FF5A5F", "dim": "#5C7894", "size": 86, "cut": "flash", "caption": "box"},
+  "music": {"mood": "tense", "seed": 97},
+  "scenes": [
+    {"say": "Without Einstein, your map would be wrong in two minutes.", "visual": "gps_hook", "hold": 0.2},
+    {"say": "Your phone finds itself by comparing clocks on satellites, about 20,000 kilometers up.", "visual": "gps_sats", "hold": 0.2},
+    {"say": "Those satellites move fast, so their clocks lose 7 microseconds a day. But gravity is weaker up there, so they gain 45.", "visual": "gps_clocks", "hold": 0.2},
+    {"say": "Net result? 38 microseconds ahead, every day. Ignore it, and your position drifts about 10 kilometers a day.", "visual": "gps_drift", "hold": 0.4},
+    {"say": "So the system corrects for relativity, just so you can find pizza.", "visual": "gps_end", "hold": 0.7}
+  ],
+  "claims": [
+    {"text": "Without the correction a fix would be false after 2 minutes", "url": "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html", "publisher": "Ohio State University", "quote": "after only 2 minutes"},
+    {"text": "GPS satellites orbit about 20,000 km up", "url": "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html", "publisher": "Ohio State University", "quote": "about 20,000 km"},
+    {"text": "Speed makes their clocks fall behind by 7 microseconds a day", "url": "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html", "publisher": "Ohio State University", "quote": "7 microseconds per day"},
+    {"text": "Weaker gravity makes them gain 45 microseconds a day", "url": "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html", "publisher": "Ohio State University", "quote": "45 microseconds per day"},
+    {"text": "The error would grow by about 10 km each day", "url": "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html", "publisher": "Ohio State University", "quote": "about 10 kilometers each day"}
+  ],
+  "description": "GPS clocks run 38 microseconds a day fast because of special and general relativity. The system corrects for it.",
+  "tags": ["gps", "einstein", "relativity"],
+  "approved": false
+}

@@ -1,0 +1,28 @@
+{
+  "id": "013-helium-sun-first",
+  "number": 13,
+  "theme": "chemistry",
+  "format": "detective",
+  "title": "We found helium on the Sun first",
+  "voice": "am_michael",
+  "speed": 1.06,
+  "look": {"font": "Poppins-ExtraBold", "display": "DMSerifDisplay-Regular", "bg": "#151515", "ink": "#FFFFFF", "accent": "#FFD400", "accent2": "#3A86FF", "dim": "#5A5A5A", "size": 88, "cut": "slide", "caption": "color"},
+  "music": {"mood": "tense", "seed": 151},
+  "scenes": [
+    {"say": "We found helium on the Sun before we found it on Earth.", "visual": "hel_hook", "hold": 0.3},
+    {"say": "In 1868, during a solar eclipse, astronomers split the Sun's light into colors.", "visual": "hel_eclipse", "hold": 0.3},
+    {"say": "Every element leaves its own pattern of lines. But one bright yellow line matched nothing they knew.", "visual": "hel_lines", "hold": 0.4},
+    {"say": "So it was named after the Greek word for the Sun. Only in 1895 did a chemist find it here on Earth.", "visual": "hel_name", "hold": 0.3},
+    {"say": "So a party balloon is full of something we first met on a star.", "visual": "hel_end", "hold": 0.8}
+  ],
+  "claims": [
+    {"text": "The eclipse was on 18 August 1868", "url": "https://www.smithsonianmag.com/history/how-scientists-discovered-helium-first-alien-element-1868-180970057/", "publisher": "Smithsonian Magazine", "quote": "August 18, 1868"},
+    {"text": "A bright yellow line matched no known element", "url": "https://www.smithsonianmag.com/history/how-scientists-discovered-helium-first-alien-element-1868-180970057/", "publisher": "Smithsonian Magazine", "quote": "a bright yellow line"},
+    {"text": "Every element has its own spectrum", "url": "https://www.smithsonianmag.com/history/how-scientists-discovered-helium-first-alien-element-1868-180970057/", "publisher": "Smithsonian Magazine", "quote": "every chemical element produces a unique spectrum"},
+    {"text": "Named after the Greek word for the Sun", "url": "https://www.smithsonianmag.com/history/how-scientists-discovered-helium-first-alien-element-1868-180970057/", "publisher": "Smithsonian Magazine", "quote": "Greek name for the sun"},
+    {"text": "Found on Earth in 1895", "url": "https://www.smithsonianmag.com/history/how-scientists-discovered-helium-first-alien-element-1868-180970057/", "publisher": "Smithsonian Magazine", "quote": "1895"}
+  ],
+  "description": "A yellow line in sunlight gave helium away in 1868, decades before a chemist found it on Earth.",
+  "tags": ["helium", "sun", "spectroscopy"],
+  "approved": false
+}

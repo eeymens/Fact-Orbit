@@ -1,0 +1,27 @@
+{
+  "id": "010-banana-berry",
+  "number": 10,
+  "theme": "biology",
+  "format": "sorting",
+  "title": "A banana is a berry. A strawberry is not.",
+  "voice": "af_heart",
+  "speed": 1.05,
+  "look": {"font": "LilitaOne-Regular", "display": "LilitaOne-Regular", "bg": "#FFF4DC", "ink": "#3B1F2B", "accent": "#E63946", "accent2": "#2A9D8F", "dim": "#C9B79C", "size": 106, "cut": "iris"},
+  "music": {"mood": "playful", "seed": 109},
+  "scenes": [
+    {"say": "A banana is a berry. A strawberry is not.", "visual": "berry_hook", "hold": 0.3},
+    {"say": "To a botanist, a berry has to grow from the ovary of one flower.", "visual": "berry_rule", "hold": 0.2},
+    {"say": "Bananas, tomatoes and grapes pass. So does a pumpkin.", "visual": "berry_sort", "hold": 0.4},
+    {"say": "The red part of a strawberry is the swollen base of the flower. And those dots? Each one is its own tiny fruit, with a seed inside.", "visual": "berry_parts", "hold": 0.3},
+    {"say": "So a strawberry is a whole crowd of fruits, pretending to be one.", "visual": "berry_end", "hold": 0.7}
+  ],
+  "claims": [
+    {"text": "Berries develop from the ovary", "url": "https://www.lsop.colostate.edu/?p=4277", "publisher": "Colorado State University", "quote": "Berries, by definition, develop from the ovary"},
+    {"text": "Bananas and pumpkins are berries", "url": "https://www.lsop.colostate.edu/?p=4277", "publisher": "Colorado State University", "quote": "pumpkins, oranges, and bananas all are berries"},
+    {"text": "The red flesh of a strawberry comes from the receptacle", "url": "https://www.lsop.colostate.edu/?p=4277", "publisher": "Colorado State University", "quote": "the juicy red part of which develops from the receptacle"},
+    {"text": "Each dot is a dry fruit holding one seed", "url": "https://www.lsop.colostate.edu/?p=4277", "publisher": "Colorado State University", "quote": "each contain a single tiny seed"}
+  ],
+  "description": "Botanists call bananas and pumpkins berries. A strawberry is the swollen base of a flower covered in tiny fruits.",
+  "tags": ["botany", "fruit", "berries"],
+  "approved": false
+}
