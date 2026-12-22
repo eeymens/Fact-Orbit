@@ -148,9 +148,9 @@ def ns_city(k, t, s):
     pk = smooth(t, s.at("packed") - .1, s.at("ball"))
     k.sky("#0B0520", "#1B1140", "#43246E")
     k.stars(35, 90, .7, t)
-    gy = 1130
     rng = np.random.default_rng(12)
     up = out(t, s.at("20") - .3, s.at("20") + .4)
+    gy = lerp(H + 60, 1130, up)                         # the city rises into view
     x = -30
     while x < W + 30:                                   # skyline under the star
         w, h = rng.integers(44, 96), rng.integers(50, 210) * (1.0 - .35 * abs(x - W / 2) / W)
@@ -160,7 +160,7 @@ def ns_city(k, t, s):
                 if rng.random() < .4:
                     k.box(wx, wy, 9, 13, "#FFD98A", .8 * up)
         x += w + 4
-    k.box(0, lerp(H, gy, up), W, H, "#0C0620")
+    k.box(0, gy, W, H, "#0C0620")
     cx, cy = W / 2, lerp(620, 610, pk)
     if pk < 1:
         r = lerp(360, 60, pk)

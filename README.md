@@ -14,7 +14,7 @@ Her gün **21.00** ve **02.00**'de (Türkiye, kış saati; New York'ta 13.00 ve 
 | `python -m src.main check` | Kuyruktaki her bölümü kurallara göre denetler |
 | `python -m src.main verify all` | Kaynak sayfaları açar, alıntının gerçekten orada olduğuna bakar. Site o gün kapalıysa daha önce bulunduğu tarihe (`checked`) güvenir |
 | `python -m src.main stamp 015` | Aynı kontrolü yapar, bulduğu alıntıya tarih damgası koyar |
-| `python -m src.main render 001` | Videoyu üretir, `work/` içine koyar, yüklemez |
+| `python -m src.main render 001 all` | Videoyu İngilizce ve Türkçe üretir (`en`, `tr` ya da `all`), `work/` içine koyar, yüklemez |
 | `python -m src.main draft` | Konu listesinden yapay zekâ taslağı yazar, `drafts/` içine koyar |
 | `python -m src.main ready` | Yüklenecek bir şey var mı, yoksa neden yok, onu söyler |
 | `python -m src.main try-upload 001` | Bir bölümü **gizli** deneme olarak yükler, sadece YouTube anahtarı ister |
@@ -27,6 +27,13 @@ GitHub'da: **Actions → Preview** aynı videoları bulutta üretir, çalışman
 - Benzer konu reddedilir. Arka arkaya iki video aynı biçim, ses ve renkte olamaz.
 - İlk cümle en fazla 16 kelime. Metin 45-110 kelime.
 - Sahnedeki olaylar söylenen kelimeye bağlı. Metin değişip kelime kaybolursa üretim hata verir.
+
+## Türkçe sürüm
+Her bölümün dosyasında bir `tr` kısmı var: başlık, açıklama, doğal Türkçe metin, ekrandaki yazılar ve ses numarası (0-4 kadın, 5-9 erkek). Animasyon aynı, zamanlaması Türkçe söylenişe göre.
+- Metinde `{ters|backwards}`, "ters" denince İngilizce metindeki `backwards` anının oynayacağını söyler. `{DNA|=de ne a}` okunuşu verir.
+- Kod, İngilizce metinde olmayan bir sayıyı ve ekranda çevrilmemiş kalan bir yazıyı reddeder.
+- Her cümleyi bir konuşma tanıma modeli dinler. Hem kelimelerin saniyesini verir hem de anlaşılmayan cümleyi yeniden söyletir.
+- **Yükleme şimdilik sadece İngilizce sürüm için.** Türkçenin nereye yükleneceği henüz seçilmedi.
 
 ## Günde 2 video nasıl çıkıyor?
 1. **Haftada bir toplu hazırlık:** 14 bölümün metni yazılır, kaynakları kontrol edilir, her birine kendi sahneleri çizilir.
@@ -43,7 +50,9 @@ YouTube, 16 Temmuz 2026'da netleştirdiği [kuralda](https://support.google.com/
 ## Lisanslar
 | Parça | Kaynak | Ticari kullanım |
 |---|---|---|
-| Ses | Kokoro-82M | Apache 2.0 |
+| İngilizce ses | Kokoro-82M | Apache 2.0 |
+| Türkçe ses | Supertonic 3 | Kod MIT, model OpenRAIL-M: ticari kullanım serbest, sesin yapay olduğu belirtilmeli (açıklamada yazıyor) |
+| Türkçe zamanlama | Omnilingual ASR | Apache 2.0 |
 | Müzik ve efektler | `src/audio.py` sıfırdan sentezliyor | Bizim |
 | Animasyon | `src/scenes/` | Bizim |
 | Fotoğraf | NASA (`nasa_id`), kaydında başka sahip görünen reddedilir | Serbest, kaynak yazılır, NASA desteği ima edilmez |

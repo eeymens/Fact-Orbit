@@ -86,7 +86,7 @@ def words(text):
     return res
 
 
-def sentences(text, least=26):
+def sentences(text, least=40):
     """Splits after . ! ? but keeps very short sentences with a neighbour: alone they sound clipped."""
     out = [[]]
     for w in words(text):
