@@ -21,15 +21,17 @@ from pathlib import Path
 from . import config, episode, turkish
 
 
-def queued(key=None):
-    paths = sorted(config.QUEUE_DIR.glob("*.json")) + sorted(config.DRAFT_DIR.glob("*.json"))
+def queued(key=None, posted=False):
+    if posted and key == "all":
+        return sorted([*config.QUEUE_DIR.glob("*.json"), *config.DONE_DIR.glob("*.json")], key=lambda p: p.name)
+    paths = sorted([*config.QUEUE_DIR.glob("*.json"), *(config.DONE_DIR.glob("*.json") if posted else ())]) + sorted(config.DRAFT_DIR.glob("*.json"))
     if key and key != "all":
         paths = [p for p in paths if p.name.startswith(key)]
         if not paths:
             raise SystemExit(f"No episode starts with '{key}'")
     elif key is None:
         paths = paths[:1]
-    return [p for p in paths if p.parent == config.QUEUE_DIR or (key and key != "all")]
+    return [p for p in paths if p.parent != config.DRAFT_DIR or (key and key != "all")]
 
 
 def cmd_check(_=None):
@@ -105,7 +107,7 @@ def cmd_render(key=None, lang="en"):
 
 def cmd_dub(key=None):
     from . import dub
-    for p in queued(key):
+    for p in queued(key or "all", posted=True):
         ep = episode.load(p)
         print(ep["id"])
         dub.make(ep)

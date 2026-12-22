@@ -40,7 +40,7 @@
   ],
   "description": "Lightning is moving charge. The air it forces its way through is what reaches about 27,760 °C (50,000 °F).",
   "tags": ["lightning", "thunder", "weather"],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Şimşek sıcak değil, sıcak olan hava",
     "description": "Şimşek aslında hareket eden elektrik yüküdür. İçinden geçtiği hava ise yaklaşık 27.760 °C'ye kadar ısınır.",

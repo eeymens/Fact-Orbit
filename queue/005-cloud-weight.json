@@ -25,7 +25,7 @@
   ],
   "description": "A fair-weather cloud one kilometre on each side holds about 500 tons of water, spread so thin that the air around it is still heavier.",
   "tags": ["clouds", "weather"],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Şu bulut 500.000 kilogram",
     "description": "Kenarları birer kilometre olan sıradan bir bulutta yaklaşık 500 ton su vardır. Su o kadar yayılmıştır ki çevresindeki hava daha ağır kalır.",

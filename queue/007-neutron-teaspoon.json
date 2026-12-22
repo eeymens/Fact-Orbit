@@ -25,7 +25,7 @@
   ],
   "description": "Neutron stars pack more mass than the Sun into a ball the size of a city.",
   "tags": ["neutron star", "stars"],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Bir çay kaşığı, Everest kadar ağır",
     "description": "Nötron yıldızları, Güneş'ten daha fazla kütleyi bir şehir büyüklüğünde topa sıkıştırır.",

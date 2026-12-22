@@ -25,7 +25,7 @@
   ],
   "description": "Botanists call bananas and pumpkins berries. A strawberry is the swollen base of a flower covered in tiny fruits.",
   "tags": ["botany", "fruit", "berries"],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Muz üzümsü meyve, çilek değil",
     "description": "Botanikte muz ve balkabağı üzümsü meyve sayılır. Çilek ise üstü minik meyvelerle kaplı, şişmiş bir çiçek tabanıdır.",

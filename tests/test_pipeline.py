@@ -9,7 +9,8 @@ from src import captions, config, dub, episode, main, render, scenes, tts, tts_t
 
 
 def queue():
-    return [episode.load(p) for p in sorted(config.QUEUE_DIR.glob("*.json"))]
+    """Waiting and already posted episodes: the queue alone is empty at the end of a good week."""
+    return [e for e in sorted(episode.everything(), key=lambda e: e["number"])]
 
 
 def needs_download(e):
@@ -158,7 +159,7 @@ def test_dub_keeps_order_and_stays_inside_the_scene():
     assert dub.place([-5], [1], 2, 4) == [2]
 
 
-TURKISH = [episode.load(p) for p in sorted(config.QUEUE_DIR.glob("*.json")) if "tr" in episode.load(p)]
+TURKISH = [e for e in queue() if "tr" in e]
 
 
 @pytest.mark.parametrize("e", [e for e in TURKISH if not needs_download(e)], ids=lambda e: e["id"])

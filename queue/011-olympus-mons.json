@@ -26,7 +26,7 @@
   ],
   "description": "Olympus Mons on Mars is about 22 km high. Without moving plates, the lava kept building in one place.",
   "tags": ["mars", "volcano", "olympus mons"],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Everest bu yanardağın yanında küçücük",
     "description": "Mars'taki Olympus Mons yaklaşık 22 km yüksekliğindedir. Hareket eden levhalar olmadığı için lav hep aynı yerde birikmiştir.",

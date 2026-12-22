@@ -6,7 +6,7 @@ Kaynağı kontrol edilmiş kısa bilim videoları üretir. Her video konusuna ö
 topics.json → queue/*.json → kaynak kontrolü → Kokoro (ses) → Skia (animasyon) → FFmpeg → sen izle, onayla → YouTube → done/
 ```
 
-Her gün **21.00** ve **02.00**'de (Türkiye, kış saati; New York'ta 13.00 ve 18.00) sıradaki **onaylı** video çıkar. Kilitler açılana kadar zamanlama çalışsa bile hiçbir şey yüklenmez ve hata maili gelmez.
+Her gün **21.00** ve **02.00**'de (Türkiye, kış saati; New York'ta 13.00 ve 18.00) sıradaki **onaylı** video çıkar. Onaylı bölüm kalmayınca zamanlama sessizce bekler, hata maili gelmez.
 
 ## Komutlar
 | Komut | Ne yapar |
@@ -19,7 +19,7 @@ Her gün **21.00** ve **02.00**'de (Türkiye, kış saati; New York'ta 13.00 ve 
 | `python -m src.main draft` | Konu listesinden yapay zekâ taslağı yazar, `drafts/` içine koyar |
 | `python -m src.main ready` | Yüklenecek bir şey var mı, yoksa neden yok, onu söyler |
 | `python -m src.main try-upload 001` | Bir bölümü **gizli** deneme olarak yükler, sadece YouTube anahtarı ister |
-| `python -m src.main post` | **Onaylı** bölümleri yayın saatleriyle önceden yükler (kilitli) |
+| `python -m src.main post` | **Onaylı** bölümleri yayın saatleriyle önceden yükler |
 
 GitHub'da: **Actions → Preview** aynı videoları bulutta üretir, çalışmanın sayfasından indirirsin. Bu iş akışında YouTube anahtarı yoktur.
 
@@ -103,17 +103,14 @@ Takılırsan:
 - **"Google hasn't verified this app":** Kişisel sayfa yerine eski usul (External) proje açmışsın. Kendi uygulaman olduğu için **Advanced → Go to ...** ile geçebilirsin, ama o projede **Audience → Publish app** yapılmazsa izin 7 günde bir düşer. Kişisel sayfadan yeniden başlamak daha kolay.
 - **Kişisel sayfa kanal hesabında açılmıyorsa** ya da kanal bir marka hesabıysa: External yolunu kullan.
 
-## Paylaşımı açmak
-1. Videoları izle, hangilerinin çıkacağını söyle ya da `queue/` dosyasında `"approved": true` yap.
-2. [Variables sayfasına](https://github.com/eeymens/Fact-Orbit/settings/variables/actions) `UPLOAD_ENABLED` = `yes` ekle.
-3. **Actions → Post Short → Enable workflow**, sonra **Run workflow**. `YT_PRIVACY` boş olduğu için ilk video **gizli** gelir, Studio'da kontrol et.
-4. Doğru görünüyorsa `YT_PRIVACY` = `public` ekle. Bundan sonra günde 2 video kendi saatinde çıkar.
+## Paylaşım
+22 Aralık 2026'da kanal sahibinin onayıyla açıldı. Sadece dosyasında `"approved": true` olan bölümler çıkar, her yeni hafta ayrı onay ister.
+
+**Yayını durdurmak:** [Post Short](https://github.com/eeymens/Fact-Orbit/actions/workflows/post.yml) sayfasında sağ üstteki **···** → **Disable workflow**. Bu yeni yüklemeleri keser. Yüklenmiş ama saati gelmemiş videoyu Studio'da **Private** yaparsan çıkmaz.
 
 **Kapak:** Her videoya ilk sahnesinden kapak eklenir. Bunun için kanalın [telefonla doğrulanmış](https://www.youtube.com/verify) olması gerekir. Değilse video yine çıkar, kapağı YouTube seçer.
 
 **Hata olursa:** Çalışma kırmızı olur, sana mail gelir ve kayıtta ne yapacağın yazar. Bölüm kuyrukta kalır, bir sonraki çalışmada yeniden denenir.
-
-**Durdurmak:** `UPLOAD_ENABLED`'ı sil. Yüklenmiş ama saati gelmemiş videoyu Studio'dan kaldırırsın.
 
 ## Geliştirme
 ```

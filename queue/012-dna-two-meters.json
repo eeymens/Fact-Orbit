@@ -25,7 +25,7 @@
   ],
   "description": "Each nucleus packs about two metres of DNA into six thousandths of a millimetre, with the help of histone spools.",
   "tags": ["dna", "cells", "genetics"],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Tek bir hücrede iki metre DNA var",
     "description": "Her çekirdek, yaklaşık iki metre DNA'yı milimetrenin binde altısı kadar bir yere, histon makaralarının yardımıyla sığdırır.",

@@ -34,7 +34,7 @@
   ],
   "description": "Curiosity's camera caught the Sun setting over Gale Crater. Fine dust keeps blue light close to the Sun and spreads the rest across the sky.",
   "tags": ["mars", "curiosity rover", "sunset"],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Bu gün batımı gerçek ve mavi",
     "description": "Curiosity'nin kamerası, Güneş'i Gale Krateri'nin üstünde batarken yakaladı. İnce toz mavi ışığı Güneş'in yakınında tutar, gerisini gökyüzüne dağıtır.",

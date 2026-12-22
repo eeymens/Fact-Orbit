@@ -17,8 +17,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  UPLOAD_ENABLED: ${{ vars.UPLOAD_ENABLED }}
-  YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
+  # Opened by the owner on 22 December 2026. To stop: disable this workflow, or set the variable UPLOAD_ENABLED to "no".
+  UPLOAD_ENABLED: ${{ vars.UPLOAD_ENABLED || 'yes' }}
+  YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
   YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
   YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
   YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

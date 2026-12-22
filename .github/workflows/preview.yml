@@ -45,6 +45,7 @@ jobs:
 
   videos:
     needs: list
+    if: needs.list.outputs.episodes != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:

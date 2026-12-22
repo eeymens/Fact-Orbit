@@ -26,7 +26,7 @@
   ],
   "description": "GPS clocks run 38 microseconds a day fast because of special and general relativity. The system corrects for it.",
   "tags": ["gps", "einstein", "relativity"],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Haritan Einstein sayesinde çalışıyor",
     "description": "GPS uydularındaki saatler, özel ve genel görelilik yüzünden günde 38 mikrosaniye ileri gider. Sistem bunu düzeltir.",

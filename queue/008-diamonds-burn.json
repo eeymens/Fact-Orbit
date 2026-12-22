@@ -25,7 +25,7 @@
   ],
   "description": "Diamond is carbon, so with enough heat and oxygen it burns and leaves as gas.",
   "tags": ["diamond", "carbon", "lavoisier"],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Elmas sonsuza kadar kalmaz, yanar",
     "description": "Elmas karbondur. Yeterli ısı ve oksijenle yanar ve gaz olup gider.",

@@ -34,7 +34,7 @@
   ],
   "description": "Two hearts feed the gills and one feeds the body. The body heart stops while an octopus swims, so it usually prefers to crawl.",
   "tags": ["octopus", "ocean", "animals"],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Ahtapotun üç kalbinden biri yüzerken duruyor",
     "description": "İki kalp solungaçları, biri vücudu besler. Vücut kalbi ahtapot yüzerken durur, bu yüzden genelde sürünmeyi tercih eder.",

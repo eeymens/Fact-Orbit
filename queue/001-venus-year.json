@@ -36,7 +36,7 @@
   ],
   "description": "Venus laps the Sun in about 225 Earth days but needs about 243 to turn once, and it turns backwards. That mismatch makes its sunrise-to-sunrise day about 117 Earth days.",
   "tags": ["venus", "planets", "solar system"],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Venüs'te bir yıl, iki günden kısa",
     "description": "Venüs, Güneş'in etrafını yaklaşık 225 Dünya gününde dolanır ama kendi etrafında bir kez dönmesi 243 gün sürer, üstelik ters yöne döner. Bu yüzden iki gün doğumu arası yaklaşık 117 Dünya günüdür.",
