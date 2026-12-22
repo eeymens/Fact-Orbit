@@ -24,17 +24,17 @@
   ],
   "claims": [
     {"text": "Lightning heats air to about 50,000 °F (27,760 °C), about five times the Sun's surface",
-     "url": "https://www.weather.gov/safety/lightning-temperature", "publisher": "US National Weather Service", "quote": "50,000 degrees Fahrenheit"},
+     "url": "https://www.weather.gov/safety/lightning-temperature", "publisher": "US National Weather Service", "quote": "50,000 degrees Fahrenheit", "checked": "2026-12-22 5f5f2a58"},
     {"text": "Lightning has no temperature; resistance heats what it passes through",
-     "url": "https://www.weather.gov/safety/lightning-temperature", "publisher": "US National Weather Service", "quote": "doesn't have a temperature"},
+     "url": "https://www.weather.gov/safety/lightning-temperature", "publisher": "US National Weather Service", "quote": "doesn't have a temperature", "checked": "2026-12-22 e5cf9d77"},
     {"text": "Air heats, expands, then contracts, which makes thunder",
-     "url": "https://www.weather.gov/safety/lightning-science-thunder", "publisher": "US National Weather Service", "quote": "This rapid expansion and contraction creates the sound wave that we hear as thunder"},
+     "url": "https://www.weather.gov/safety/lightning-science-thunder", "publisher": "US National Weather Service", "quote": "This rapid expansion and contraction creates the sound wave that we hear as thunder", "checked": "2026-12-22 33d7950a"},
     {"text": "Five seconds per mile, so about three seconds per kilometre",
-     "url": "https://www.weather.gov/safety/lightning-science-thunder", "publisher": "US National Weather Service", "quote": "divide by 5"},
+     "url": "https://www.weather.gov/safety/lightning-science-thunder", "publisher": "US National Weather Service", "quote": "divide by 5", "checked": "2026-12-22 ac37d2dc"},
     {"text": "The Sun's surface is about 5,500 °C",
-     "url": "https://science.nasa.gov/sun/facts/", "publisher": "NASA Science", "quote": "5,500"},
+     "url": "https://science.nasa.gov/sun/facts/", "publisher": "NASA Science", "quote": "5,500", "checked": "2026-12-22 dd3944dd"},
     {"text": "Basaltic lava erupts at up to about 1,200 °C",
-     "url": "https://www.usgs.gov/faqs/how-hot-a-hawaiian-volcano", "publisher": "USGS", "quote": "about 1,170 degrees Celsius"}
+     "url": "https://www.usgs.gov/faqs/how-hot-a-hawaiian-volcano", "publisher": "USGS", "quote": "about 1,170 degrees Celsius", "checked": "2026-12-22 736fe2c5"}
   ],
   "description": "Lightning is moving charge. The air it forces its way through is what reaches about 27,760 °C (50,000 °F).",
   "tags": ["lightning", "thunder", "weather"],

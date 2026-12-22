@@ -2,6 +2,7 @@
 
   python -m src.main check               every rule for every queued episode
   python -m src.main verify  [id]        open the sources and look for the quoted words
+  python -m src.main stamp   [id]        the same, and notes in the file that the words were found
   python -m src.main render  [id|all]    make the video, never uploads
   python -m src.main draft   [topic-id]  machine-written draft into drafts/, never posted
   python -m src.main ready               say whether `post` would do anything, never fails
@@ -10,6 +11,7 @@
 """
 import json
 import os
+import re
 import shutil
 import sys
 from datetime import datetime, timezone
@@ -52,6 +54,21 @@ def cmd_verify(key="all"):
         print(p.name)
         ok &= _verify(episode.load(p))
     return 0 if ok else 1
+
+
+def cmd_stamp(key="all"):
+    """Text edits only, so the layout of the file stays as it was written."""
+    from datetime import date
+
+    from . import verify
+    for p in queued(key):
+        ep, raw = episode.load(p), p.read_text(encoding="utf-8")
+        for (ok, _, info), c in zip(verify.check(ep), ep["claims"]):
+            if ok and "did not open" not in info and not verify.stamped(c):
+                q = '"quote": ' + json.dumps(c["quote"], ensure_ascii=False)
+                raw = re.sub(re.escape(q) + r'(, "checked": "[^"]*")?', lambda _: f'{q}, "checked": "{verify.stamp(c, date.today())}"', raw)
+        p.write_text(raw, encoding="utf-8")
+    return cmd_verify(key)
 
 
 def make(ep):
@@ -162,7 +179,7 @@ def cmd_draft(key=None):
 
 
 def main(argv):
-    cmd = {"check": cmd_check, "verify": cmd_verify, "render": cmd_render, "draft": cmd_draft, "ready": cmd_ready, "post": cmd_post,
+    cmd = {"check": cmd_check, "verify": cmd_verify, "stamp": cmd_stamp, "render": cmd_render, "draft": cmd_draft, "ready": cmd_ready, "post": cmd_post,
            "try-upload": cmd_try}
     if not argv or argv[0] not in cmd:
         print(__doc__)

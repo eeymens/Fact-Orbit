@@ -1,4 +1,9 @@
-"""Opens every source and checks that the quoted words are really on the page."""
+"""Opens every source and checks that the quoted words are really on the page.
+
+A site can be down on the day of a check. A claim whose words were found before carries a stamp ("checked"), and then
+a closed page is only a note. A page that opens without the words always fails, and so does a claim never checked.
+"""
+import hashlib
 import html
 import re
 import time
@@ -35,8 +40,18 @@ def fetch(url, get=requests.get, tries=4):
     return None, note
 
 
+def stamp(c, day):
+    """Proof that this very quote was found at this very address. Editing either one voids it."""
+    return f"{day} {hashlib.sha1((c['url'] + c['quote']).encode()).hexdigest()[:8]}"
+
+
+def stamped(c):
+    day = c.get("checked", "").split(" ")[0]
+    return bool(day) and c["checked"] == stamp(c, day)
+
+
 def check(ep, get=requests.get):
-    """Returns [(ok, claim text, detail)]. A page that will not open counts as not ok."""
+    """Returns [(ok, claim text, detail)]."""
     pages, res = {}, []
     for c in ep["claims"]:
         url = c["url"]
@@ -44,7 +59,8 @@ def check(ep, get=requests.get):
             pages[url] = fetch(url, get)
         page, note = pages[url]
         if page is None:
-            res.append((False, c["text"], f"page did not open ({note}): {url}"))
+            ok = stamped(c) and note not in ("HTTP 404", "HTTP 410")
+            res.append((ok, c["text"], f"page did not open ({note}){', found there on ' + c['checked'][:10] if ok else ''}: {url}"))
         elif plain(c["quote"]) in page:
             res.append((True, c["text"], url))
         else:
