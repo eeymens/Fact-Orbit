@@ -6,7 +6,7 @@ Kaynağı kontrol edilmiş kısa bilim videoları üretir. Her video konusuna ö
 topics.json → queue/*.json → kaynak kontrolü → Kokoro (ses) → Skia (animasyon) → FFmpeg → sen izle, onayla → YouTube → done/
 ```
 
-**Paylaşım şu an kapalı.** Zamanlama yok, elle başlatılsa bile iki kilit açılmadan hiçbir şey yüklenmez.
+Her gün **21.00** ve **02.00**'de (Türkiye, kış saati; New York'ta 13.00 ve 18.00) sıradaki **onaylı** video çıkar. Kilitler açılana kadar zamanlama çalışsa bile hiçbir şey yüklenmez ve hata maili gelmez.
 
 ## Komutlar
 | Komut | Ne yapar |
@@ -15,6 +15,7 @@ topics.json → queue/*.json → kaynak kontrolü → Kokoro (ses) → Skia (ani
 | `python -m src.main verify all` | Kaynak sayfaları açar, alıntının gerçekten orada olduğuna bakar |
 | `python -m src.main render 001` | Videoyu üretir, `work/` içine koyar, yüklemez |
 | `python -m src.main draft` | Konu listesinden yapay zekâ taslağı yazar, `drafts/` içine koyar |
+| `python -m src.main ready` | Yüklenecek bir şey var mı, yoksa neden yok, onu söyler |
 | `python -m src.main post` | Sıradaki **onaylı** bölümü yükler (kilitli) |
 
 GitHub'da: **Actions → Preview** aynı videoları bulutta üretir, çalışmanın sayfasından indirirsin. Bu iş akışında YouTube anahtarı yoktur.
@@ -25,12 +26,17 @@ GitHub'da: **Actions → Preview** aynı videoları bulutta üretir, çalışman
 - İlk cümle en fazla 16 kelime. Metin 45-110 kelime.
 - Sahnedeki olaylar söylenen kelimeye bağlı. Metin değişip kelime kaybolursa üretim hata verir.
 
-## Neden günde 2 video otomatik değil?
-YouTube, 16 Temmuz 2026'da netleştirdiği [para kazanma kuralında](https://support.google.com/youtube/answer/1311392) şunları para kazanamaz sayıyor: görsel geçişleri, şablon hikâyeler ve seri üretim izlenimi veren yapay zekâ içeriği. Bu kanalın ilk tasarımı (3 yapay zekâ görseli + yakınlaştırma) tam olarak buydu. Şimdiki kurallar riski azaltır, sıfırlamaz: kararı kanala bakan kişi verir. Az ve özenli video, çok ve benzer videodan güvenli.
+## Günde 2 video nasıl çıkıyor?
+1. **Haftada bir toplu hazırlık:** 14 bölümün metni yazılır, kaynakları kontrol edilir, her birine kendi sahneleri çizilir.
+2. **Sen izlersin:** beğendiklerinin dosyasında `"approved": true` olur. Beğenmediğin kuyrukta bekler.
+3. **Gerisi otomatik:** `Post Short` günde 2 kez çalışır, sıradaki onaylı bölümü üretip YouTube'a gizli yükler. YouTube videoyu tam saatinde kendisi yayınlar, çünkü GitHub'ın zamanlaması saatlerce gecikebiliyor.
+4. Onaylı bölüm biterse sessizce bekler.
 
-**Taslak metnine güvenme.** Ücretsiz model denemede sayıları doğru kopyaladı ama bir çay kaşığının ağırlığını bütün yıldıza yazdı. Alıntı kontrolü bunu yakalayamaz, metni okuyan biri yakalar.
+### Para kazanma riski
+YouTube, 16 Temmuz 2026'da netleştirdiği [kuralda](https://support.google.com/youtube/answer/1311392) görsel geçişlerini, şablon hikâyeleri ve seri üretim izlenimi veren yapay zekâ içeriğini para kazanamaz sayıyor. Günde 2 video bu izlenimi artırır. Buradaki önlemler: her videonun kendi sahnesi, farklı biçim, ses ve renk, açıklamada kaynaklar ve yayından önce senin izlemen. Risk azalır, sıfırlanmaz. Bir hafta 14 iyi video yetişmezse sayıyı düşür, kaliteyi düşürme.
 
-Bir taslağı videoya çevirmek için ona **kendi konusunu anlatan en az bir sahne** çiz (`src/scenes/`). `generic.py` içindekiler yardımcı parçalardır.
+### Taslak yazıcı
+`draft` komutu ücretsiz bir modele taslak yazdırır. **Metnine güvenme:** denemede sayıları doğru kopyaladı ama bir çay kaşığının ağırlığını bütün yıldıza yazdı. Taslaklar kendiliğinden kuyruğa girmez.
 
 ## Lisanslar
 | Parça | Kaynak | Ticari kullanım |
@@ -47,18 +53,33 @@ Bir taslağı videoya çevirmek için ona **kendi konusunu anlatan en az bir sah
 - `CF_ACCOUNT_ID`, `CF_API_TOKEN`: zaten ekli. Sadece taslak yazıcı ve AI görsel için gerekli.
 - `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`: **eksik**.
 
-YouTube anahtarları:
-1. [Google Cloud Console](https://console.cloud.google.com)'da **kanalın Google hesabıyla** bir proje aç, **YouTube Data API v3**'ü etkinleştir.
-2. **OAuth consent screen**'i doldur ve **In production** yap. "Testing" kalırsa token 7 günde bir ölür.
-3. **Credentials → Create → OAuth client ID → Desktop app**, JSON'u `scripts/client_secret.json` olarak kaydet (GitHub'a gitmez).
-4. Bilgisayarında: `pip install google-auth-oauthlib` ve `python scripts/get_youtube_token.py`.
-5. Kanalın hesabıyla giriş yap. Ekrana çıkan 3 değeri Secrets'a ekle, kimseye gönderme.
+### YouTube'u bağlamak (yaklaşık 10 dakika, bir kere)
+Tarayıcıda **sadece kanalın Google hesabı** açık olsun. En kolayı gizli pencere açıp o hesapla girmek.
+
+1. **Anahtarı oluştur:** [Google'ın kişisel uygulama sayfasını](https://console.cloud.google.com/auth/overview/personal) aç. Uygulama türü olarak **Desktop app** seç, şartları okuyup kabul et, **Continue**'ya bas.
+2. **Dosyayı indir:** Çıkan pencerede **Download JSON**'a bas. Pencereyi kapatınca bir daha indirilemiyor.
+3. **YouTube'u aç:** [YouTube Data API v3](https://console.cloud.google.com/apis/library/youtube.googleapis.com) sayfasında üstte **aynı proje** (genelde `personal-mode-app`) seçiliyken **Enable**'a bas.
+4. **Kalıcı izni al:** Bilgisayarında repo klasöründe:
+   ```
+   pip install google-auth-oauthlib
+   python scripts/get_youtube_token.py
+   ```
+   Tarayıcıda yine kanalın hesabını seç, izin ver.
+5. **GitHub'a ekle:** Ekrana çıkan 3 değeri [Secrets sayfasına](https://github.com/eeymens/Fact-Orbit/settings/secrets/actions) **New repository secret** ile tek tek ekle. İndirdiğin JSON'u sil. Bu değerleri kimseye, Claude'a da gönderme.
+
+Takılırsan:
+- **`client_user_mismatch`:** Farklı hesapla girmişsin. Anahtarı oluşturan hesapla gir.
+- **`API has not been used` ya da `accessNotConfigured`:** 3. adım başka projede yapılmış.
+- **"Google hasn't verified this app":** Kişisel sayfa yerine eski usul (External) proje açmışsın. Kendi uygulaman olduğu için **Advanced → Go to ...** ile geçebilirsin, ama o projede **Audience → Publish app** yapılmazsa izin 7 günde bir düşer. Kişisel sayfadan yeniden başlamak daha kolay.
+- **Kişisel sayfa kanal hesabında açılmıyorsa** ya da kanal bir marka hesabıysa: External yolunu kullan.
 
 ## Paylaşımı açmak
-1. Videoyu izle. Beğendiysen `queue/` dosyasında `"approved": true` yap.
-2. **Variables** sekmesine `UPLOAD_ENABLED` = `yes` ekle. `YT_PRIVACY` boşken video **private** yüklenir.
-3. **Actions → Post Short**'u önce **Enable** et, sonra **Run workflow**. İlk video private gelsin, Studio'da kontrol et.
-4. Her şey yolundaysa `YT_PRIVACY` = `public`. Otomatik saat istersen `post.yml` içine `schedule` eklenir; o zaman da sadece onaylı bölümler çıkar.
+1. Videoları izle, hangilerinin çıkacağını söyle ya da `queue/` dosyasında `"approved": true` yap.
+2. [Variables sayfasına](https://github.com/eeymens/Fact-Orbit/settings/variables/actions) `UPLOAD_ENABLED` = `yes` ekle.
+3. **Actions → Post Short → Enable workflow**, sonra **Run workflow**. `YT_PRIVACY` boş olduğu için ilk video **gizli** gelir, Studio'da kontrol et.
+4. Doğru görünüyorsa `YT_PRIVACY` = `public` ekle. Bundan sonra günde 2 video kendi saatinde çıkar.
+
+**Durdurmak:** `UPLOAD_ENABLED`'ı sil. Yüklenmiş ama saati gelmemiş videoyu Studio'dan kaldırırsın.
 
 ## Geliştirme
 ```
