@@ -1,0 +1,30 @@
+name: Try YouTube upload
+
+# Started by hand only. Uploads one episode as PRIVATE with "TEST:" in its title, to prove that the keys work.
+# It cannot publish: no publishing time is set and the privacy is fixed in the code. The daily run stays locked.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Start of a file name in queue/ (for example 001)"
+        default: "001"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: try-upload
+
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EPISODE: ${{ inputs.episode }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - run: python -m src.main try-upload "$EPISODE"
