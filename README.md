@@ -12,7 +12,8 @@ Her gün **21.00** ve **02.00**'de (Türkiye, kış saati; New York'ta 13.00 ve 
 | Komut | Ne yapar |
 |---|---|
 | `python -m src.main check` | Kuyruktaki her bölümü kurallara göre denetler |
-| `python -m src.main verify all` | Kaynak sayfaları açar, alıntının gerçekten orada olduğuna bakar |
+| `python -m src.main verify all` | Kaynak sayfaları açar, alıntının gerçekten orada olduğuna bakar. Site o gün kapalıysa daha önce bulunduğu tarihe (`checked`) güvenir |
+| `python -m src.main stamp 015` | Aynı kontrolü yapar, bulduğu alıntıya tarih damgası koyar |
 | `python -m src.main render 001` | Videoyu üretir, `work/` içine koyar, yüklemez |
 | `python -m src.main draft` | Konu listesinden yapay zekâ taslağı yazar, `drafts/` içine koyar |
 | `python -m src.main ready` | Yüklenecek bir şey var mı, yoksa neden yok, onu söyler |

@@ -1,0 +1,27 @@
+{
+  "id": "005-cloud-weight",
+  "number": 5,
+  "theme": "physics",
+  "format": "weigh-in",
+  "title": "That cloud weighs 500,000 kilograms",
+  "voice": "am_fenrir",
+  "speed": 1.06,
+  "look": {"font": "Poppins-ExtraBold", "display": "Poppins-ExtraBold", "bg": "#14406E", "ink": "#FFFFFF", "accent": "#FFD23F", "accent2": "#FF7B54", "dim": "#6FA3D0", "size": 86, "cut": "slide", "caption": "box"},
+  "music": {"mood": "curious", "seed": 31},
+  "scenes": [
+    {"say": "That fluffy little cloud weighs about 500,000 kilograms.", "visual": "cloud_hook", "hold": 0.2},
+    {"say": "Picture a block of cloud, one kilometer on every side. Each cubic meter holds just half a gram of water.", "visual": "cloud_cube", "hold": 0.2},
+    {"say": "But there are a billion of those cubic meters. Half a gram, a billion times, is 500 tons.", "visual": "cloud_sum", "hold": 0.4},
+    {"say": "So why doesn't it fall? The same block of dry air weighs even more. The cloud floats on it, like oil on water.", "visual": "cloud_float", "hold": 0.3},
+    {"say": "Half a million kilos, held up by nothing but air.", "visual": "cloud_end", "hold": 0.6}
+  ],
+  "claims": [
+    {"text": "A one cubic kilometre cumulus holds about 500,000 kg of water", "url": "https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh", "publisher": "USGS", "quote": "about 500,000 kilograms", "checked": "2026-12-22 7a7c944a"},
+    {"text": "About half a gram of water per cubic metre", "url": "https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh", "publisher": "USGS", "quote": "0.5 gram per cubic meter", "checked": "2026-12-22 f111aa22"},
+    {"text": "A cubic kilometre is a billion cubic metres", "url": "https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh", "publisher": "USGS", "quote": "1 billion cubic meters", "checked": "2026-12-22 c90546e0"},
+    {"text": "Cloud is less dense than the same volume of dry air, so it floats", "url": "https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh", "publisher": "USGS", "quote": "less than the density of the same amount of dry air", "checked": "2026-12-22 dae83057"}
+  ],
+  "description": "A fair-weather cloud one kilometre on each side holds about 500 tons of water, spread so thin that the air around it is still heavier.",
+  "tags": ["clouds", "weather"],
+  "approved": false
+}

@@ -44,7 +44,7 @@ def draw(k: Kit, groups, t):
         words = [w.upper() for w in words]
     size = look.get("size", 96)
     ft = font(f, size)
-    space = ft.measureText(" ") * (1.6 if style == "box" else 1.45)
+    space = max(ft.measureText(" ") * 1.5, size * .36)
     ws = [ft.measureText(w) for w in words]
     total = sum(ws) + space * (len(words) - 1)
     if total > MAX_W:
@@ -62,7 +62,8 @@ def draw(k: Kit, groups, t):
     for i, (w, ww) in enumerate(zip(words, ws)):
         on = i == now
         c = (look["bg"] if style == "box" else look["accent"]) if on else look["ink"]
-        sc = 1 + (.09 * pop(t, g["words"][i]["start"] - .03, .22) if on and style != "box" else 0)
+        grow = min(.09, .6 * space / max(ww, 1))          # never swallow the gap to the next word
+        sc = 1 + (grow * pop(t, g["words"][i]["start"] - .03, .22) if on and style != "box" else 0)
         k.text(w, x + ww / 2, Y, size, c, f=f, stroke=0 if on and style == "box" else size * .2,
                stroke_c=look["bg"], scale=sc)
         x += ww + space

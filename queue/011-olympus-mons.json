@@ -1,0 +1,28 @@
+{
+  "id": "011-olympus-mons",
+  "number": 11,
+  "theme": "space",
+  "format": "cross-section",
+  "title": "This volcano makes Everest look small",
+  "voice": "am_fenrir",
+  "speed": 1.06,
+  "look": {"font": "Anton-Regular", "display": "Anton-Regular", "bg": "#2B120C", "ink": "#FFEFE2", "accent": "#FF8C42", "accent2": "#F2D0A4", "dim": "#7A4A36", "size": 120, "cut": "slide", "case": "upper"},
+  "music": {"mood": "wonder", "seed": 127},
+  "scenes": [
+    {"say": "There's a volcano that makes Mount Everest look small.", "visual": "oly_hook", "hold": 0.4},
+    {"say": "Olympus Mons, on Mars, stands about 22 kilometers high. Everest doesn't even reach 9.", "visual": "oly_bars", "hold": 0.3},
+    {"say": "It isn't steep, though. The slopes rise only a few degrees at a time. But it covers more ground than the whole Hawaiian volcano chain.", "visual": "oly_slope", "hold": 0.3},
+    {"say": "Why so big? On Earth, plates slide over hot spots, so you get a row of volcanoes. Mars has no moving plates. The lava just kept piling up.", "visual": "oly_plate", "hold": 0.3},
+    {"say": "And nobody has climbed it. The first footprints are still up for grabs.", "visual": "oly_end", "hold": 0.7}
+  ],
+  "claims": [
+    {"text": "Olympus Mons is 21.9 km tall", "url": "https://science.nasa.gov/photojournal/pj-olympus-mons-26/", "publisher": "NASA Photojournal", "quote": "Olympus Mons is 21.9km", "checked": "2026-12-22 9e858ce3"},
+    {"text": "Everest is 29,032 feet, about 8.8 km", "url": "https://science.nasa.gov/photojournal/pj-olympus-mons-26/", "publisher": "NASA Photojournal", "quote": "Mt Everest is only 29,032 feet tall", "checked": "2026-12-22 340d99d6"},
+    {"text": "Slopes rise only a few degrees at a time", "url": "https://apod.nasa.gov/apod/ap230404.html", "publisher": "NASA APOD", "quote": "typically rise only a few degrees at a time", "checked": "2026-12-22 eeeb736b"},
+    {"text": "It covers more area than the Hawaiian volcano chain", "url": "https://apod.nasa.gov/apod/ap230404.html", "publisher": "NASA APOD", "quote": "an area greater than the entire Hawaiian volcano chain", "checked": "2026-12-22 b96178cf"},
+    {"text": "Mars has no plates moving over hot spots", "url": "https://science.nasa.gov/resource/mars-in-a-minute-how-did-mars-get-such-enormous-mountains/", "publisher": "NASA Science", "quote": "Mars doesn't have tectonic plates that move over hotspots", "checked": "2026-12-22 ff045891"}
+  ],
+  "description": "Olympus Mons on Mars is about 22 km high. Without moving plates, the lava kept building in one place.",
+  "tags": ["mars", "volcano", "olympus mons"],
+  "approved": false
+}

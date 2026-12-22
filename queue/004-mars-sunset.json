@@ -24,11 +24,11 @@
   ],
   "claims": [
     {"text": "Curiosity photographed the sunset on 15 April 2015 in Gale Crater",
-     "url": "https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/", "publisher": "NASA JPL", "quote": "April 15, 2015"},
+     "url": "https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/", "publisher": "NASA JPL", "quote": "April 15, 2015", "checked": "2026-12-22 378a56b9"},
     {"text": "Fine dust lets blue light through and keeps it near the Sun",
-     "url": "https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/", "publisher": "NASA JPL", "quote": "it stays closer to the direction of the sun than light of other colors does"},
+     "url": "https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/", "publisher": "NASA JPL", "quote": "it stays closer to the direction of the sun than light of other colors does", "checked": "2026-12-22 7c72f466"},
     {"text": "The rest of the sky is yellow to orange",
-     "url": "https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/", "publisher": "NASA Science", "quote": "The rest of the sky is yellow to orange"}
+     "url": "https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/", "publisher": "NASA Science", "quote": "The rest of the sky is yellow to orange", "checked": "2026-12-22 5636545c"}
   ],
   "description": "Curiosity's camera caught the Sun setting over Gale Crater. Fine dust keeps blue light close to the Sun and spreads the rest across the sky.",
   "tags": ["mars", "curiosity rover", "sunset"],

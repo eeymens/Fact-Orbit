@@ -24,13 +24,13 @@
   ],
   "claims": [
     {"text": "One rotation takes 243 Earth days",
-     "url": "https://science.nasa.gov/venus/venus-facts/", "publisher": "NASA Science", "quote": "243 Earth days long"},
+     "url": "https://science.nasa.gov/venus/venus-facts/", "publisher": "NASA Science", "quote": "243 Earth days long", "checked": "2026-12-22 a6e25f71"},
     {"text": "One orbit takes 225 Earth days",
-     "url": "https://science.nasa.gov/venus/venus-facts/", "publisher": "NASA Science", "quote": "225 Earth days"},
+     "url": "https://science.nasa.gov/venus/venus-facts/", "publisher": "NASA Science", "quote": "225 Earth days", "checked": "2026-12-22 4dc1a885"},
     {"text": "It spins backwards and the Sun rises in the west",
-     "url": "https://science.nasa.gov/venus/venus-facts/", "publisher": "NASA Science", "quote": "the Sun would rise in the west and set in the east"},
+     "url": "https://science.nasa.gov/venus/venus-facts/", "publisher": "NASA Science", "quote": "the Sun would rise in the west and set in the east", "checked": "2026-12-22 0411a771"},
     {"text": "Sunrise to sunrise takes 2802 hours, about 117 Earth days",
-     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html", "publisher": "NASA NSSDC", "quote": "2802.0"}
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html", "publisher": "NASA NSSDC", "quote": "2802.0", "checked": "2026-12-22 50c9ae87"}
   ],
   "description": "Venus laps the Sun in about 225 Earth days but needs about 243 to turn once, and it turns backwards. That mismatch makes its sunrise-to-sunrise day about 117 Earth days.",
   "tags": ["venus", "planets", "solar system"],

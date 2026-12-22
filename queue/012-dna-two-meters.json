@@ -1,0 +1,27 @@
+{
+  "id": "012-dna-two-meters",
+  "number": 12,
+  "theme": "biology",
+  "format": "zoom",
+  "title": "Two meters of DNA hide in one cell",
+  "voice": "af_bella",
+  "speed": 1.05,
+  "look": {"font": "ArchivoBlack-Regular", "display": "ArchivoBlack-Regular", "bg": "#1A1040", "ink": "#F4F0FF", "accent": "#FF6FB5", "accent2": "#5CE1E6", "dim": "#6B5AA8", "size": 84, "cut": "flash", "caption": "box"},
+  "music": {"mood": "curious", "seed": 139},
+  "scenes": [
+    {"say": "Almost every cell in your body hides two meters of DNA.", "visual": "dna_hook", "hold": 0.3},
+    {"say": "It's packed into the nucleus, which is only about 6 thousandths of a millimeter wide.", "visual": "dna_nucleus", "hold": 0.4},
+    {"say": "That's like stuffing 40 kilometers of very fine thread into a tennis ball.", "visual": "dna_ball", "hold": 0.4},
+    {"say": "The trick? DNA wraps around proteins called histones, like thread on tiny spools. Then it packs tighter, and tighter.", "visual": "dna_spool", "hold": 0.3},
+    {"say": "And you can't even fold a fitted sheet.", "visual": "dna_end", "hold": 0.8}
+  ],
+  "claims": [
+    {"text": "About 2 metres of DNA per cell", "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26834/", "publisher": "NCBI Bookshelf", "quote": "approximately 2 meters of DNA if stretched end-to-end", "checked": "2026-12-22 7c808855"},
+    {"text": "A nucleus is about 6 micrometres across", "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26834/", "publisher": "NCBI Bookshelf", "quote": "only about 6 μm in diameter", "checked": "2026-12-22 b07bac73"},
+    {"text": "Like 40 km of thread in a tennis ball", "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26834/", "publisher": "NCBI Bookshelf", "quote": "packing 40 km (24 miles) of extremely fine thread into a tennis ball", "checked": "2026-12-22 d37a9aa9"},
+    {"text": "DNA is wound around histone proteins", "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26834/", "publisher": "NCBI Bookshelf", "quote": "wound around a protein core formed from histones", "checked": "2026-12-22 b622e5ae"}
+  ],
+  "description": "Each nucleus packs about two metres of DNA into six thousandths of a millimetre, with the help of histone spools.",
+  "tags": ["dna", "cells", "genetics"],
+  "approved": false
+}
