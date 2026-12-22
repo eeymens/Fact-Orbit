@@ -3,11 +3,12 @@
   python -m src.main check               every rule for every queued episode
   python -m src.main verify  [id]        open the sources and look for the quoted words
   python -m src.main stamp   [id]        the same, and notes in the file that the words were found
-  python -m src.main render  [id|all]    make the video, never uploads
+  python -m src.main render  [id|all] [en|tr|all]   make the video, never uploads
+  python -m src.main dub     [id|all]    Turkish sound track for the English video, same length
   python -m src.main draft   [topic-id]  machine-written draft into drafts/, never posted
   python -m src.main ready               say whether `post` would do anything, never fails
   python -m src.main try-upload 001      render one episode and upload it as private, never published by itself
-  python -m src.main post                render + upload the next approved episode (off by default)
+  python -m src.main post                render + upload the approved episodes ahead of their slots (off by default)
 """
 import json
 import os
@@ -17,18 +18,20 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import config, episode
+from . import config, episode, turkish
 
 
-def queued(key=None):
-    paths = sorted(config.QUEUE_DIR.glob("*.json")) + sorted(config.DRAFT_DIR.glob("*.json"))
+def queued(key=None, posted=False):
+    if posted and key == "all":
+        return sorted([*config.QUEUE_DIR.glob("*.json"), *config.DONE_DIR.glob("*.json")], key=lambda p: p.name)
+    paths = sorted([*config.QUEUE_DIR.glob("*.json"), *(config.DONE_DIR.glob("*.json") if posted else ())]) + sorted(config.DRAFT_DIR.glob("*.json"))
     if key and key != "all":
         paths = [p for p in paths if p.name.startswith(key)]
         if not paths:
             raise SystemExit(f"No episode starts with '{key}'")
     elif key is None:
         paths = paths[:1]
-    return [p for p in paths if p.parent == config.QUEUE_DIR or (key and key != "all")]
+    return [p for p in paths if p.parent != config.DRAFT_DIR or (key and key != "all")]
 
 
 def cmd_check(_=None):
@@ -89,13 +92,25 @@ def make(ep):
     return video, ep      # ep now carries the picture credits
 
 
-def cmd_render(key=None):
+def cmd_render(key=None, lang="en"):
     for p in queued(key):
         ep = episode.load(p)
         probs = episode.problems(ep, episode.everything()) if p.parent == config.QUEUE_DIR else []
         if probs:
             raise SystemExit(f"{p.name}: " + "; ".join(probs))
-        make(ep)
+        if lang in ("en", "all"):
+            make(ep)
+        if lang in ("tr", "all") and "tr" in ep:
+            make(turkish.episode(ep))
+    return 0
+
+
+def cmd_dub(key=None):
+    from . import dub
+    for p in queued(key or "all", posted=True):
+        ep = episode.load(p)
+        print(ep["id"])
+        dub.make(ep)
     return 0
 
 
@@ -130,31 +145,37 @@ def cmd_ready(_=None):
 
 
 def cmd_post(_=None):
+    """Uploads the approved episodes ahead of time, each with its own slot. An episode leaves the queue as soon as it is up."""
     from . import youtube
-    p, ep = next_approved()
-    if not ep:
-        print("Nothing approved in the queue. Nothing posted.")
-        return 0
-    youtube.guard(ep)                      # before spending minutes on a render
-    probs = episode.problems(ep, episode.everything())
-    if probs:
-        raise SystemExit(f"{p.name} broke a rule, not posting: {probs}")
-    if not _verify(ep):
-        # Sources were checked before approval. A museum site being down today is no reason to skip a day.
-        print("  A source did not answer today; it was verified before approval, so the post goes on.")
-    yt = youtube.connect()
-    now = datetime.now(timezone.utc)
-    slot = None
-    if config.YT_PRIVACY == "public":
-        slot = youtube.next_slot(now, [episode.load(x).get("publish_at") for x in config.DONE_DIR.glob("*.json")])
-    video, full = make(ep)
-    vid = youtube.upload(yt, video, full, slot, Path(video).with_name("cover.jpg"))
-    print(f"Uploaded: https://youtube.com/shorts/{vid}, " + (f"public at {slot:%Y-%m-%d %H:%M} UTC" if slot else config.YT_PRIVACY))
-    ep.update(youtube_id=vid, posted_at=now.isoformat(), privacy=config.YT_PRIVACY)
-    if slot:
-        ep["publish_at"] = slot.isoformat()
-    (config.DONE_DIR / p.name).write_text(json.dumps(ep, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    p.unlink()
+    yt = None
+    for n in range(config.UPLOAD_BATCH):
+        p, ep = next_approved()
+        if not ep:
+            print("Nothing approved is left in the queue.")
+            return 0
+        youtube.guard(ep)                      # before spending minutes on a render
+        probs = episode.problems(ep, episode.everything())
+        if probs:
+            raise SystemExit(f"{p.name} broke a rule, not posting: {probs}")
+        if not _verify(ep):
+            # Sources were checked before approval. A museum site being down today is no reason to skip a day.
+            print("  A source did not answer today; it was verified before approval, so the post goes on.")
+        yt = yt or youtube.connect()
+        video, full = make(ep)
+        now, slot = datetime.now(timezone.utc), None
+        if config.YT_PRIVACY == "public":
+            slot = youtube.next_slot(now, [episode.load(x).get("publish_at") for x in config.DONE_DIR.glob("*.json")])
+        try:
+            vid = youtube.upload(yt, video, full, slot, Path(video).with_name("cover.jpg"))
+        except youtube.Full as e:
+            print(f"Bugünlük bu kadar, {n} video yüklendi: {e}")
+            return 0
+        print(f"Uploaded: https://youtube.com/shorts/{vid}, " + (f"public at {slot:%Y-%m-%d %H:%M} UTC" if slot else config.YT_PRIVACY))
+        ep.update(youtube_id=vid, posted_at=now.isoformat(), privacy=config.YT_PRIVACY)
+        if slot:
+            ep["publish_at"] = slot.isoformat()
+        (config.DONE_DIR / p.name).write_text(json.dumps(ep, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        p.unlink()
     return 0
 
 
@@ -179,12 +200,12 @@ def cmd_draft(key=None):
 
 
 def main(argv):
-    cmd = {"check": cmd_check, "verify": cmd_verify, "stamp": cmd_stamp, "render": cmd_render, "draft": cmd_draft, "ready": cmd_ready, "post": cmd_post,
+    cmd = {"check": cmd_check, "verify": cmd_verify, "stamp": cmd_stamp, "render": cmd_render, "dub": cmd_dub, "draft": cmd_draft, "ready": cmd_ready, "post": cmd_post,
            "try-upload": cmd_try}
     if not argv or argv[0] not in cmd:
         print(__doc__)
         return 2
-    return cmd[argv[0]](*argv[1:2])
+    return cmd[argv[0]](*argv[1:3])
 
 
 if __name__ == "__main__":

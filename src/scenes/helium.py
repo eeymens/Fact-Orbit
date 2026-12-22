@@ -73,7 +73,7 @@ def hel_hook(k, t, s):
     k.tag("FOUND HERE FIRST", W / 2, 262, 92, k.accent, k.bg, scale=pop(t, su + .1), r=14)
     if z:
         k.image(sphere("earth", 170, .1 + t * .03, ambient=.2, rim=(150, 200, 255)), lerp(W + 260, 790, z), 1010)
-        k.tag("NOT HERE YET", lerp(W + 260, 790, z) - 70, 1190, 70, "#FFFFFF", k.bg, scale=pop(t, e), r=14)
+        k.tag("NOT HERE YET", lerp(W + 190, k.keep("NOT HERE YET", 720, 70), z), 1190, 70, "#FFFFFF", k.bg, scale=pop(t, e), r=14)
 
 
 @scene(lambda s: [(s.at("eclipse") - .1, "hit", .7), (s.at("split"), "whoosh", .9), (s.at("colors") - .1, "ding", .8)])

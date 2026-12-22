@@ -13,7 +13,9 @@
     {"say": "A diamond is pure carbon. The same element that burns in wood.", "visual": "dia_carbon", "hold": 0.2},
     {"say": "It just needs more heat. In air, a diamond catches fire at about 900 degrees Celsius.", "visual": "dia_heat", "hold": 0.3},
     {"say": "Then every carbon atom grabs oxygen and drifts away as gas, mostly carbon dioxide.", "visual": "dia_react", "hold": 0.3},
-    {"say": "The chemist Lavoisier actually did this. Very expensive air.", "visual": "dia_end", "hold": 0.7}
+    {"say": "The chemist Lavoisier actually did this. Very expensive air.", "visual": "dia_end", "hold": 0.7},
+    {"say": "Which material should we put to the test next? You choose in the comments.",
+     "visual": "ask_reel", "params": {"ideas": ["gold", "glass", "ice"]}, "hold": 0.8}
   ],
   "claims": [
     {"text": "Diamond can be burned", "url": "https://www.wtamu.edu/~cbaird/sq/2014/03/27/can-you-light-diamond-on-fire/", "publisher": "West Texas A&M University", "quote": "diamond can be burned", "checked": "2026-12-22 a009886d"},
@@ -23,5 +25,20 @@
   ],
   "description": "Diamond is carbon, so with enough heat and oxygen it burns and leaves as gas.",
   "tags": ["diamond", "carbon", "lavoisier"],
-  "approved": false
+  "approved": true,
+  "tr": {
+    "title": "Elmas sonsuza kadar kalmaz, yanar",
+    "description": "Elmas karbondur. Yeterli ısı ve oksijenle yanar ve gaz olup gider.",
+    "voice": "0",
+    "speed": 1.05,
+    "say": [
+      "Elmas sonsuz {değil|not}. Onu {yakabilirsin|burn}.",
+      "Elmas saf {karbon|carbon}. {Odunda|the} {yanan|burns} element de {bu|wood}.",
+      "Sadece {daha|more} çok ısı ister. Havada yaklaşık 900 derecede {alev|catches} alır.",
+      "Sonra her karbon atomu {oksijeni|grabs|oxygen} kapıp {gaz|gas} olarak uçar gider, çoğu da {karbondioksit|dioxide} olur.",
+      "Kimyager {Lavoisier|lavoisier|=Lavuaziye} bunu gerçekten yaptı. {Çok|very} pahalı bir {hava|air}.",
+      "Sırada hangi maddeyi teste sokalım? Yorumlarda sen seç."
+    ],
+    "labels": {"FOREVER": "SONSUZA DEK", "FLAMMABLE": "YANICI", "WOOD": "ODUN", "DIAMOND": "ELMAS", "SAME ELEMENT: CARBON": "AYNI ELEMENT: KARBON", "1 RING": "1 YÜZÜK", "0 DIAMONDS": "0 ELMAS", "1 DIAMOND": "1 ELMAS", "LAVOISIER WAS HERE": "LAVOISIER BURADAYDI", "AIR: $$$$$": "HAVA: $$$$$", "NEXT VIDEO:": "SIRADAKİ VİDEO:", "YOU DECIDE": "SEN SEÇ", "gold": "altın", "glass": "cam", "ice": "buz"}
+  }
 }

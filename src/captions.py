@@ -1,6 +1,7 @@
 """Captions: two or three words at a time, the spoken word marked. Drawn inside Shorts' safe area."""
 import re
 
+from . import turkish
 from .kit import Kit, W, font, pop
 
 Y = 1392          # Shorts covers roughly the bottom 20% with its own buttons and title
@@ -41,7 +42,7 @@ def draw(k: Kit, groups, t):
     f, style = look["font"], look.get("caption", "color")
     words = [clean(w["word"]) for w in g["words"]]
     if look.get("case") == "upper":
-        words = [w.upper() for w in words]
+        words = [turkish.upper(w) if look.get("lang") == "tr" else w.upper() for w in words]
     size = look.get("size", 96)
     ft = font(f, size)
     space = max(ft.measureText(" ") * 1.5, size * .36)
@@ -65,6 +66,6 @@ def draw(k: Kit, groups, t):
         grow = min(.09, .6 * space / max(ww, 1))          # never swallow the gap to the next word
         sc = 1 + (grow * pop(t, g["words"][i]["start"] - .03, .22) if on and style != "box" else 0)
         k.text(w, x + ww / 2, Y, size, c, f=f, stroke=0 if on and style == "box" else size * .2,
-               stroke_c=look["bg"], scale=sc)
+               stroke_c=look["bg"], scale=sc, own=True)
         x += ww + space
     k.c.restore()

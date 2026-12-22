@@ -20,7 +20,9 @@
     {"say": "So the rest of the sky glows yellow and orange, and only the patch around the Sun turns blue.",
      "visual": "photo", "params": {"nasa_id": "PIA19400", "from": [0.5, 0.42, 2.2], "to": [0.5, 0.45, 1.0]}, "hold": 0.2},
     {"say": "On Earth we chase red sunsets. On Mars, you'd chase the blue one.",
-     "visual": "statement", "params": {"lines": ["EARTH: RED", "MARS: BLUE"]}, "hold": 0.4}
+     "visual": "statement", "params": {"lines": ["EARTH: RED", "MARS: BLUE"]}, "hold": 0.4},
+    {"say": "Got a space question? Comment it, and it could be our next video.",
+     "visual": "ask_reel", "params": {"ideas": ["black holes", "moon dust", "comets"]}, "hold": 0.8}
   ],
   "claims": [
     {"text": "Curiosity photographed the sunset on 15 April 2015 in Gale Crater",
@@ -32,5 +34,20 @@
   ],
   "description": "Curiosity's camera caught the Sun setting over Gale Crater. Fine dust keeps blue light close to the Sun and spreads the rest across the sky.",
   "tags": ["mars", "curiosity rover", "sunset"],
-  "approved": false
+  "approved": true,
+  "tr": {
+    "title": "Bu gün batımı gerçek ve mavi",
+    "description": "Curiosity'nin kamerası, Güneş'i Gale Krateri'nin üstünde batarken yakaladı. İnce toz mavi ışığı Güneş'in yakınında tutar, gerisini gökyüzüne dağıtır.",
+    "voice": "9",
+    "speed": 1.05,
+    "say": [
+      "Bu gerçek bir gün batımı ve rengi mavi.",
+      "Curiosity adlı keşif aracı bunu Nisan 2015'te {Mars'ta|mars} çekti.",
+      "Mars'ın havası çok ince {tozla|dust} dolu. {Mavi|blue} ışık bu tozun içinden geçip Güneş'in yakınında kalıyor. Sarı ve {kırmızı|red} ise bütün gökyüzüne dağılıyor.",
+      "Bu yüzden gökyüzünün kalanı sarı ve turuncu parlarken sadece Güneş'in çevresi maviye dönüyor.",
+      "Dünya'da kızıl gün batımı ararız. Mars'ta olsan mavisini arardın.",
+      "Uzayla ilgili bir sorun mu var? Yorumlara yaz, sıradaki videomuz o olabilir."
+    ],
+    "labels": {"GALE CRATER, MARS": "GALE KRATERİ, MARS", "FINE DUST": "İNCE TOZ", "SUN": "GÜNEŞ", "EARTH: RED": "DÜNYA: KIZIL", "MARS: BLUE": "MARS: MAVİ", "NEXT VIDEO:": "SIRADAKİ VİDEO:", "YOU DECIDE": "SEN SEÇ", "black holes": "kara delikler", "moon dust": "Ay tozu", "comets": "kuyruklu yıldızlar"}
+  }
 }

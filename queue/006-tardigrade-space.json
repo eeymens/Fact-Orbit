@@ -13,7 +13,9 @@
     {"say": "It's a tardigrade, about one millimeter long. In 2007, a capsule carried some around the Earth for 12 days.", "visual": "tardi_orbit", "hold": 0.2},
     {"say": "The trick? It dries out and curls into a ball. Its metabolism can drop to 0.01 percent of normal.", "visual": "tardi_tun", "hold": 0.3},
     {"say": "Kept safe from the radiation, 68 percent survived open space.", "visual": "tardi_count", "hold": 0.4},
-    {"say": "Just add water. A few hours later, it walks off.", "visual": "tardi_wake", "hold": 0.6}
+    {"say": "Just add water. A few hours later, it walks off.", "visual": "tardi_wake", "hold": 0.6},
+    {"say": "Who's the next tiny survivor? Name one in the comments.",
+     "visual": "ask_bubbles", "params": {"ideas": ["cockroach", "cactus", "wood frog"]}, "hold": 0.8}
   ],
   "claims": [
     {"text": "Up to about a millimetre long", "url": "https://www.smithsonianmag.com/science-nature/how-does-the-tiny-waterbear-survive-in-outer-space-30891298/", "publisher": "Smithsonian Magazine", "quote": "no longer than one millimeter in length", "checked": "2026-12-22 937c9ec9"},
@@ -24,5 +26,20 @@
   ],
   "description": "Dried-out tardigrades rode outside a capsule in 2007. Most of those shielded from radiation came back to life with water.",
   "tags": ["tardigrade", "space", "animals"],
-  "approved": false
+  "approved": true,
+  "tr": {
+    "title": "Bu hayvan uzaya giysisiz çıktı",
+    "description": "Kurutulmuş su ayıları 2007'de bir kapsülün dışında uzaya gitti. Radyasyondan korunanların çoğu, su verilince yeniden canlandı.",
+    "voice": "4",
+    "speed": 1.05,
+    "say": [
+      "Bu hayvan uzaya {giysisiz|no} çıktı ve sağ {döndü|lived}.",
+      "Adı su ayısı, boyu yaklaşık {bir|one} {milimetre|millimeter}. {2007'de|in} bir kapsül {onları|carried} 12 gün boyunca Dünya'nın çevresinde dolaştırdı.",
+      "Sırrı ne? {Kuruyup|dries} {kıvrılıyor|curls} ve minik bir {topa|ball} dönüşüyor. {Metabolizması|its} normalin {yüzde|drop} {0,01'ine|percent} kadar düşebiliyor.",
+      "Radyasyondan korunanların yüzde 68'i uzay boşluğunda {hayatta|survived} kaldı.",
+      "Üstüne biraz {su|water} dök, yeter. Birkaç saat {sonra|later} kalkıp {yürüyor|walks}.",
+      "Sıradaki dayanıklı canlı hangisi olsun? Yorumlara bir isim yaz."
+    ],
+    "labels": {"NO SPACESUIT": "UZAY GİYSİSİ YOK", "STILL ALIVE": "HÂLÂ YAŞIYOR", "DAY {}": "{}. GÜN", "SEPTEMBER {}": "EYLÜL {}", "TUN": "KURU TOP", "METABOLISM": "METABOLİZMA", "SHIELDED FROM RADIATION": "RADYASYONDAN KORUNANLAR", "+ WATER": "+ SU", "BYE": "GÖRÜŞÜRÜZ", "WHAT'S NEXT?": "SIRADA NE OLSUN?", "YOU?": "SENCE?", "cockroach": "hamam böceği", "cactus": "kaktüs", "wood frog": "orman kurbağası"}
+  }
 }

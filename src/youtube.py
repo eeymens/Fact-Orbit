@@ -44,6 +44,10 @@ def explain(error):
     return next((HELP[r] for r in reasons if r in HELP), "YouTube yüklemeyi kabul etmedi.") + f" (Google: {text[:300]})"
 
 
+class Full(Exception):
+    """YouTube takes no more today. The rest waits in the queue, which is no failure."""
+
+
 def missing_keys():
     return [k for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN") if not getattr(config, k)]
 
@@ -99,7 +103,7 @@ def metadata(ep, publish_at=None, trial=False):
     return {
         "snippet": {
             "title": (("TEST: " if trial else "") + ep["title"])[:100],
-            "description": (f"{ep['description']}\n\n{label}:\n" + "\n".join(src) + f"\n\n{note}{credits}\n\n#shorts {hashes}")[:4900],
+            "description": (f"{ep['description']}\n\n{ep['scenes'][-1]['say']}\n\n{label}:\n" + "\n".join(src) + f"\n\n{note}{credits}\n\n#shorts {hashes}")[:4900],
             "tags": tags[:15],
             "categoryId": config.YT_CATEGORY,
             "defaultLanguage": lang,
@@ -140,7 +144,10 @@ def upload(yt, video: Path, ep: dict, publish_at=None, cover: Path | None = None
         while resp is None:
             _, resp = req.next_chunk(num_retries=5)      # waits and retries when Google or the network hiccups
     except HttpError as e:
-        raise SystemExit("HATA: " + explain(e)) from None
+        full = ("uploadLimitExceeded", "quotaExceeded", "rateLimitExceeded")
+        raise (Full(explain(e)) if any(r in str(getattr(e, "content", "")) for r in full) else SystemExit("HATA: " + explain(e))) from None
+    st = resp.get("status", {})
+    print(f"YouTube'un cevabı: video {resp['id']}, gizlilik {st.get('privacyStatus', '?')}, yayın saati {st.get('publishAt', 'yok')}")
     if cover and Path(cover).is_file():
         # The video is already up, so a cover that is refused must never fail the run and cause a second upload.
         try:

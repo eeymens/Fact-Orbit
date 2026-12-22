@@ -31,13 +31,22 @@ class Scene:
         self.start, self.end = span
         self.d = span[1] - span[0]
         self.name = spec["visual"]
-        self.words = [(re.sub(r"[^\w]", "", w["word"].lower()), w["start"] - span[0], w["end"] - span[0])
-                      for w in words if w["scene"] == index]
+        self.words = [(self._names(w), w["start"] - span[0], w["end"] - span[0]) for w in words if w["scene"] == index]
+
+    @staticmethod
+    def _names(w):
+        """What a word answers to: itself in English, its cues and its digits in another language."""
+        if "cues" not in w:
+            return {re.sub(r"[^\w]", "", w["word"].lower())}
+        return set(w["cues"]) | {re.sub(r"\D", "", d) for d in re.findall(r"\d[\d.,]*", w["word"])}
 
     def at(self, word, nth=0, end=False):
         """Scene time at which a word starts (or ends). Fails loudly so script edits can't desync a scene."""
         key = re.sub(r"[^\w]", "", str(word).lower())
-        hits = [w for w in self.words if w[0] == key]
+        hits = [w for w in self.words if key in w[0]]
+        exact = [w for w in self.words if f"{key}.{nth + 1}" in w[0]]      # "one.2" in a Turkish text
+        if exact:
+            return exact[0][2 if end else 1]
         if len(hits) <= nth:
             raise KeyError(f"{self.episode['id']} / {self.name}: '{word}' (#{nth + 1}) is not in the narration")
         return hits[nth][2 if end else 1]

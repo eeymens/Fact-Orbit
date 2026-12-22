@@ -60,6 +60,9 @@ def problems(ep: dict, others=()) -> list[str]:
     bad += [f"unknown scene '{v}'" for v in names if v not in reg]
     if len(names) < 4:
         bad.append("needs at least 4 scenes")
+    last = ep["scenes"][-1]
+    if not last["visual"].startswith("ask_") or "?" not in last["say"] and "comment" not in last["say"].lower():
+        bad.append("must end by asking for the next topic (a scene from scenes/ask.py)")
     if len(ep["claims"]) < 2:
         bad.append("needs at least 2 sourced claims")
     for c in ep["claims"]:
@@ -75,12 +78,17 @@ def problems(ep: dict, others=()) -> list[str]:
         s = similarity(ep["title"] + " " + text, o["title"] + " " + script(o))
         if s > .5:
             bad.append(f"too close to {o['id']} ({s:.0%} shared key words)")
+        if o["scenes"][-1]["say"] == last["say"]:
+            bad.append(f"asks the same closing question as {o['id']}")
     # Neighbours must not look or sound alike.
     prev = [o for o in others if o.get("number") == ep["number"] - 1]
     for o in prev:
-        same = [k for k in ("format", "voice") if o[k] == ep[k]] + (["palette"] if o["look"]["bg"] == ep["look"]["bg"] else [])
+        same = [k for k in ("format", "voice") if o[k] == ep[k]] + (["ending"] if o["scenes"][-1]["visual"] == last["visual"] else []) + (["palette"] if o["look"]["bg"] == ep["look"]["bg"] else [])
         if len(same) >= 2:
             bad.append(f"same {' and '.join(same)} as the previous video ({o['id']})")
+    if "tr" in ep and not bad:
+        from . import turkish
+        bad += turkish.problems(ep)
     return bad
 
 

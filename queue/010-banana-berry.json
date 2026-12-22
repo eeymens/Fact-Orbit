@@ -13,7 +13,9 @@
     {"say": "To a botanist, a berry has to grow from the ovary of one flower.", "visual": "berry_rule", "hold": 0.2},
     {"say": "Bananas, tomatoes and grapes pass. So does a pumpkin.", "visual": "berry_sort", "hold": 0.4},
     {"say": "The red part of a strawberry is the swollen base of the flower. And those dots? Each one is its own tiny fruit, with a seed inside.", "visual": "berry_parts", "hold": 0.3},
-    {"say": "So a strawberry is a whole crowd of fruits, pretending to be one.", "visual": "berry_end", "hold": 0.7}
+    {"say": "So a strawberry is a whole crowd of fruits, pretending to be one.", "visual": "berry_end", "hold": 0.7},
+    {"say": "Which food should we investigate next? Accuse one in the comments.",
+     "visual": "ask_bubbles", "params": {"ideas": ["peanuts", "honey", "tomatoes"]}, "hold": 0.8}
   ],
   "claims": [
     {"text": "Berries develop from the ovary", "url": "https://www.lsop.colostate.edu/?p=4277", "publisher": "Colorado State University", "quote": "Berries, by definition, develop from the ovary", "checked": "2026-12-22 98ad7493"},
@@ -23,5 +25,20 @@
   ],
   "description": "Botanists call bananas and pumpkins berries. A strawberry is the swollen base of a flower covered in tiny fruits.",
   "tags": ["botany", "fruit", "berries"],
-  "approved": false
+  "approved": true,
+  "tr": {
+    "title": "Muz üzümsü meyve, çilek değil",
+    "description": "Botanikte muz ve balkabağı üzümsü meyve sayılır. Çilek ise üstü minik meyvelerle kaplı, şişmiş bir çiçek tabanıdır.",
+    "voice": "2",
+    "speed": 1.05,
+    "say": [
+      "{Muz|banana} aslında {üzümsü|berry} bir meyve. {Çilek|strawberry} ise {değil|not}.",
+      "Botanikte üzümsü meyve, {tek|one} bir çiçeğin {yumurtalığından|ovary} {büyüyen|grow} meyvedir.",
+      "{Muz|bananas}, {domates|tomatoes} ve {üzüm|grapes} sınavı geçiyor. {Balkabağı|pumpkin} da öyle.",
+      "Çileğin kırmızı kısmı, çiçeğin {şişmiş|swollen} {tabanı|base}. Peki ya o {noktalar|dots}? Her biri kendi başına minicik bir {meyve|fruit}, içinde de bir {tohum|seed} var.",
+      "Yani çilek {koca|whole} bir {kalabalık|crowd}. {Tek|one} meyve {numarası|pretending} yapıyor.",
+      "Sırada hangi yiyeceği sorguya çekelim? Şüphelini yorumlara yaz."
+    ],
+    "labels": {"BERRY": "ÜZÜMSÜ", "NOT A BERRY": "ÜZÜMSÜ DEĞİL", "OVARY": "YUMURTALIK", "1 FLOWER, 1 OVARY": "1 ÇİÇEK, 1 YUMURTALIK", "BERRIES": "ÜZÜMSÜLER", "{} of {}": "{} / {}", "SWOLLEN FLOWER BASE": "ŞİŞMİŞ ÇİÇEK TABANI", "SEED": "TOHUM", "1 DOT = 1 FRUIT": "1 NOKTA = 1 MEYVE", "TOTALLY 1 BERRY": "KESİN TEK MEYVE", "WHAT'S NEXT?": "SIRADA NE OLSUN?", "YOU?": "SENCE?", "peanuts": "yer fıstığı", "honey": "bal", "tomatoes": "domates"}
+  }
 }

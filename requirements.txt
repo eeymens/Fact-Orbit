@@ -3,6 +3,7 @@ onnxruntime>=1.23
 misaki>=0.9.4,<0.10
 spacy>=3.8,<3.9
 num2words
+sherpa-onnx>=2.0
 phonemizer-fork
 espeakng-loader
 https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

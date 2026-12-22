@@ -6,7 +6,7 @@ Kaynağı kontrol edilmiş kısa bilim videoları üretir. Her video konusuna ö
 topics.json → queue/*.json → kaynak kontrolü → Kokoro (ses) → Skia (animasyon) → FFmpeg → sen izle, onayla → YouTube → done/
 ```
 
-Her gün **21.00** ve **02.00**'de (Türkiye, kış saati; New York'ta 13.00 ve 18.00) sıradaki **onaylı** video çıkar. Kilitler açılana kadar zamanlama çalışsa bile hiçbir şey yüklenmez ve hata maili gelmez.
+Her gün **21.00** ve **02.00**'de (Türkiye, kış saati; New York'ta 13.00 ve 18.00) sıradaki **onaylı** video çıkar. Onaylı bölüm kalmayınca zamanlama sessizce bekler, hata maili gelmez.
 
 ## Komutlar
 | Komut | Ne yapar |
@@ -14,11 +14,12 @@ Her gün **21.00** ve **02.00**'de (Türkiye, kış saati; New York'ta 13.00 ve 
 | `python -m src.main check` | Kuyruktaki her bölümü kurallara göre denetler |
 | `python -m src.main verify all` | Kaynak sayfaları açar, alıntının gerçekten orada olduğuna bakar. Site o gün kapalıysa daha önce bulunduğu tarihe (`checked`) güvenir |
 | `python -m src.main stamp 015` | Aynı kontrolü yapar, bulduğu alıntıya tarih damgası koyar |
-| `python -m src.main render 001` | Videoyu üretir, `work/` içine koyar, yüklemez |
+| `python -m src.main render 001` | Videoyu üretir, `work/` içine koyar, yüklemez. Sonuna `tr` yazarsan yazıları da Türkçe bir sürüm çıkar |
+| `python -m src.main dub 001` | Aynı videonun Türkçe ses izini `work/turkce/` içine koyar |
 | `python -m src.main draft` | Konu listesinden yapay zekâ taslağı yazar, `drafts/` içine koyar |
 | `python -m src.main ready` | Yüklenecek bir şey var mı, yoksa neden yok, onu söyler |
 | `python -m src.main try-upload 001` | Bir bölümü **gizli** deneme olarak yükler, sadece YouTube anahtarı ister |
-| `python -m src.main post` | Sıradaki **onaylı** bölümü yükler (kilitli) |
+| `python -m src.main post` | **Onaylı** bölümleri yayın saatleriyle önceden yükler |
 
 GitHub'da: **Actions → Preview** aynı videoları bulutta üretir, çalışmanın sayfasından indirirsin. Bu iş akışında YouTube anahtarı yoktur.
 
@@ -26,12 +27,31 @@ GitHub'da: **Actions → Preview** aynı videoları bulutta üretir, çalışman
 - Her bilginin güvenilir bir sitede (NASA, ESA, NOAA, müzeler, üniversiteler) kaynağı ve birebir alıntısı olacak. Kaynaklar açıklamaya da yazılır.
 - Benzer konu reddedilir. Arka arkaya iki video aynı biçim, ses ve renkte olamaz.
 - İlk cümle en fazla 16 kelime. Metin 45-110 kelime.
+- Her video, sıradaki konuyu yorumlara yazdıran **kendine özel** bir soruyla biter (`src/scenes/ask.py`). Aynı soru iki kez kullanılamaz, soru açıklamaya da yazılır.
 - Sahnedeki olaylar söylenen kelimeye bağlı. Metin değişip kelime kaybolursa üretim hata verir.
+
+## Türkçe ses izi
+Video tek: ana ses ve ekrandaki yazılar İngilizce. Türkçe kullanan izleyici aynı videoda Türkçe ses duyabilir. YouTube bunu sadece Studio'dan elle ekletiyor ve kanalda **Advanced features** açık olmalı (Studio → Settings → Channel → Feature eligibility). Kapalıyken videolar İngilizce çıkar, ses izini yayındaki videoya sonradan da ekleyebilirsin.
+
+`python -m src.main dub all`, `work/turkce/` içine her video için iki dosya koyar. İkisinin adı da video başlığıyla başlar:
+- `01 - Venus finishes ... - TURKCE.mp3`: videoyla aynı uzunlukta, müziği içinde.
+- Aynı adlı `.txt`: Türkçe başlık ve açıklama.
+
+**Eklemek (bilgisayarda):**
+1. [YouTube Studio](https://studio.youtube.com) → **Languages** → videoyu seç → **Add language** → **Turkish**.
+2. **Dub** yanındaki **Add** → aynı adlı `.mp3` → **Publish**.
+3. İstersen başlık ve açıklamayı `.txt` dosyasından yapıştır.
+
+Metin her bölümün `tr` kısmında durur (ses numarası 0-4 kadın, 5-9 erkek, sırayla).
+- `{ters|backwards}`, "ters" sözünü İngilizce videodaki `backwards` anına yaklaştırır. `{DNA|=de ne a}` okunuşu verir.
+- Kod, İngilizce metinde olmayan bir sayıyı reddeder, sahneye sığmayan cümleyi de söyler.
+- Her cümleyi bir konuşma tanıma modeli dinler, anlaşılmayanı yeniden söyletir.
+- Otomatik Türkçe altyazı yüklemek YouTube'da daha geniş bir izin ister, o yüzden yok.
 
 ## Günde 2 video nasıl çıkıyor?
 1. **Haftada bir toplu hazırlık:** 14 bölümün metni yazılır, kaynakları kontrol edilir, her birine kendi sahneleri çizilir.
 2. **Sen izlersin:** beğendiklerinin dosyasında `"approved": true` olur. Beğenmediğin kuyrukta bekler.
-3. **Gerisi otomatik:** `Post Short` günde 2 kez çalışır, sıradaki onaylı bölümü üretip YouTube'a gizli yükler. YouTube videoyu tam saatinde kendisi yayınlar, çünkü GitHub'ın zamanlaması saatlerce gecikebiliyor.
+3. **Gerisi otomatik:** `Post Short` günde 2 kez çalışır, onaylı bölümleri üretip YouTube'a **önceden, gizli ve yayın saati verilmiş** yükler (çalışma başına en çok 7). Bütün hafta bir günde Studio'da olur, YouTube her birini kendi saatinde yayınlar. Kanal günlük yükleme sınırına gelirse kalanlar sonraki çalışmada yüklenir.
 4. Onaylı bölüm biterse sessizce bekler.
 
 ### Para kazanma riski
@@ -43,7 +63,9 @@ YouTube, 16 Temmuz 2026'da netleştirdiği [kuralda](https://support.google.com/
 ## Lisanslar
 | Parça | Kaynak | Ticari kullanım |
 |---|---|---|
-| Ses | Kokoro-82M | Apache 2.0 |
+| İngilizce ses | Kokoro-82M | Apache 2.0 |
+| Türkçe ses | Supertonic 3 | Kod MIT, model OpenRAIL-M: ticari kullanım serbest, sesin yapay olduğu belirtilmeli (açıklamada yazıyor) |
+| Türkçe zamanlama | Omnilingual ASR | Apache 2.0 |
 | Müzik ve efektler | `src/audio.py` sıfırdan sentezliyor | Bizim |
 | Animasyon | `src/scenes/` | Bizim |
 | Fotoğraf | NASA (`nasa_id`), kaydında başka sahip görünen reddedilir | Serbest, kaynak yazılır, NASA desteği ima edilmez |
@@ -81,17 +103,14 @@ Takılırsan:
 - **"Google hasn't verified this app":** Kişisel sayfa yerine eski usul (External) proje açmışsın. Kendi uygulaman olduğu için **Advanced → Go to ...** ile geçebilirsin, ama o projede **Audience → Publish app** yapılmazsa izin 7 günde bir düşer. Kişisel sayfadan yeniden başlamak daha kolay.
 - **Kişisel sayfa kanal hesabında açılmıyorsa** ya da kanal bir marka hesabıysa: External yolunu kullan.
 
-## Paylaşımı açmak
-1. Videoları izle, hangilerinin çıkacağını söyle ya da `queue/` dosyasında `"approved": true` yap.
-2. [Variables sayfasına](https://github.com/eeymens/Fact-Orbit/settings/variables/actions) `UPLOAD_ENABLED` = `yes` ekle.
-3. **Actions → Post Short → Enable workflow**, sonra **Run workflow**. `YT_PRIVACY` boş olduğu için ilk video **gizli** gelir, Studio'da kontrol et.
-4. Doğru görünüyorsa `YT_PRIVACY` = `public` ekle. Bundan sonra günde 2 video kendi saatinde çıkar.
+## Paylaşım
+22 Aralık 2026'da kanal sahibinin onayıyla açıldı. Sadece dosyasında `"approved": true` olan bölümler çıkar, her yeni hafta ayrı onay ister.
+
+**Yayını durdurmak:** [Post Short](https://github.com/eeymens/Fact-Orbit/actions/workflows/post.yml) sayfasında sağ üstteki **···** → **Disable workflow**. Bu yeni yüklemeleri keser. Yüklenmiş ama saati gelmemiş videoyu Studio'da **Private** yaparsan çıkmaz.
 
 **Kapak:** Her videoya ilk sahnesinden kapak eklenir. Bunun için kanalın [telefonla doğrulanmış](https://www.youtube.com/verify) olması gerekir. Değilse video yine çıkar, kapağı YouTube seçer.
 
 **Hata olursa:** Çalışma kırmızı olur, sana mail gelir ve kayıtta ne yapacağın yazar. Bölüm kuyrukta kalır, bir sonraki çalışmada yeniden denenir.
-
-**Durdurmak:** `UPLOAD_ENABLED`'ı sil. Yüklenmiş ama saati gelmemiş videoyu Studio'dan kaldırırsın.
 
 ## Geliştirme
 ```

@@ -1,7 +1,7 @@
 name: Post Short
 
-# Twice a day it takes the next approved episode, uploads it as private and lets YouTube release it at
-# 21:00 or 02:00 Türkiye time (config.SLOTS). It starts early because GitHub can run hours late.
+# Twice a day it uploads the approved episodes that are still in the queue, up to 7 a run. Each one is private
+# until YouTube releases it at its own slot: 21:00 or 02:00 Türkiye time (config.SLOTS).
 # It ends quietly when uploads are off, a key is missing, or nothing is approved.
 on:
   schedule:
@@ -17,8 +17,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  UPLOAD_ENABLED: ${{ vars.UPLOAD_ENABLED }}
-  YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
+  # Opened by the owner on 22 December 2026. To stop: disable this workflow, or set the variable UPLOAD_ENABLED to "no".
+  UPLOAD_ENABLED: ${{ vars.UPLOAD_ENABLED || 'yes' }}
+  YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
   YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
   YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
   YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -40,21 +41,22 @@ jobs:
     needs: ready
     if: needs.ready.outputs.go == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.ref_name }}   # newest state, so a queued run never repeats an episode
       - uses: ./.github/actions/setup
-      - name: Render and upload the next approved episode
+      - name: Render and upload the approved episodes
         run: python -m src.main post
-      - name: Move the episode to done/
+      - name: Move what was uploaded to done/
+        if: always()                    # also when a later episode failed, or it would go up twice
         run: |
           git config user.name "fact-orbit-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A queue done
           git diff --cached --quiet && exit 0
-          git commit -m "Posted: $(git diff --cached --name-only -- done | head -1)"
+          git commit -m "Posted: $(git diff --cached --name-only -- done | xargs -n1 basename | tr '\n' ' ')"
           for n in 1 2 3 4 5; do git push && exit 0; sleep $((n * 5)); git pull --rebase; done
           exit 1
       - uses: actions/upload-artifact@v5

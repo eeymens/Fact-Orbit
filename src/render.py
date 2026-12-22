@@ -11,6 +11,7 @@ import skia
 from . import audio, captions, config, scenes, tts
 from .kit import H, W, Kit, out, sprite
 
+MASTER = "loudnorm=I=-14:TP=-2:LRA=9,alimiter=limit=0.6:level=disabled"      # YouTube's loudness
 CUT = .22  # seconds a scene change takes
 
 
@@ -147,7 +148,7 @@ def render(ep, voice, spans, words, work: Path) -> Path:
     sf.write(work / "mix.wav", audio.mix(voice, film.duration, m["mood"], m["seed"], film.hits()), audio.SR)
     final = work / "final.mp4"
     _ffmpeg(["-f", "concat", "-safe", "0", "-i", "parts.txt", "-i", "mix.wav", "-map", "0:v", "-map", "1:a",
-             "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-2:LRA=9,alimiter=limit=0.6:level=disabled", "-ar", "48000", "-c:a", "aac", "-b:a", "256k",
+             "-c:v", "copy", "-af", MASTER, "-ar", "48000", "-c:a", "aac", "-b:a", "256k",
              "-shortest", "-movflags", "+faststart", final.name], cwd=work)
     for p in parts:
         p.unlink()

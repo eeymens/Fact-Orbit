@@ -13,7 +13,9 @@
     {"say": "It starts out in the core, and right away it hits something. So it bounces off in a random direction. Again, and again.", "visual": "sun_walk", "hold": 0.3},
     {"say": "Each step is less than a centimeter. The way out is about 700,000 kilometers.", "visual": "sun_step", "hold": 0.4},
     {"say": "Most estimates say that takes 10,000 to 170,000 years. Back then, nobody on Earth had written a single word.", "visual": "sun_time", "hold": 0.4},
-    {"say": "Then, just 8 minutes later, it lands on your nose. Wear sunscreen.", "visual": "sun_end", "hold": 0.8}
+    {"say": "Then, just 8 minutes later, it lands on your nose. Wear sunscreen.", "visual": "sun_end", "hold": 0.8},
+    {"say": "So, what are you curious about? The next topic is yours, just comment.",
+     "visual": "ask_bubbles", "params": {"ideas": ["time", "gravity", "the dark"]}, "hold": 0.8}
   ],
   "claims": [
     {"text": "Sunlight takes about 8 minutes to reach Earth", "url": "https://spdf.gsfc.nasa.gov/pub/documents/old/websites/sunearthday.nasa.gov/2007/locations/ttt_sunlight.php", "publisher": "NASA Goddard", "quote": "The 8-minute travel time to Earth by sunlight", "checked": "2026-12-22 8253a6e3"},
@@ -24,5 +26,20 @@
   ],
   "description": "Energy made in the Sun's core zigzags for thousands of years before it escapes and reaches you in eight minutes.",
   "tags": ["sun", "light", "photons"],
-  "approved": false
+  "approved": true,
+  "tr": {
+    "title": "Güneş ışığı yola çıktığında yazı yoktu",
+    "description": "Güneş'in çekirdeğinde üretilen enerji binlerce yıl zikzak çizer, sonra sana sekiz dakikada ulaşır.",
+    "voice": "0",
+    "speed": 1.05,
+    "say": [
+      "Güneş ışığı sana 8 {dakikada|minutes} ulaşıyor. Ama {enerjisinin|its} Güneş'ten çıkması {binlerce|thousands} yıl sürdü.",
+      "Yolculuk {çekirdekte|core} başlar ve ışık hemen bir şeye {çarpar|hits}. Sonra {rastgele|random} bir yöne seker, {yine|again} çarpar, {yine|again.2} seker.",
+      "Her adımı bir {santimetreden|centimeter} kısa. Çıkış {yolu|way} ise yaklaşık 700.000 kilometre.",
+      "Tahminlerin çoğu 10.000 ile 170.000 yıl arasında. {O|back} zamanlar Dünya'da {kimse|nobody} henüz tek bir {kelime|word} bile yazmamıştı.",
+      "Sonra sadece 8 dakikada gelip {burnuna|nose} konuyor. {Güneş|sunscreen} kremini sür.",
+      "Peki sen neyi merak ediyorsun? Sıradaki konu senden, yorumlara yaz."
+    ],
+    "labels": {"8 MINUTES": "8 DAKİKA", "THOUSANDS OF YEARS": "BİNLERCE YIL", "THE SUN'S CORE": "GÜNEŞ'İN ÇEKİRDEĞİ", "BUMP #{}": "ÇARPMA #{}", "ONE STEP": "BİR ADIM", "to": "ile", "{} YEARS": "{} YIL", "{}+ YEARS AGO": "{}+ YIL ÖNCE", "8 MINUTES LATER": "8 DAKİKA SONRA", "WHAT'S NEXT?": "SIRADA NE OLSUN?", "YOU?": "SENCE?", "time": "zaman", "gravity": "yer çekimi", "the dark": "karanlık"}
+  }
 }

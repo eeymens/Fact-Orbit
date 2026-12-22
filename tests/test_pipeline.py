@@ -3,12 +3,14 @@ import json
 from datetime import datetime, timezone
 
 import pytest
+import skia
 
-from src import captions, config, episode, main, render, scenes, tts, verify, writer, youtube
+from src import captions, config, dub, episode, main, render, scenes, tts, tts_tr, turkish, verify, writer, youtube
 
 
 def queue():
-    return [episode.load(p) for p in sorted(config.QUEUE_DIR.glob("*.json"))]
+    """Waiting and already posted episodes: the queue alone is empty at the end of a good week."""
+    return [e for e in sorted(episode.everything(), key=lambda e: e["number"])]
 
 
 def needs_download(e):
@@ -120,11 +122,93 @@ def test_draft_numbers_must_come_from_the_page(ep):
     assert any("numbers that are not" in b for b in bad) and any("quote is not" in b for b in bad)
 
 
+def test_draft_that_cannot_be_drawn_goes_back(ep):
+    ep["scenes"][0].update(visual="bars", params={"title": "x", "items": [["a", 1, "1"], ["b", 2, "2"]]})
+    assert writer.undrawable(ep) == []
+    ep["scenes"][0]["params"]["items"][0][1] = "one"
+    assert "scene 1 (bars)" in writer.undrawable(ep)[0]
+
+
+def test_draft_values_become_numbers():
+    s = writer.tidy({"say": "x", "visual": "sizes", "params": {"small": ["a", "1,380.5 nm"], "big": ["b", 740]}})
+    assert s["params"] == {"small": ["a", 1380.5], "big": ["b", 740]}
+    assert writer.tidy({"say": "x", "visual": "bars", "params": {"items": [["a", "7", "7 m"]]}})["params"]["items"] == [["a", 7.0, "7 m"]]
+
+
 def test_unknown_cue_fails_loudly(ep):
     _, spans, words = tts.fake(ep)
     s = scenes.Scene(ep["scenes"][0], spans[0], words, 0, ep)
     with pytest.raises(KeyError, match="not in the narration"):
         s.at("banana")
+
+
+def test_ends_with_its_own_question(ep):
+    twin = copy.deepcopy(ep)
+    twin["id"], twin["number"] = "x", 999
+    assert any("same closing question" in p for p in episode.problems(twin, [ep]))
+    assert ep["scenes"][-1]["say"] in youtube.metadata(ep)["snippet"]["description"]
+    ep["scenes"].pop()
+    assert any("next topic" in p for p in episode.problems(ep))
+
+
+# ---------- Turkish ----------
+def test_dub_keeps_order_and_stays_inside_the_scene():
+    assert dub.place([0, 1, 9], [1, 1, 1], 0, 10) == [0, 1.1, 9]
+    late = dub.place([9, 9, 9], [1, 1, 1], 0, 4)
+    assert late == pytest.approx([.8, 1.9, 3.0])
+    assert dub.place([-5], [1], 2, 4) == [2]
+
+
+TURKISH = [e for e in queue() if "tr" in e]
+
+
+@pytest.mark.parametrize("e", [e for e in TURKISH if not needs_download(e)], ids=lambda e: e["id"])
+def test_turkish_draws_and_leaves_no_english_on_screen(e):
+    t = turkish.episode(e)
+    _, spans, words = tts.fake(t)
+    film, surf = render.Film(t, spans, words), skia.Surface(1080, 1920)
+    for a, b in spans:
+        for x in (.02, .35, .6, .85, .99):
+            film.frame(surf.getCanvas(), a + (b - a) * x)
+    assert t["look"]["labels"].missing == set()
+    from src.kit import typeface
+    text = "".join(e["tr"]["say"]) + "".join(e["tr"]["labels"].values())
+    for name in {t["look"]["font"], t["look"]["display"]}:
+        lost = {c for c in text + turkish.upper(text) if not c.isspace() and c not in "{}|=" and not typeface(name).unicharToGlyph(ord(c))}
+        assert not lost, f"{name} cannot draw {lost}"
+
+
+def test_turkish_numbers_and_letters():
+    assert turkish.spoken("1868'de") == "bin sekiz yüz altmış sekizde"
+    assert turkish.spoken("0,01") == "sıfır virgül sıfır bir" and turkish.spoken("10.000.") == "on bin."
+    assert turkish.upper("ışık için") == "IŞIK İÇİN"
+    lab = turkish.Labels({"BUMP #{}": "ÇARPMA #{}"})
+    assert [lab(x) for x in ("BUMP #4", "20,000 km", "0.5 g", "92%")] == ["ÇARPMA #4", "20.000 km", "0,5 g", "%92"]
+    assert not lab.missing and lab("HELLO") == "HELLO" and lab.missing == {"HELLO"}
+
+
+def test_turkish_cues_follow_their_marks(ep):
+    e = {**ep, "scenes": [{"say": "One lap takes 225 days. One more.", "visual": "statement"}],
+         "tr": {"title": "t", "description": "d", "voice": "0", "labels": {}, "say": ["Güneş'in çevresinde {bir|one} tur 225 gün. Bir {daha|one.2}."]}}
+    t = turkish.episode(e)
+    _, spans, words = tts.fake(t)
+    s = scenes.Scene(t["scenes"][0], spans[0], words, 0, t)
+    order = [w["word"] for w in words]
+    at = lambda i: words[i]["start"]
+    assert s.at("one") == at(order.index("bir")) and s.at("one", 1) == at(order.index("daha.")) and s.at("225") == at(order.index("225"))
+
+
+def test_turkish_may_not_add_numbers(ep):
+    e = json.loads(json.dumps(TURKISH[0]))
+    e["tr"]["say"][0] += " Tam 99 kez."
+    assert any("99" in p for p in turkish.problems(e))
+
+
+def test_word_times_come_from_what_was_heard():
+    ws = [{"word": w, "cues": [], "say": w} for w in ("Oka", "bak,", "şimdi.")]
+    heard = [(c, i * .1) for i, c in enumerate("okaşimdi")]           # one word was not heard at all
+    assert tts_tr.align(ws, heard, 1.0) > .8
+    assert ws[0]["start"] == 0 and ws[0]["end"] <= ws[1]["start"] < ws[1]["end"] <= ws[2]["start"] < ws[2]["end"]
 
 
 # ---------- the daily run ----------
@@ -169,16 +253,32 @@ def desk(tmp_path, monkeypatch, ep):
     return tmp_path, sent
 
 
-def test_each_run_posts_exactly_one_approved_episode(desk):
+def test_a_run_uploads_the_approved_ones_and_stops_at_its_limit(desk, monkeypatch):
     root, sent = desk
+    monkeypatch.setattr(config, "UPLOAD_BATCH", 1)
     main.cmd_post()
     assert [s[0] for s in sent] == ["002-x"]
+    monkeypatch.setattr(config, "UPLOAD_BATCH", 7)
     main.cmd_post()
     main.cmd_post()                                   # nothing approved is left
     assert [s[0] for s in sent] == ["002-x", "003-x"]
     assert sent[0][1] < sent[1][1]                    # two different slots
     assert "Photo: NASA" in sent[0][2]["snippet"]["description"]
     assert [p.name for p in (root / "queue").iterdir()] == ["001-x.json"]
+
+
+def test_full_channel_keeps_the_rest_for_the_next_run(desk, monkeypatch):
+    root, sent = desk
+    ok = youtube.upload
+
+    def upload(yt, v, e, at, cover):
+        if sent:
+            raise youtube.Full("limit")
+        return ok(yt, v, e, at, cover)
+    monkeypatch.setattr(youtube, "upload", upload)
+    assert main.cmd_post() == 0
+    assert [p.name for p in (root / "done").iterdir()] == ["002-x.json"]
+    assert sorted(p.name for p in (root / "queue").iterdir()) == ["001-x.json", "003-x.json"]
 
 
 @pytest.mark.parametrize("name,value", [("UPLOAD_ENABLED", False), ("YT_REFRESH_TOKEN", "")])

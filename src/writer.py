@@ -19,6 +19,7 @@ LOOKS = {
     "chemistry": {"font": "ArchivoBlack-Regular", "display": "ArchivoBlack-Regular", "bg": "#1B1226", "ink": "#FFF5FA", "accent": "#4DF0D0", "accent2": "#F0569B", "dim": "#64506F", "size": 84, "cut": "flash"},
 }
 VOICES = {"space": "af_heart", "physics": "am_michael", "biology": "af_bella", "chemistry": "am_fenrir"}
+ENDINGS = ("ask_reel", "ask_orbit", "ask_typing", "ask_bubbles")
 MOODS = {"space": "wonder", "physics": "tense", "biology": "playful", "chemistry": "curious"}
 
 PROMPT = """You write one 25-30 second vertical science video for curious adults, in plain spoken English.
@@ -29,10 +30,12 @@ Reply with one JSON object and nothing else:
  "description": "one factual sentence",
  "tags": ["3 short tags"],
  "scenes": [ exactly 5 of {"say": "1-2 short spoken sentences", "visual": "...", "params": {...}} ],
+ "question": "one short question that invites viewers to comment the topic of the next video, tied to this subject",
+ "ideas": ["3 example answers of 1 or 2 words"],
  "claims": [ 2-4 of {"text": "the fact", "url": "source url", "quote": "6 to 20 words copied EXACTLY from that page"} ]}
 
-Total narration 60-85 words. The first sentence is the surprise itself, at most 14 words, no "did you know".
-Explain WHY it is true in the middle. End on a dry, specific line, never "follow for more".
+Total narration without the question 60-85 words. The first sentence is the surprise itself, at most 14 words, no "did you know".
+Explain WHY it is true in the middle. End the scenes on a dry, specific line, never "follow for more".
 
 Allowed visuals:
 - "big_number": {"value": number, "unit": "text", "label": "text", "prefix": ""}
@@ -72,8 +75,39 @@ def faults(ep, pages):
         bad.append("end every spoken sentence with . ! or ?")
     if len(ep["title"].split()) < 4:
         bad.append("the title must state the surprise in at least 4 words")
-    if len({s["visual"] for s in ep["scenes"]}) < 3:
+    if len({s["visual"] for s in ep["scenes"][:-1]}) < 3:
         bad.append("use at least 3 different visuals")
+    return bad or undrawable(ep)
+
+
+def tidy(scene):
+    """The model likes to write "740 nm" where the drawing needs 740."""
+    def num(v):
+        m = re.search(r"-?\d[\d,]*\.?\d*", v) if isinstance(v, str) else None
+        return float(m[0].replace(",", "")) if m else v
+    p = scene.get("params") or {}
+    if "value" in p:
+        p["value"] = num(p["value"])
+    for pair in p.get("items", []) + [p[k] for k in ("small", "big") if k in p]:
+        pair[1] = num(pair[1])
+    return {**scene, "params": p}
+
+
+def undrawable(ep):
+    """Draws one frame of each scene, so a parameter of the wrong kind goes back to the model and not to the renderer."""
+    import skia
+
+    from . import render, tts
+    _, spans, words = tts.fake(ep)
+    bad, c = [], skia.Surface(render.W, render.H).getCanvas()
+    film = render.Film(ep, spans, words)
+    for i, s in enumerate(film.scenes):
+        if s.name == "photo":
+            continue
+        try:
+            film._paint(c, s, s.d * .9)
+        except Exception as e:
+            bad.append(f"scene {i + 1} ({s.name}) cannot be drawn, use numbers for values: {type(e).__name__} {e}")
     return bad
 
 
@@ -114,7 +148,8 @@ def run(key=None):
             d = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
             theme = topic["theme"]
             ep = {"id": topic["id"], "number": number, "theme": theme, "format": "draft", "title": d["title"], "voice": VOICES[theme],
-                  "speed": 1.06, "look": LOOKS[theme], "music": {"mood": MOODS[theme], "seed": number * 7}, "scenes": d["scenes"],
+                  "speed": 1.06, "look": LOOKS[theme], "music": {"mood": MOODS[theme], "seed": number * 7},
+                  "scenes": [tidy(s) for s in d["scenes"]] + [{"say": d["question"], "visual": ENDINGS[number % 4], "params": {"ideas": d["ideas"][:3]}, "hold": 0.8}],
                   "claims": [{**c, "publisher": c["url"].split("/")[2]} for c in d["claims"]],
                   "description": d["description"], "tags": d["tags"], "approved": False}
             bad = faults(ep, pages)
@@ -128,5 +163,5 @@ def run(key=None):
             return 0
         print(f"  attempt {attempt + 1} rejected: " + "; ".join(bad))
         msgs = msgs[:2] + [{"role": "assistant", "content": raw}, {"role": "user", "content": "Fix these and send the whole JSON again:\n- " + "\n- ".join(bad)}]
-    print("No draft passed the checks.")
-    return 1
+    print("No draft passed the checks. That is the model's fault, not a broken run: try another topic.")
+    return 0

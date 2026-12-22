@@ -40,6 +40,9 @@ UPLOAD_ENABLED = env("UPLOAD_ENABLED") == "yes"
 # Two public slots a day, UTC: 21:00 and 02:00 in Türkiye, 1 pm and 6 pm in New York (winter time).
 # GitHub starts scheduled jobs hours late at times, so YouTube itself releases the video at the slot.
 SLOTS = (18, 23)
+# Approved episodes go up ahead of time and wait as private for their slot. New channels have a daily upload
+# limit that YouTube does not publish, so a run stops here; two runs a day clear a week of 14.
+UPLOAD_BATCH = 7
 
 # Weekly rhythm, Monday first
 WEEK = ["space", "physics", "biology", "space", "physics", "biology", "chemistry"]
