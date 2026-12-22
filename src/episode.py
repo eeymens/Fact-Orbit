@@ -13,7 +13,7 @@ STOP = set("a an the of on in is are was it its to and or for with than that thi
 TRUSTED = ("nasa.gov", "esa.int", "noaa.gov", "weather.gov", "usgs.gov", "nist.gov", "nih.gov", "si.edu", "nhm.ac.uk",
            "smithsonianmag.com", "britannica.com", "cern.ch", "rsc.org", "acs.org", "aps.org", "nature.com", "science.org",
            "royalsocietypublishing.org", "metoffice.gov.uk", "nobelprize.org", "amnh.org", "kew.org", "energy.gov",
-           "montereybayaquarium.org", "nationalgeographic.com", "scientificamerican.com", "eso.org", "stsci.edu", "metmuseum.org")
+           "montereybayaquarium.org", "nationalgeographic.com", "scientificamerican.com", "eso.org", "stsci.edu")
 
 
 def trusted(url):
