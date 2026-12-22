@@ -46,7 +46,7 @@ jobs:
   videos:
     needs: list
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -59,7 +59,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
-      - run: python -m src.main render "$EPISODE"
+      - run: python -m src.main render "$EPISODE" all
       - uses: actions/upload-artifact@v5
         if: always()
         with:

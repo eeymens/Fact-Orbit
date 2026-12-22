@@ -38,5 +38,19 @@
   ],
   "description": "Lightning is moving charge. The air it forces its way through is what reaches about 27,760 °C (50,000 °F).",
   "tags": ["lightning", "thunder", "weather"],
-  "approved": false
+  "approved": false,
+  "tr": {
+    "title": "Şimşek sıcak değil, sıcak olan hava",
+    "description": "Şimşek aslında hareket eden elektrik yüküdür. İçinden geçtiği hava ise yaklaşık 27.760 °C'ye kadar ısınır.",
+    "voice": "8",
+    "speed": 1.05,
+    "say": [
+      "Bu parlama, {Güneş'in|sun} yüzeyinden tam {beş|five} kat daha {sıcak|hotter}.",
+      "Lav mı? Yaklaşık 1.200 derece. Güneş'in yüzeyi mi? 5.500. Peki şimşeğin {içindeki|bolt} {hava|air}? Neredeyse 28.000.",
+      "Ama şimşeğin kendisinin sıcaklığı {yok|no}. O sadece hareket eden elektrik yükü. {Hava|air} elektriği {çok|terrible} zor geçirir, bu yüzden {ısınan|heats} da hava olur.",
+      "O hava bir anda {genleşir|expands}, sonra geri {kapanır|snaps}. İşte gök {gürültüsü|thunder} bu.",
+      "{Parlamayı|flash} görünce saymaya başla, sesi duyunca {saniyeyi|divide} {üçe|three} böl. Şimşek işte o kadar kilometre uzağında. Sesi {duyuyorsan|if} hemen {içeri|get} {gir|indoors}."
+    ],
+    "labels": {"5x": "5x", "THE SUN'S SURFACE": "GÜNEŞ'İN YÜZEYİ", "SUN'S SURFACE": "GÜNEŞ'İN YÜZEYİ", "LAVA": "LAV", "AIR IN THE BOLT": "ŞİMŞEKTEKİ HAVA", "SUN": "GÜNEŞ", "BOLT": "ŞİMŞEK", "LIGHTNING": "ŞİMŞEK", "TEMPERATURE": "SICAKLIK", "N/A": "YOK", "HOT AIR": "SICAK HAVA", "BOOM": "GÜM", "SECOND": "SANİYE", "SECONDS": "SANİYE", "3 s  ÷  3": "3 sn  ÷  3", "= 1 km away": "= 1 km uzakta", "GET INSIDE": "İÇERİ GİR"}
+  }
 }

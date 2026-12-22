@@ -24,5 +24,19 @@
   ],
   "description": "GPS clocks run 38 microseconds a day fast because of special and general relativity. The system corrects for it.",
   "tags": ["gps", "einstein", "relativity"],
-  "approved": false
+  "approved": false,
+  "tr": {
+    "title": "Haritan Einstein sayesinde çalışıyor",
+    "description": "GPS uydularındaki saatler, özel ve genel görelilik yüzünden günde 38 mikrosaniye ileri gider. Sistem bunu düzeltir.",
+    "voice": "8",
+    "speed": 1.05,
+    "say": [
+      "Einstein olmasaydı haritan {şaşardı|wrong}, hem de iki {dakika|minutes} içinde.",
+      "Telefonun yerini, {uydulardaki|satellites} {saatleri|clocks} karşılaştırarak bulur. Onlar yaklaşık 20.000 kilometre yukarıda.",
+      "O uydular çok {hızlı|fast} gidiyor, bu yüzden saatleri günde 7 mikrosaniye {geri|lose} kalıyor. Ama orada {yerçekimi|gravity} daha {zayıf|weaker}, bu da onları 45 mikrosaniye {ileri|gain} götürüyor.",
+      "Sonuç ne? 38 mikrosaniye ileri, {her|every} gün. Bunu {yok|ignore} sayarsan konumun {kaymaya|drifts} başlar, günde yaklaşık 10 kilometre.",
+      "Yani sistem göreliliği {hesaba|corrects} katıyor. Sırf sen {gidip|find} {pizzanı|pizza} bulabil diye."
+    ],
+    "labels": {"YOU ARE HERE?": "BURADA MISIN?", "{} km UP": "{} km YUKARIDA", "FAST": "HIZLI", "-{} µs a day": "günde -{} µs", "+{} µs a day": "günde +{} µs", "LESS GRAVITY": "ZAYIF YERÇEKİMİ", "EVERY DAY": "HER GÜN", "DAY {}": "{}. GÜN", "{} km OFF, EVERY DAY": "GÜNDE {} km HATA", "{} µs FIXED": "{} µs DÜZELTİLDİ", "THANKS, EINSTEIN": "SAĞ OL EINSTEIN"}
+  }
 }

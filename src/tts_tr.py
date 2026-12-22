@@ -87,6 +87,8 @@ def align(words, heard, length):
     for w, nxt in zip(words, words[1:]):
         w["start"] = max(0.0, w["start"])
         w["end"] = max(w["start"] + .02, min(w["end"], nxt["start"]))
+        nxt["start"] = max(nxt["start"], w["end"])
+        nxt["end"] = max(nxt["end"], nxt["start"] + .02)
     return m.ratio()
 
 

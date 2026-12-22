@@ -24,5 +24,19 @@
   ],
   "description": "Dried-out tardigrades rode outside a capsule in 2007. Most of those shielded from radiation came back to life with water.",
   "tags": ["tardigrade", "space", "animals"],
-  "approved": false
+  "approved": false,
+  "tr": {
+    "title": "Bu hayvan uzaya giysisiz çıktı",
+    "description": "Kurutulmuş su ayıları 2007'de bir kapsülün dışında uzaya gitti. Radyasyondan korunanların çoğu, su verilince yeniden canlandı.",
+    "voice": "4",
+    "speed": 1.05,
+    "say": [
+      "Bu hayvan uzaya {giysisiz|no} çıktı ve sağ {döndü|lived}.",
+      "Adı su ayısı, boyu yaklaşık {bir|one} {milimetre|millimeter}. {2007'de|in} bir kapsül {onları|carried} 12 gün boyunca Dünya'nın çevresinde dolaştırdı.",
+      "Sırrı ne? {Kuruyup|dries} {kıvrılıyor|curls} ve minik bir {topa|ball} dönüşüyor. {Metabolizması|its} normalin {yüzde|drop} {0,01'ine|percent} kadar düşebiliyor.",
+      "Radyasyondan korunanların yüzde 68'i uzay boşluğunda {hayatta|survived} kaldı.",
+      "Üstüne biraz {su|water} dök, yeter. Birkaç saat {sonra|later} kalkıp {yürüyor|walks}."
+    ],
+    "labels": {"NO SPACESUIT": "UZAY GİYSİSİ YOK", "STILL ALIVE": "HÂLÂ YAŞIYOR", "DAY {}": "{}. GÜN", "SEPTEMBER {}": "EYLÜL {}", "TUN": "KURU TOP", "METABOLISM": "METABOLİZMA", "SHIELDED FROM RADIATION": "RADYASYONDAN KORUNANLAR", "+ WATER": "+ SU", "BYE": "GÖRÜŞÜRÜZ"}
+  }
 }

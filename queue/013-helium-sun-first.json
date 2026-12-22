@@ -24,5 +24,19 @@
   ],
   "description": "A yellow line in sunlight gave helium away in 1868, decades before a chemist found it on Earth.",
   "tags": ["helium", "sun", "spectroscopy"],
-  "approved": false
+  "approved": false,
+  "tr": {
+    "title": "Helyumu önce Güneş'te bulduk",
+    "description": "1868'de Güneş ışığındaki sarı bir çizgi helyumu ele verdi. Bir kimyager onu Dünya'da ancak onlarca yıl sonra buldu.",
+    "voice": "9",
+    "speed": 1.05,
+    "say": [
+      "Helyumu önce {Güneş'te|sun} bulduk, {Dünya'da|earth} ise çok sonra.",
+      "1868'deki bir Güneş {tutulmasında|eclipse} gökbilimciler Güneş ışığını {renklerine|split} {ayırdı|colors}.",
+      "Her {elementin|element} {kendine|own} özgü bir çizgi deseni var. Ama {parlak|bright} {sarı|yellow} bir çizgi, bildikleri {hiçbir|nothing} şeye uymadı.",
+      "Bu yüzden {adını|named} {Yunancadaki|greek} {Güneş|sun} kelimesinden aldı. {Dünya'da|earth} ise ancak 1895'te bulundu.",
+      "Yani parti {balonunun|balloon} içinde, ilk kez bir {yıldızda|star} gördüğümüz bir şey var."
+    ],
+    "labels": {"He": "He", "FOUND HERE FIRST": "İLK BURADA BULUNDU", "NOT HERE YET": "BURADA HENÜZ YOK", "AUGUST {} {}": "{} AĞUSTOS {}", "PRISM": "PRİZMA", "HYDROGEN": "HİDROJEN", "SODIUM": "SODYUM", "FROM THE SUN": "GÜNEŞ'TEN GELEN", "NO MATCH": "EŞLEŞME YOK", "heli": "hel", "os": "ios", "um": "yum", "Greek for the Sun": "Yunanca Güneş", "the element": "helyum elementi", "SUN": "GÜNEŞ", "EARTH": "DÜNYA", "FIRST SEEN ON A STAR": "İLK KEZ BİR YILDIZDA GÖRÜLDÜ"}
+  }
 }

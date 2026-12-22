@@ -32,5 +32,19 @@
   ],
   "description": "Curiosity's camera caught the Sun setting over Gale Crater. Fine dust keeps blue light close to the Sun and spreads the rest across the sky.",
   "tags": ["mars", "curiosity rover", "sunset"],
-  "approved": false
+  "approved": false,
+  "tr": {
+    "title": "Bu gün batımı gerçek ve mavi",
+    "description": "Curiosity'nin kamerası, Güneş'i Gale Krateri'nin üstünde batarken yakaladı. İnce toz mavi ışığı Güneş'in yakınında tutar, gerisini gökyüzüne dağıtır.",
+    "voice": "9",
+    "speed": 1.05,
+    "say": [
+      "Bu gerçek bir gün batımı ve rengi mavi.",
+      "Curiosity adlı keşif aracı bunu Nisan 2015'te {Mars'ta|mars} çekti.",
+      "Mars'ın havası çok ince {tozla|dust} dolu. {Mavi|blue} ışık bu tozun içinden geçip Güneş'in yakınında kalıyor. Sarı ve {kırmızı|red} ise bütün gökyüzüne dağılıyor.",
+      "Bu yüzden gökyüzünün kalanı sarı ve turuncu parlarken sadece Güneş'in çevresi maviye dönüyor.",
+      "Dünya'da kızıl gün batımı ararız. Mars'ta olsan mavisini arardın."
+    ],
+    "labels": {"GALE CRATER, MARS": "GALE KRATERİ, MARS", "FINE DUST": "İNCE TOZ", "SUN": "GÜNEŞ", "EARTH: RED": "DÜNYA: KIZIL", "MARS: BLUE": "MARS: MAVİ"}
+  }
 }

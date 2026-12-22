@@ -10,13 +10,13 @@ Digits need no mark: 225 in Turkish answers to 225 in English.
 """
 import re
 
-FONTS = {"LilitaOne-Regular": "TitanOne-Regular"}      # Lilita One has no ğ, ş or İ
-UNITS = {"km", "mm", "cm", "kg", "g", "µs", "co", "he", "spf", "n", "c", "o", "s"}
+FONTS = {"LilitaOne-Regular": "Coiny-Regular"}      # Lilita One has no ğ, ş or İ
+UNITS = {"km", "mm", "cm", "kg", "g", "µs", "co", "he", "spf", "n", "c", "o", "s", "fe", "cu"}
 MARK = re.compile(r"\{([^{}|]*)((?:\|[^{}|]*)*)\}")
 
 
 def upper(s):
-    return s.replace("i", "İ").replace("ı", "I").upper()
+    return "".join(c if c == "µ" else c.upper() for c in s.replace("i", "İ").replace("ı", "I"))
 
 
 def lower(s):

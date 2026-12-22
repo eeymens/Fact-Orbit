@@ -23,5 +23,19 @@
   ],
   "description": "Each nucleus packs about two metres of DNA into six thousandths of a millimetre, with the help of histone spools.",
   "tags": ["dna", "cells", "genetics"],
-  "approved": false
+  "approved": false,
+  "tr": {
+    "title": "Tek bir hücrede iki metre DNA var",
+    "description": "Her çekirdek, yaklaşık iki metre DNA'yı milimetrenin binde altısı kadar bir yere, histon makaralarının yardımıyla sığdırır.",
+    "voice": "4",
+    "speed": 1.05,
+    "say": [
+      "Vücudundaki neredeyse her hücre {içinde|hides} {iki|two} metre {DNA|=de ne a} saklıyor.",
+      "Hepsi {çekirdeğe|nucleus} sığıyor. Çekirdeğin eni ise bir {milimetrenin|millimeter} yaklaşık binde {altısı|wide}.",
+      "Bu, 40 kilometrelik incecik ipliği bir {tenis|tennis} {topuna|ball} tıkmak gibi.",
+      "Sırrı ne? {DNA|=De ne a} {sarılıyor|wraps}, hem de {histon|histones} denen proteinlerin etrafına, makaradaki iplik gibi. Sonra {sıkışıyor|tighter}, {sıkıştıkça|tighter.2} sıkışıyor.",
+      "Sen ise lastikli {çarşafı|fold} bile {katlayamıyorsun|sheet}."
+    ],
+    "labels": {"2 METERS": "2 METRE", "THE NUCLEUS": "ÇEKİRDEK", "OF THREAD, IN HERE": "İPLİK, HEPSİ BURADA", "HISTONE": "HİSTON", "TIGHTER": "DAHA SIKI", "TIGHTER!": "DAHA DA SIKI!", "YOUR DNA": "SENİN DNA'N", "FOLDED": "KATLI", "NOPE": "OLMADI"}
+  }
 }

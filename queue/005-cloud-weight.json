@@ -23,5 +23,19 @@
   ],
   "description": "A fair-weather cloud one kilometre on each side holds about 500 tons of water, spread so thin that the air around it is still heavier.",
   "tags": ["clouds", "weather"],
-  "approved": false
+  "approved": false,
+  "tr": {
+    "title": "Şu bulut 500.000 kilogram",
+    "description": "Kenarları birer kilometre olan sıradan bir bulutta yaklaşık 500 ton su vardır. Su o kadar yayılmıştır ki çevresindeki hava daha ağır kalır.",
+    "voice": "5",
+    "speed": 1.05,
+    "say": [
+      "Şu pofuduk bulut yaklaşık 500.000 {kilogram|kilograms} geliyor.",
+      "Her kenarı {bir|one} kilometre olan bir bulut {küpü|side} düşün. {Metreküp|each} başına sadece {yarım|half} gram su düşüyor.",
+      "Ama o küpte bir {milyar|billion} metreküp var. {Yarım|half} gramı bir milyarla çarp, 500 ton eder.",
+      "Peki neden {düşmüyor|fall}? {Aynı|same} boyda bir küp kuru hava {daha|more} da ağır. Bulut onun üstünde duruyor, {tıpkı|like} {yağın|oil} {suda|water} yüzdüğü gibi.",
+      "Yarım milyon kiloyu {sadece|nothing} hava taşıyor."
+    ],
+    "labels": {"500 TONS": "500 TON", "1 cubic meter": "1 metreküp", "= 500 TONS": "= 500 TON", "CLOUD": "BULUT", "DRY AIR": "KURU HAVA", "SAME SIZE": "AYNI BOYUT", "OIL": "YAĞ", "WATER": "SU"}
+  }
 }

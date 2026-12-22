@@ -24,5 +24,19 @@
   ],
   "description": "Olympus Mons on Mars is about 22 km high. Without moving plates, the lava kept building in one place.",
   "tags": ["mars", "volcano", "olympus mons"],
-  "approved": false
+  "approved": false,
+  "tr": {
+    "title": "Everest bu yanardağın yanında küçücük",
+    "description": "Mars'taki Olympus Mons yaklaşık 22 km yüksekliğindedir. Hareket eden levhalar olmadığı için lav hep aynı yerde birikmiştir.",
+    "voice": "6",
+    "speed": 1.05,
+    "say": [
+      "Öyle bir yanardağ var ki yanında {Everest|everest} {küçücük|small} kalıyor.",
+      "{Mars'taki|mars} Olympus Mons yaklaşık 22 kilometre yüksekliğinde. Everest ise 9 kilometreyi bile bulmuyor.",
+      "Ama {dik|steep} değil. {Yamaçları|slopes} sadece birkaç {derece|degrees} eğimli. {Kapladığı|covers} {alan|ground} ise bütün {Hawaii|hawaiian|=Havai} yanardağ zincirinden büyük.",
+      "Neden bu kadar büyük? {Dünya'da|earth} {levhalar|plates} sıcak noktaların üstünden kayar, ortaya sıra sıra yanardağ çıkar. {Mars'ta|mars} ise hareket eden levha yok. Lav hep aynı yere {yığılmış|piling}, {yükseldikçe|up} yükselmiş.",
+      "Üstelik ona henüz {kimse|nobody} tırmanmadı. İlk {ayak|footprints} izi hâlâ sahibini {bekliyor|grabs}."
+    ],
+    "labels": {"OLYMPUS MONS": "OLYMPUS MONS", "EVEREST": "EVEREST", "MARS": "MARS", "heights to scale, width squeezed": "yükseklikler ölçekli, genişlik sıkıştırılmış", "EVEREST: UNDER 9": "EVEREST: 9'UN ALTINDA", "{} km HIGH": "{} km YÜKSEK", "JUST A FEW DEGREES": "SADECE BİRKAÇ DERECE", "HAWAII FITS INSIDE": "HAWAII İÇİNE SIĞAR", "EARTH": "DÜNYA", "YOU?": "SEN Mİ?", "CLIMBED BY: NOBODY": "TIRMANAN: YOK"}
+  }
 }

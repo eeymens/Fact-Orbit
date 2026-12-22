@@ -23,5 +23,19 @@
   ],
   "description": "Botanists call bananas and pumpkins berries. A strawberry is the swollen base of a flower covered in tiny fruits.",
   "tags": ["botany", "fruit", "berries"],
-  "approved": false
+  "approved": false,
+  "tr": {
+    "title": "Muz üzümsü meyve, çilek değil",
+    "description": "Botanikte muz ve balkabağı üzümsü meyve sayılır. Çilek ise üstü minik meyvelerle kaplı, şişmiş bir çiçek tabanıdır.",
+    "voice": "2",
+    "speed": 1.05,
+    "say": [
+      "{Muz|banana} aslında {üzümsü|berry} bir meyve. {Çilek|strawberry} ise {değil|not}.",
+      "Botanikte üzümsü meyve, {tek|one} bir çiçeğin {yumurtalığından|ovary} {büyüyen|grow} meyvedir.",
+      "{Muz|bananas}, {domates|tomatoes} ve {üzüm|grapes} sınavı geçiyor. {Balkabağı|pumpkin} da öyle.",
+      "Çileğin kırmızı kısmı, çiçeğin {şişmiş|swollen} {tabanı|base}. Peki ya o {noktalar|dots}? Her biri kendi başına minicik bir {meyve|fruit}, içinde de bir {tohum|seed} var.",
+      "Yani çilek {koca|whole} bir meyve {kalabalığı|crowd}. Sadece {numara|pretending} yapıyor, {tek|one} meyveymiş gibi."
+    ],
+    "labels": {"BERRY": "ÜZÜMSÜ", "NOT A BERRY": "ÜZÜMSÜ DEĞİL", "OVARY": "YUMURTALIK", "1 FLOWER, 1 OVARY": "1 ÇİÇEK, 1 YUMURTALIK", "BERRIES": "ÜZÜMSÜLER", "{} of {}": "{} / {}", "SWOLLEN FLOWER BASE": "ŞİŞMİŞ ÇİÇEK TABANI", "SEED": "TOHUM", "1 DOT = 1 FRUIT": "1 NOKTA = 1 MEYVE", "TOTALLY 1 BERRY": "KESİN TEK MEYVE"}
+  }
 }

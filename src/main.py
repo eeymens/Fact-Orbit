@@ -3,7 +3,7 @@
   python -m src.main check               every rule for every queued episode
   python -m src.main verify  [id]        open the sources and look for the quoted words
   python -m src.main stamp   [id]        the same, and notes in the file that the words were found
-  python -m src.main render  [id|all]    make the video, never uploads
+  python -m src.main render  [id|all] [en|tr|all]   make the video, never uploads
   python -m src.main draft   [topic-id]  machine-written draft into drafts/, never posted
   python -m src.main ready               say whether `post` would do anything, never fails
   python -m src.main try-upload 001      render one episode and upload it as private, never published by itself
@@ -17,7 +17,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import config, episode
+from . import config, episode, turkish
 
 
 def queued(key=None):
@@ -89,13 +89,16 @@ def make(ep):
     return video, ep      # ep now carries the picture credits
 
 
-def cmd_render(key=None):
+def cmd_render(key=None, lang="en"):
     for p in queued(key):
         ep = episode.load(p)
         probs = episode.problems(ep, episode.everything()) if p.parent == config.QUEUE_DIR else []
         if probs:
             raise SystemExit(f"{p.name}: " + "; ".join(probs))
-        make(ep)
+        if lang in ("en", "all"):
+            make(ep)
+        if lang in ("tr", "all") and "tr" in ep:
+            make(turkish.episode(ep))
     return 0
 
 
@@ -184,7 +187,7 @@ def main(argv):
     if not argv or argv[0] not in cmd:
         print(__doc__)
         return 2
-    return cmd[argv[0]](*argv[1:2])
+    return cmd[argv[0]](*argv[1:3])
 
 
 if __name__ == "__main__":

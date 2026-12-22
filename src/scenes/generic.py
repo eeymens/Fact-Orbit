@@ -45,7 +45,7 @@ def photo(k, t, s):
     k.c.drawRect(skia.Rect.MakeXYWH(0, 1050, W, H - 1050), k.fill("#FFFFFF", shader=sh))
     if s.p.get("label"):
         k.tag(s.p["label"], W / 2, 270, 82, k.accent, k.bg, scale=pop(t, cue(s, "cue", .15)), rot=-2, r=22)
-    k.text(s.p.get("credit", ""), W / 2, 1290, 30, k.ink, .75, "Poppins-SemiBold", fit=900)
+    k.text(s.p.get("credit", ""), W / 2, 1290, 30, k.ink, .75, "Poppins-SemiBold", fit=900, own=True)
 
 
 @scene(lambda s: [(cue(s, "cue", .4) + .3, "hit", .7)])

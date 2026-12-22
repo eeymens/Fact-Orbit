@@ -23,5 +23,19 @@
   ],
   "description": "Diamond is carbon, so with enough heat and oxygen it burns and leaves as gas.",
   "tags": ["diamond", "carbon", "lavoisier"],
-  "approved": false
+  "approved": false,
+  "tr": {
+    "title": "Elmas sonsuza kadar kalmaz, yanar",
+    "description": "Elmas karbondur. Yeterli ısı ve oksijenle yanar ve gaz olup gider.",
+    "voice": "0",
+    "speed": 1.05,
+    "say": [
+      "Elmas sonsuza kadar {kalmaz|not}. Onu {yakabilirsin|burn}.",
+      "Elmas saf {karbon|carbon}. {Odunda|the} {yanan|burns} element de {bu|wood}.",
+      "Sadece {daha|more} çok ısı ister. Havada yaklaşık 900 derecede {alev|catches} alır.",
+      "Sonra her karbon atomu {oksijeni|grabs|oxygen} kapıp {gaz|gas} olarak uçar gider, çoğu da {karbondioksit|dioxide} olur.",
+      "Kimyager {Lavoisier|lavoisier|=Lavuaziye} bunu gerçekten yaptı. {Çok|very} pahalı bir {hava|air}."
+    ],
+    "labels": {"FOREVER": "SONSUZA DEK", "FLAMMABLE": "YANICI", "WOOD": "ODUN", "DIAMOND": "ELMAS", "SAME ELEMENT: CARBON": "AYNI ELEMENT: KARBON", "1 RING": "1 YÜZÜK", "0 DIAMONDS": "0 ELMAS", "1 DIAMOND": "1 ELMAS", "LAVOISIER WAS HERE": "LAVOISIER BURADAYDI", "AIR: $$$$$": "HAVA: $$$$$"}
+  }
 }

@@ -32,5 +32,19 @@
   ],
   "description": "Two hearts feed the gills and one feeds the body. The body heart stops while an octopus swims, so it usually prefers to crawl.",
   "tags": ["octopus", "ocean", "animals"],
-  "approved": false
+  "approved": false,
+  "tr": {
+    "title": "Ahtapotun üç kalbinden biri yüzerken duruyor",
+    "description": "İki kalp solungaçları, biri vücudu besler. Vücut kalbi ahtapot yüzerken durur, bu yüzden genelde sürünmeyi tercih eder.",
+    "voice": "2",
+    "speed": 1.05,
+    "say": [
+      "Ahtapotun {üç|three} kalbi var ve yüzerken biri {işi|quits} bırakıyor.",
+      "{İki|two} {kalp|hearts}, kanı {solungaçlara|gills} pompalayıp oksijen toplar. {Üçüncüsü|third} bu kanı bütün {vücuda|body} gönderir.",
+      "Ama ahtapot yüzmeye başlayınca o üçüncü kalp {duruyor|stops}. Yüzmek onu yoruyor, {bu|so} yüzden {sürünmeyi|crawl} tercih ediyor.",
+      "Kanı da mavi. {Bizimki|ours} oksijeni {demirle|iron} taşır, onunki {bakırla|copper}.",
+      "{Üç|three} kalbi var ama hâlâ en {nefret|hates} ettiği şey {kardiyo|cardio}."
+    ],
+    "labels": {"QUITS": "BIRAKTI", "GILL HEARTS": "SOLUNGAÇ KALPLERİ", "BODY HEART": "VÜCUT KALBİ", "BODY HEART: OFF": "VÜCUT KALBİ: KAPALI", "BACK ON": "YENİDEN AÇIK", "YOU": "SEN", "OCTOPUS": "AHTAPOT", "IRON": "DEMİR", "COPPER": "BAKIR", "NO CARDIO": "KARDİYO YOK"}
+  }
 }

@@ -24,5 +24,19 @@
   ],
   "description": "Energy made in the Sun's core zigzags for thousands of years before it escapes and reaches you in eight minutes.",
   "tags": ["sun", "light", "photons"],
-  "approved": false
+  "approved": false,
+  "tr": {
+    "title": "Güneş ışığı yola çıktığında yazı yoktu",
+    "description": "Güneş'in çekirdeğinde üretilen enerji binlerce yıl zikzak çizer, sonra sana sekiz dakikada ulaşır.",
+    "voice": "0",
+    "speed": 1.05,
+    "say": [
+      "Güneş ışığı sana 8 {dakikada|minutes} ulaşıyor. Ama {enerjisinin|its} Güneş'ten çıkması {binlerce|thousands} yıl sürdü.",
+      "Yolculuk {çekirdekte|core} başlar ve ışık hemen bir şeye {çarpar|hits}. Sonra {rastgele|random} bir yöne seker, {yine|again} çarpar, {yine|again.2} seker.",
+      "Her adımı bir {santimetreden|centimeter} kısa. Çıkış {yolu|way} ise yaklaşık 700.000 kilometre.",
+      "Tahminlerin çoğu 10.000 ile 170.000 yıl arasında. {O|back} zamanlar Dünya'da {kimse|nobody} henüz tek bir {kelime|word} bile yazmamıştı.",
+      "Sonra sadece 8 dakikada gelip {burnuna|nose} konuyor. {Güneş|sunscreen} kremini sür."
+    ],
+    "labels": {"8 MINUTES": "8 DAKİKA", "THOUSANDS OF YEARS": "BİNLERCE YIL", "THE SUN'S CORE": "GÜNEŞ'İN ÇEKİRDEĞİ", "BUMP #{}": "ÇARPMA #{}", "ONE STEP": "BİR ADIM", "to": "ile", "{} YEARS": "{} YIL", "{}+ YEARS AGO": "{}+ YIL ÖNCE", "8 MINUTES LATER": "8 DAKİKA SONRA"}
+  }
 }

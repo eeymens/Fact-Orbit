@@ -81,6 +81,9 @@ def problems(ep: dict, others=()) -> list[str]:
         same = [k for k in ("format", "voice") if o[k] == ep[k]] + (["palette"] if o["look"]["bg"] == ep["look"]["bg"] else [])
         if len(same) >= 2:
             bad.append(f"same {' and '.join(same)} as the previous video ({o['id']})")
+    if "tr" in ep and not bad:
+        from . import turkish
+        bad += turkish.problems(ep)
     return bad
 
 
