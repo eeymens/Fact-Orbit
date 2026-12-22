@@ -13,7 +13,9 @@
     {"say": "Olympus Mons, on Mars, stands about 22 kilometers high. Everest doesn't even reach 9.", "visual": "oly_bars", "hold": 0.3},
     {"say": "It isn't steep, though. The slopes rise only a few degrees at a time. But it covers more ground than the whole Hawaiian volcano chain.", "visual": "oly_slope", "hold": 0.3},
     {"say": "Why so big? On Earth, plates slide over hot spots, so you get a row of volcanoes. Mars has no moving plates. The lava just kept piling up.", "visual": "oly_plate", "hold": 0.3},
-    {"say": "And nobody has climbed it. The first footprints are still up for grabs.", "visual": "oly_end", "hold": 0.7}
+    {"say": "And nobody has climbed it. The first footprints are still up for grabs.", "visual": "oly_end", "hold": 0.7},
+    {"say": "Where in the solar system should we go next? Vote in the comments.",
+     "visual": "ask_orbit", "params": {"ideas": ["Europa", "Pluto", "Titan"]}, "hold": 0.8}
   ],
   "claims": [
     {"text": "Olympus Mons is 21.9 km tall", "url": "https://science.nasa.gov/photojournal/pj-olympus-mons-26/", "publisher": "NASA Photojournal", "quote": "Olympus Mons is 21.9km", "checked": "2026-12-22 9e858ce3"},
@@ -35,8 +37,9 @@
       "{Mars'taki|mars} Olympus Mons yaklaşık 22 kilometre yüksekliğinde. Everest ise 9 kilometreyi bile bulmuyor.",
       "Ama {dik|steep} değil. {Yamaçları|slopes} sadece birkaç {derece|degrees} eğimli. {Kapladığı|covers} {alan|ground} ise bütün {Hawaii|hawaiian|=Havai} yanardağ zincirinden büyük.",
       "Neden bu kadar büyük? {Dünya'da|earth} {levhalar|plates} sıcak noktaların üstünden kayar, ortaya sıra sıra yanardağ çıkar. {Mars'ta|mars} ise hareket eden levha yok. Lav hep aynı yere {yığılmış|piling}, {yükseldikçe|up} yükselmiş.",
-      "Üstelik ona henüz {kimse|nobody} tırmanmadı. İlk {ayak|footprints} izi hâlâ sahibini {bekliyor|grabs}."
+      "Üstelik ona henüz {kimse|nobody} tırmanmadı. İlk {ayak|footprints} izi hâlâ sahibini {bekliyor|grabs}.",
+      "Güneş Sistemi'nde sırada nereye gidelim? Oyunu yorumlarda kullan."
     ],
-    "labels": {"OLYMPUS MONS": "OLYMPUS MONS", "EVEREST": "EVEREST", "MARS": "MARS", "heights to scale, width squeezed": "yükseklikler ölçekli, genişlik sıkıştırılmış", "EVEREST: UNDER 9": "EVEREST: 9'UN ALTINDA", "{} km HIGH": "{} km YÜKSEK", "JUST A FEW DEGREES": "SADECE BİRKAÇ DERECE", "HAWAII FITS INSIDE": "HAWAII İÇİNE SIĞAR", "EARTH": "DÜNYA", "YOU?": "SEN Mİ?", "CLIMBED BY: NOBODY": "TIRMANAN: YOK"}
+    "labels": {"OLYMPUS MONS": "OLYMPUS MONS", "EVEREST": "EVEREST", "MARS": "MARS", "heights to scale, width squeezed": "yükseklikler ölçekli, genişlik sıkıştırılmış", "EVEREST: UNDER 9": "EVEREST: 9'UN ALTINDA", "{} km HIGH": "{} km YÜKSEK", "JUST A FEW DEGREES": "SADECE BİRKAÇ DERECE", "HAWAII FITS INSIDE": "HAWAII İÇİNE SIĞAR", "EARTH": "DÜNYA", "YOU?": "SEN Mİ?", "CLIMBED BY: NOBODY": "TIRMANAN: YOK", "PICK THE NEXT ONE": "SIRADAKİNİ SEÇ", "COMMENTS": "YORUMLARA YAZ", "Europa": "Europa", "Pluto": "Plüton", "Titan": "Titan"}
   }
 }

@@ -20,7 +20,9 @@
     {"say": "Its blood is blue, too. Ours carries oxygen with iron. Theirs uses copper.",
      "visual": "octo_blood", "hold": 0.15},
     {"say": "Three hearts, and it still hates cardio.",
-     "visual": "octo_end", "hold": 0.6}
+     "visual": "octo_end", "hold": 0.6},
+    {"say": "Which animal should be next? Leave your pick in the comments.",
+     "visual": "ask_bubbles", "params": {"ideas": ["sharks", "crows", "jellyfish"]}, "hold": 0.8}
   ],
   "claims": [
     {"text": "Two hearts serve the gills, the third the body",
@@ -43,8 +45,9 @@
       "{İki|two} {kalp|hearts}, kanı {solungaçlara|gills} pompalayıp oksijen toplar. {Üçüncüsü|third} bu kanı bütün {vücuda|body} gönderir.",
       "Ama ahtapot yüzmeye başlayınca o üçüncü kalp {duruyor|stops}. Yüzmek onu yoruyor, {bu|so} yüzden {sürünmeyi|crawl} tercih ediyor.",
       "Kanı da mavi. {Bizimki|ours} oksijeni {demirle|iron} taşır, onunki {bakırla|copper}.",
-      "{Üç|three} kalbi var ama hâlâ en {nefret|hates} ettiği şey {kardiyo|cardio}."
+      "{Üç|three} kalbi var ama hâlâ en {nefret|hates} ettiği şey {kardiyo|cardio}.",
+      "Sırada hangi hayvan olsun? Aklındakini yorumlara yaz."
     ],
-    "labels": {"QUITS": "BIRAKTI", "GILL HEARTS": "SOLUNGAÇ KALPLERİ", "BODY HEART": "VÜCUT KALBİ", "BODY HEART: OFF": "VÜCUT KALBİ: KAPALI", "BACK ON": "YENİDEN AÇIK", "YOU": "SEN", "OCTOPUS": "AHTAPOT", "IRON": "DEMİR", "COPPER": "BAKIR", "NO CARDIO": "KARDİYO YOK"}
+    "labels": {"QUITS": "BIRAKTI", "GILL HEARTS": "SOLUNGAÇ KALPLERİ", "BODY HEART": "VÜCUT KALBİ", "BODY HEART: OFF": "VÜCUT KALBİ: KAPALI", "BACK ON": "YENİDEN AÇIK", "YOU": "SEN", "OCTOPUS": "AHTAPOT", "IRON": "DEMİR", "COPPER": "BAKIR", "NO CARDIO": "KARDİYO YOK", "WHAT'S NEXT?": "SIRADA NE OLSUN?", "YOU?": "SENCE?", "sharks": "köpek balığı", "crows": "kargalar", "jellyfish": "denizanası"}
   }
 }

@@ -13,7 +13,9 @@
     {"say": "Your phone finds itself by comparing clocks on satellites, about 20,000 kilometers up.", "visual": "gps_sats", "hold": 0.2},
     {"say": "Those satellites move fast, so their clocks lose 7 microseconds a day. But gravity is weaker up there, so they gain 45.", "visual": "gps_clocks", "hold": 0.2},
     {"say": "Net result? 38 microseconds ahead, every day. Ignore it, and your position drifts about 10 kilometers a day.", "visual": "gps_drift", "hold": 0.4},
-    {"say": "So the system corrects for relativity, just so you can find pizza.", "visual": "gps_end", "hold": 0.7}
+    {"say": "So the system corrects for relativity, just so you can find pizza.", "visual": "gps_end", "hold": 0.7},
+    {"say": "What gadget should we take apart next? Ask away in the comments.",
+     "visual": "ask_typing", "params": {"ideas": ["microwaves?", "batteries?", "Wi-Fi?"]}, "hold": 0.8}
   ],
   "claims": [
     {"text": "Without the correction a fix would be false after 2 minutes", "url": "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html", "publisher": "Ohio State University", "quote": "after only 2 minutes", "checked": "2026-12-22 7b83d9fd"},
@@ -35,8 +37,9 @@
       "Telefonun yerini, {uydulardaki|satellites} {saatleri|clocks} karşılaştırarak bulur. Onlar yaklaşık 20.000 kilometre yukarıda.",
       "O uydular çok {hızlı|fast} gidiyor, bu yüzden saatleri günde 7 mikrosaniye {geri|lose} kalıyor. Ama orada {yerçekimi|gravity} daha {zayıf|weaker}, bu da onları 45 mikrosaniye {ileri|gain} götürüyor.",
       "Sonuç ne? 38 mikrosaniye ileri, {her|every} gün. Bunu {yok|ignore} sayarsan konumun {kaymaya|drifts} başlar, günde yaklaşık 10 kilometre.",
-      "Yani sistem göreliliği {hesaba|corrects} katıyor. Sırf sen {gidip|find} {pizzanı|pizza} bulabil diye."
+      "Yani sistem göreliliği {hesaba|corrects} katıyor. Sırf sen {gidip|find} {pizzanı|pizza} bulabil diye.",
+      "Sırada hangi aletin içine bakalım? Merak ettiğini yorumlara yaz."
     ],
-    "labels": {"YOU ARE HERE?": "BURADA MISIN?", "{} km UP": "{} km YUKARIDA", "FAST": "HIZLI", "-{} µs a day": "günde -{} µs", "+{} µs a day": "günde +{} µs", "LESS GRAVITY": "ZAYIF YERÇEKİMİ", "EVERY DAY": "HER GÜN", "DAY {}": "{}. GÜN", "{} km OFF, EVERY DAY": "GÜNDE {} km HATA", "{} µs FIXED": "{} µs DÜZELTİLDİ", "THANKS, EINSTEIN": "SAĞ OL EINSTEIN"}
+    "labels": {"YOU ARE HERE?": "BURADA MISIN?", "{} km UP": "{} km YUKARIDA", "FAST": "HIZLI", "-{} µs a day": "günde -{} µs", "+{} µs a day": "günde +{} µs", "LESS GRAVITY": "ZAYIF YERÇEKİMİ", "EVERY DAY": "HER GÜN", "DAY {}": "{}. GÜN", "{} km OFF, EVERY DAY": "GÜNDE {} km HATA", "{} µs FIXED": "{} µs DÜZELTİLDİ", "THANKS, EINSTEIN": "SAĞ OL EINSTEIN", "NEXT VIDEO?": "SIRADA NE VAR?", "COMMENT IT": "YORUMA YAZ", "microwaves?": "mikrodalga?", "batteries?": "piller?", "Wi-Fi?": "Wi-Fi?"}
   }
 }

@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 import pytest
 import skia
 
-from src import captions, config, episode, main, render, scenes, tts, tts_tr, turkish, verify, writer, youtube
+from src import captions, config, dub, episode, main, render, scenes, tts, tts_tr, turkish, verify, writer, youtube
 
 
 def queue():
@@ -128,7 +128,23 @@ def test_unknown_cue_fails_loudly(ep):
         s.at("banana")
 
 
+def test_ends_with_its_own_question(ep):
+    twin = copy.deepcopy(ep)
+    twin["id"], twin["number"] = "x", 999
+    assert any("same closing question" in p for p in episode.problems(twin, [ep]))
+    assert ep["scenes"][-1]["say"] in youtube.metadata(ep)["snippet"]["description"]
+    ep["scenes"].pop()
+    assert any("next topic" in p for p in episode.problems(ep))
+
+
 # ---------- Turkish ----------
+def test_dub_keeps_order_and_stays_inside_the_scene():
+    assert dub.place([0, 1, 9], [1, 1, 1], 0, 10) == [0, 1.1, 9]
+    late = dub.place([9, 9, 9], [1, 1, 1], 0, 4)
+    assert late == pytest.approx([.8, 1.9, 3.0])
+    assert dub.place([-5], [1], 2, 4) == [2]
+
+
 TURKISH = [episode.load(p) for p in sorted(config.QUEUE_DIR.glob("*.json")) if "tr" in episode.load(p)]
 
 
@@ -223,16 +239,32 @@ def desk(tmp_path, monkeypatch, ep):
     return tmp_path, sent
 
 
-def test_each_run_posts_exactly_one_approved_episode(desk):
+def test_a_run_uploads_the_approved_ones_and_stops_at_its_limit(desk, monkeypatch):
     root, sent = desk
+    monkeypatch.setattr(config, "UPLOAD_BATCH", 1)
     main.cmd_post()
     assert [s[0] for s in sent] == ["002-x"]
+    monkeypatch.setattr(config, "UPLOAD_BATCH", 7)
     main.cmd_post()
     main.cmd_post()                                   # nothing approved is left
     assert [s[0] for s in sent] == ["002-x", "003-x"]
     assert sent[0][1] < sent[1][1]                    # two different slots
     assert "Photo: NASA" in sent[0][2]["snippet"]["description"]
     assert [p.name for p in (root / "queue").iterdir()] == ["001-x.json"]
+
+
+def test_full_channel_keeps_the_rest_for_the_next_run(desk, monkeypatch):
+    root, sent = desk
+    ok = youtube.upload
+
+    def upload(yt, v, e, at, cover):
+        if sent:
+            raise youtube.Full("limit")
+        return ok(yt, v, e, at, cover)
+    monkeypatch.setattr(youtube, "upload", upload)
+    assert main.cmd_post() == 0
+    assert [p.name for p in (root / "done").iterdir()] == ["002-x.json"]
+    assert sorted(p.name for p in (root / "queue").iterdir()) == ["001-x.json", "003-x.json"]
 
 
 @pytest.mark.parametrize("name,value", [("UPLOAD_ENABLED", False), ("YT_REFRESH_TOKEN", "")])

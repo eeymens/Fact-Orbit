@@ -19,6 +19,7 @@ LOOKS = {
     "chemistry": {"font": "ArchivoBlack-Regular", "display": "ArchivoBlack-Regular", "bg": "#1B1226", "ink": "#FFF5FA", "accent": "#4DF0D0", "accent2": "#F0569B", "dim": "#64506F", "size": 84, "cut": "flash"},
 }
 VOICES = {"space": "af_heart", "physics": "am_michael", "biology": "af_bella", "chemistry": "am_fenrir"}
+ENDINGS = ("ask_reel", "ask_orbit", "ask_typing", "ask_bubbles")
 MOODS = {"space": "wonder", "physics": "tense", "biology": "playful", "chemistry": "curious"}
 
 PROMPT = """You write one 25-30 second vertical science video for curious adults, in plain spoken English.
@@ -29,10 +30,12 @@ Reply with one JSON object and nothing else:
  "description": "one factual sentence",
  "tags": ["3 short tags"],
  "scenes": [ exactly 5 of {"say": "1-2 short spoken sentences", "visual": "...", "params": {...}} ],
+ "question": "one short question that invites viewers to comment the topic of the next video, tied to this subject",
+ "ideas": ["3 example answers of 1 or 2 words"],
  "claims": [ 2-4 of {"text": "the fact", "url": "source url", "quote": "6 to 20 words copied EXACTLY from that page"} ]}
 
-Total narration 60-85 words. The first sentence is the surprise itself, at most 14 words, no "did you know".
-Explain WHY it is true in the middle. End on a dry, specific line, never "follow for more".
+Total narration without the question 60-85 words. The first sentence is the surprise itself, at most 14 words, no "did you know".
+Explain WHY it is true in the middle. End the scenes on a dry, specific line, never "follow for more".
 
 Allowed visuals:
 - "big_number": {"value": number, "unit": "text", "label": "text", "prefix": ""}
@@ -72,7 +75,7 @@ def faults(ep, pages):
         bad.append("end every spoken sentence with . ! or ?")
     if len(ep["title"].split()) < 4:
         bad.append("the title must state the surprise in at least 4 words")
-    if len({s["visual"] for s in ep["scenes"]}) < 3:
+    if len({s["visual"] for s in ep["scenes"][:-1]}) < 3:
         bad.append("use at least 3 different visuals")
     return bad
 
@@ -114,7 +117,8 @@ def run(key=None):
             d = json.loads(re.search(r"\{.*\}", raw, re.S).group(0))
             theme = topic["theme"]
             ep = {"id": topic["id"], "number": number, "theme": theme, "format": "draft", "title": d["title"], "voice": VOICES[theme],
-                  "speed": 1.06, "look": LOOKS[theme], "music": {"mood": MOODS[theme], "seed": number * 7}, "scenes": d["scenes"],
+                  "speed": 1.06, "look": LOOKS[theme], "music": {"mood": MOODS[theme], "seed": number * 7},
+                  "scenes": d["scenes"] + [{"say": d["question"], "visual": ENDINGS[number % 4], "params": {"ideas": d["ideas"][:3]}, "hold": 0.8}],
                   "claims": [{**c, "publisher": c["url"].split("/")[2]} for c in d["claims"]],
                   "description": d["description"], "tags": d["tags"], "approved": False}
             bad = faults(ep, pages)

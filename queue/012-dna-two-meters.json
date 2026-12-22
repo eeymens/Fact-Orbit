@@ -13,7 +13,9 @@
     {"say": "It's packed into the nucleus, which is only about 6 thousandths of a millimeter wide.", "visual": "dna_nucleus", "hold": 0.4},
     {"say": "That's like stuffing 40 kilometers of very fine thread into a tennis ball.", "visual": "dna_ball", "hold": 0.4},
     {"say": "The trick? DNA wraps around proteins called histones, like thread on tiny spools. Then it packs tighter, and tighter.", "visual": "dna_spool", "hold": 0.3},
-    {"say": "And you can't even fold a fitted sheet.", "visual": "dna_end", "hold": 0.8}
+    {"say": "And you can't even fold a fitted sheet.", "visual": "dna_end", "hold": 0.8},
+    {"say": "What part of your body should we explain next? Write it in the comments.",
+     "visual": "ask_reel", "params": {"ideas": ["hiccups", "yawning", "dreams"]}, "hold": 0.8}
   ],
   "claims": [
     {"text": "About 2 metres of DNA per cell", "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26834/", "publisher": "NCBI Bookshelf", "quote": "approximately 2 meters of DNA if stretched end-to-end", "checked": "2026-12-22 7c808855"},
@@ -34,8 +36,9 @@
       "Hepsi {çekirdeğe|nucleus} sığıyor. Çekirdeğin eni ise bir {milimetrenin|millimeter} yaklaşık binde {altısı|wide}.",
       "Bu, 40 kilometrelik incecik ipliği bir {tenis|tennis} {topuna|ball} tıkmak gibi.",
       "Sırrı ne? {DNA|=De ne a} {sarılıyor|wraps}, hem de {histon|histones} denen proteinlerin etrafına, makaradaki iplik gibi. Sonra {sıkışıyor|tighter}, {sıkıştıkça|tighter.2} sıkışıyor.",
-      "Sen ise lastikli {çarşafı|fold} bile {katlayamıyorsun|sheet}."
+      "Sen ise lastikli {çarşafı|fold} bile {katlayamıyorsun|sheet}.",
+      "Vücudunla ilgili sırada neyi anlatalım? Yorumlara yaz."
     ],
-    "labels": {"2 METERS": "2 METRE", "THE NUCLEUS": "ÇEKİRDEK", "OF THREAD, IN HERE": "İPLİK, HEPSİ BURADA", "HISTONE": "HİSTON", "TIGHTER": "DAHA SIKI", "TIGHTER!": "DAHA DA SIKI!", "YOUR DNA": "SENİN DNA'N", "FOLDED": "KATLI", "NOPE": "OLMADI"}
+    "labels": {"2 METERS": "2 METRE", "THE NUCLEUS": "ÇEKİRDEK", "OF THREAD, IN HERE": "İPLİK, HEPSİ BURADA", "HISTONE": "HİSTON", "TIGHTER": "DAHA SIKI", "TIGHTER!": "DAHA DA SIKI!", "YOUR DNA": "SENİN DNA'N", "FOLDED": "KATLI", "NOPE": "OLMADI", "NEXT VIDEO:": "SIRADAKİ VİDEO:", "YOU DECIDE": "SEN SEÇ", "hiccups": "hıçkırık", "goosebumps": "tüy diken diken", "dreams": "rüyalar", "yawning": "esneme"}
   }
 }
