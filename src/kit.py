@@ -315,6 +315,10 @@ class Kit:
     def width(self, s, size, f=None):
         return font(f or self.look["display"], size).measureText(self.tr(s))
 
+    def keep(self, s, x, size, f=None, gap=36):
+        """x for a tag near the right edge, moved left if a longer translation would run off the screen."""
+        return min(x, W - gap - (self.width(s, size, f) + size) / 2)
+
     def text(self, s, x, y, size, c=None, a=1.0, f=None, align="c", stroke=0, stroke_c=(0, 0, 0), scale=1.0, rot=0.0,
              fit=None, blur=0, own=False):
         """y is the vertical centre of the capitals."""

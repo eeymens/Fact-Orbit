@@ -155,7 +155,7 @@ def ns_city(k, t, s):
     while x < W + 30:                                   # skyline under the star
         w, h = rng.integers(44, 96), rng.integers(50, 210) * (1.0 - .35 * abs(x - W / 2) / W)
         k.box(x, gy - h * up, w, h * up + 700, "#0C0620")
-        for wy in range(int(gy - h * up) + 14, gy - 6, 26):
+        for wy in range(int(gy - h * up) + 14, int(gy) - 6, 26):
             for wx in range(int(x) + 9, int(x + w) - 12, 20):
                 if rng.random() < .4:
                     k.box(wx, wy, 9, 13, "#FFD98A", .8 * up)

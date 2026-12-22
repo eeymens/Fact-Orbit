@@ -114,7 +114,8 @@ def berry_hook(k, t, s):
     q = .86 + .14 * pop(t, 0)
     k.circle(W / 2, y, 330 * q, "#FFF0B8")
     banana(k, W / 2, y, lerp(1.7, 1.25, up) * q, 5 * math.sin(t * 3), t)
-    k.tag("BERRY", W / 2 + 230, y - lerp(330, 170, up), lerp(130, 96, up), k.accent2, "#FFFFFF", scale=pop(t, s.at("berry")), rot=6, r=26)
+    size = lerp(130, 96, up)
+    k.tag("BERRY", k.keep("BERRY", W / 2 + 230, size), y - lerp(330, 170, up), size, k.accent2, "#FFFFFF", scale=pop(t, s.at("berry")), rot=6, r=26)
     if up:
         yy = lerp(1500, 930, out(t, st - .1, st + .3))
         shake = 14 * math.sin(t * 60) * math.exp(-max(0, t - n) * 6) * (t > n)
@@ -144,7 +145,7 @@ def berry_rule(k, t, s):
         k.circle(x + (i - 1.5) * r * .3, y + lerp(24, 40, gr) + (i % 2) * r * .2, r * .09, "#FFF4DC", .9)
     hl = smooth(t, o - .15, o + .1)
     k.ring(x, y + lerp(20, -20, gr), r + 26 + 6 * math.sin(t * 8), k.accent, 12, hl, dash=(26, 22))
-    k.tag("OVARY", x + 290, y + 150, 80, k.accent, "#FFFFFF", scale=pop(t, o) * (1 - gr) if gr < 1 else 0, r=20)
+    k.tag("OVARY", k.keep("OVARY", x + 290, 80), y + 150, 80, k.accent, "#FFFFFF", scale=pop(t, o) * (1 - gr) if gr < 1 else 0, r=20)
     k.tag("1 FLOWER, 1 OVARY", W / 2, 290, 92, k.accent2, "#FFFFFF", scale=pop(t, s.at("one") - .05), r=24)
 
 

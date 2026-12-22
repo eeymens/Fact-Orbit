@@ -10,7 +10,7 @@ Digits need no mark: 225 in Turkish answers to 225 in English.
 """
 import re
 
-FONTS = {"LilitaOne-Regular": "Coiny-Regular"}      # Lilita One has no ğ, ş or İ
+FONTS = {"LilitaOne-Regular": "PaytoneOne-Regular"}      # Lilita One has no ğ, ş or İ
 UNITS = {"km", "mm", "cm", "kg", "g", "µs", "co", "he", "spf", "n", "c", "o", "s", "fe", "cu"}
 MARK = re.compile(r"\{([^{}|]*)((?:\|[^{}|]*)*)\}")
 
@@ -121,7 +121,7 @@ class Labels:
         nums = [number(n.rstrip(".,")) + n[len(n.rstrip(".,")):] for n in re.findall(r"\d[\d.,]*", s)]
         key = re.sub(r"\d[\d.,]*", "{}", s)
         if key in self.table and key != "{}":
-            r = self.table[key].format(*nums)
+            r = self.table[key].format(*(n.rstrip(".,") for n in nums))
         else:
             r = key.replace("{}", "\0")
             for n in nums:

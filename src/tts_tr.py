@@ -92,27 +92,46 @@ def align(words, heard, length):
     return m.ratio()
 
 
+def _speak(text, voice, speed, seed):
+    so, mouth, _ = _engines()
+    g = so.GenerationConfig()
+    g.sid, g.num_steps, g.speed = int(voice), 12, float(speed)
+    g.extra["lang"], g.extra["seed"] = "tr", seed
+    out = mouth.generate(text, g)
+    return np.array(out.samples, np.float32), out.sample_rate
+
+
+@lru_cache(16)
+def _lead(voice):
+    """A clearly Turkish sentence played to the recogniser first. Without it a short sentence can be taken for another language."""
+    from scipy.signal import resample_poly
+    audio, _ = _speak("Merhaba, bu videoda sizinle Türkçe konuşuyorum.", voice, 1.05, 7)
+    return np.concatenate([resample_poly(audio, 160, 441), np.zeros(4800)]).astype(np.float32)
+
+
+def _hear(audio, voice):
+    from scipy.signal import resample_poly
+    ears, lead = _engines()[2], _lead(voice)
+    st = ears.create_stream()
+    st.accept_waveform(16000, np.concatenate([lead, resample_poly(audio, 160, 441)]).astype(np.float32))
+    ears.decode_stream(st)
+    skip = len(lead) / 16000 - .05
+    toks = [(tok, t - skip - .05) for tok, t in zip(st.result.tokens, st.result.timestamps) if t >= skip]
+    return [(c, t) for tok, t in toks for c in letters(tok)], "".join(tok for tok, _ in toks)
+
+
 def say(sentence, voice, speed):
     """One sentence, as turkish.sentences() gives it. Returns (audio at 24 kHz, [{word, cues, start, end}])."""
     from scipy.signal import resample_poly
-    so, mouth, ears = _engines()
     text = " ".join(w["say"] for w in sentence if w["say"])
     best = None
     for n in range(TRIES):
-        g = so.GenerationConfig()
-        g.sid, g.num_steps, g.speed = int(voice), 12, float(speed)
-        g.extra["lang"] = "tr"
-        g.extra["seed"] = zlib.crc32(text.encode()) % 100000 + n       # the same text always sounds the same
-        out = mouth.generate(text, g)
-        audio = np.array(out.samples, np.float32)
-        st = ears.create_stream()
-        st.accept_waveform(16000, resample_poly(audio, 160, 441).astype(np.float32))
-        ears.decode_stream(st)
-        heard = [(c, t) for tok, t in zip(st.result.tokens, st.result.timestamps) for c in letters(tok)]
+        audio, rate = _speak(text, voice, speed, zlib.crc32(text.encode()) % 100000 + n)       # same text, same sound
+        heard, script = _hear(audio, voice)
         words = [dict(w) for w in sentence]
-        score = align(words, heard, len(audio) / out.sample_rate)
+        score = align(words, heard, len(audio) / rate)
         if best is None or score > best[0]:
-            best = (score, audio, words, st.result.text)
+            best = (score, audio, words, script)
         if score >= GOOD:
             break
     score, audio, words, heard = best
