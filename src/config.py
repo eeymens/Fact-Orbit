@@ -37,6 +37,10 @@ YT_CATEGORY = env("YT_CATEGORY", "28")      # 28 = Science & Technology
 # The upload step does nothing unless this is exactly "yes".
 UPLOAD_ENABLED = env("UPLOAD_ENABLED") == "yes"
 
+# Two public slots a day, UTC: 21:00 and 02:00 in Türkiye, 1 pm and 6 pm in New York (winter time).
+# GitHub starts scheduled jobs hours late at times, so YouTube itself releases the video at the slot.
+SLOTS = (18, 23)
+
 # Weekly rhythm, Monday first
 WEEK = ["space", "physics", "biology", "space", "physics", "biology", "chemistry"]
 THEME_TAGS = {

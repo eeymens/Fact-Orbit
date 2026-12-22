@@ -1,8 +1,10 @@
 import copy
+import json
+from datetime import datetime, timezone
 
 import pytest
 
-from src import captions, config, episode, render, scenes, tts, verify, writer, youtube
+from src import captions, config, episode, main, render, scenes, tts, verify, writer, youtube
 
 
 def queue():
@@ -111,3 +113,86 @@ def test_unknown_cue_fails_loudly(ep):
     s = scenes.Scene(ep["scenes"][0], spans[0], words, 0, ep)
     with pytest.raises(KeyError, match="not in the narration"):
         s.at("banana")
+
+
+# ---------- the daily run ----------
+NOW = datetime(2026, 12, 22, 11, 30, tzinfo=timezone.utc)
+
+
+def test_slots_fill_in_order_and_survive_late_runs():
+    a = youtube.next_slot(NOW, [])
+    b = youtube.next_slot(NOW, [a.isoformat()])
+    c = youtube.next_slot(NOW.replace(hour=22, minute=40), [a.isoformat()])
+    assert (a.day, a.hour) == (22, 18) and (b.day, b.hour) == (22, 23) and (c.day, c.hour) == (23, 18)
+
+
+def test_public_videos_wait_for_their_slot(ep, monkeypatch):
+    monkeypatch.setattr(config, "YT_PRIVACY", "public")
+    st = youtube.metadata(ep, youtube.next_slot(NOW, []))["status"]
+    assert st["privacyStatus"] == "private" and st["publishAt"] == "2026-12-22T18:00:00Z"
+    monkeypatch.setattr(config, "YT_PRIVACY", "private")
+    assert "publishAt" not in youtube.metadata(ep, NOW)["status"]
+
+
+@pytest.fixture
+def desk(tmp_path, monkeypatch, ep):
+    """A queue of three where only the second and third are approved, with every lock open and no network."""
+    for k in ("queue", "done"):
+        (tmp_path / k).mkdir()
+    monkeypatch.setattr(config, "QUEUE_DIR", tmp_path / "queue")
+    monkeypatch.setattr(config, "DONE_DIR", tmp_path / "done")
+    monkeypatch.setattr(config, "UPLOAD_ENABLED", True)
+    monkeypatch.setattr(config, "YT_PRIVACY", "public")
+    for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
+        monkeypatch.setattr(config, k, "x")
+    sent = []
+    monkeypatch.setattr(main, "_verify", lambda e: True)
+    monkeypatch.setattr(main, "make", lambda e: ("v.mp4", {**e, "credits": ["Photo: NASA"]}))
+    monkeypatch.setattr(youtube, "upload", lambda v, e, at: sent.append((e["id"], at, youtube.metadata(e, at))) or "abc")
+    monkeypatch.setattr(episode, "problems", lambda *a: [])
+    for n, ok in ((1, False), (2, True), (3, True)):
+        e = {**ep, "id": f"{n:03d}-x", "number": n, "approved": ok}
+        (tmp_path / "queue" / f"{n:03d}-x.json").write_text(json.dumps(e))
+    return tmp_path, sent
+
+
+def test_each_run_posts_exactly_one_approved_episode(desk):
+    root, sent = desk
+    main.cmd_post()
+    assert [s[0] for s in sent] == ["002-x"]
+    main.cmd_post()
+    main.cmd_post()                                   # nothing approved is left
+    assert [s[0] for s in sent] == ["002-x", "003-x"]
+    assert sent[0][1] < sent[1][1]                    # two different slots
+    assert "Photo: NASA" in sent[0][2]["snippet"]["description"]
+    assert [p.name for p in (root / "queue").iterdir()] == ["001-x.json"]
+
+
+@pytest.mark.parametrize("name,value", [("UPLOAD_ENABLED", False), ("YT_REFRESH_TOKEN", "")])
+def test_closed_lock_is_quiet(desk, monkeypatch, tmp_path, name, value):
+    monkeypatch.setattr(config, name, value)
+    out = tmp_path / "out"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    assert main.cmd_ready() == 0 and out.read_text() == "go=false\n"
+    with pytest.raises(PermissionError):
+        main.cmd_post()
+    assert desk[1] == []
+
+
+def test_ready_says_go(desk, monkeypatch, tmp_path):
+    out = tmp_path / "out"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    assert main.cmd_ready() == 0 and out.read_text() == "go=true\n"
+
+
+def test_token_script_explains_wrong_files(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("tok", config.ROOT / "scripts" / "get_youtube_token.py")
+    tok = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tok)
+    f = tmp_path / "client_secret_1.json"
+    assert "bulunamadı" in tok.check(None)
+    for body, word in (("{", "okunamadı"), ('{"web": {}}', "Desktop app"), ('{"x": 1}', "OAuth"), ('{"installed": {}}', None)):
+        f.write_text(body)
+        assert (word in tok.check(f)) if word else tok.check(f) is None
+    assert tok.find(["x", f'"{f}"']) == f

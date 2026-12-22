@@ -1,9 +1,12 @@
 name: Post Short
 
-# Manual only. There is deliberately no schedule here: see "Paylaşımı açmak" in README.md.
-# Even when started by hand it stops unless the repository variable UPLOAD_ENABLED is "yes"
-# and the next episode has "approved": true.
+# Twice a day it takes the next approved episode, uploads it as private and lets YouTube release it at
+# 21:00 or 02:00 Türkiye time (config.SLOTS). It starts early because GitHub can run hours late.
+# It ends quietly when uploads are off, a key is missing, or nothing is approved.
 on:
+  schedule:
+    - cron: "23 11 * * *"
+    - cron: "23 16 * * *"
   workflow_dispatch:
 
 permissions:
@@ -13,33 +16,51 @@ concurrency:
   group: post-short
   cancel-in-progress: false
 
+env:
+  UPLOAD_ENABLED: ${{ vars.UPLOAD_ENABLED }}
+  YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
+  YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+  YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+  YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+  CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+  CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+
 jobs:
-  post:
+  ready:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      UPLOAD_ENABLED: ${{ vars.UPLOAD_ENABLED }}
-      YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
-      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.ask.outputs.go }}
     steps:
       - uses: actions/checkout@v5
+      - id: ask
+        run: python3 -m src.main ready
+
+  post:
+    needs: ready
+    if: needs.ready.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}   # newest state, so a queued run never repeats an episode
       - uses: ./.github/actions/setup
-      - name: Check, render and upload the next approved episode
+      - name: Render and upload the next approved episode
         run: python -m src.main post
+      - name: Move the episode to done/
+        run: |
+          git config user.name "fact-orbit-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A queue done
+          git diff --cached --quiet && exit 0
+          git commit -m "Posted: $(git diff --cached --name-only -- done | head -1)"
+          for n in 1 2 3 4 5; do git push && exit 0; sleep $((n * 5)); git pull --rebase; done
+          exit 1
       - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: posted-video
           path: work/*/final.mp4
           if-no-files-found: ignore
-          retention-days: 14
-      - name: Move the episode to done/
-        run: |
-          git config user.name "fact-orbit-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add -A queue done
-          git diff --cached --quiet || (git commit -m "Posted: $(git diff --cached --name-only -- done | head -1)" && git push)
+          retention-days: 7

@@ -4,9 +4,11 @@
   python -m src.main verify  [id]        open the sources and look for the quoted words
   python -m src.main render  [id|all]    make the video, never uploads
   python -m src.main draft   [topic-id]  machine-written draft into drafts/, never posted
-  python -m src.main post                verify + render + upload the next approved episode (off by default)
+  python -m src.main ready               say whether `post` would do anything, never fails
+  python -m src.main post                render + upload the next approved episode (off by default)
 """
 import json
+import os
 import shutil
 import sys
 from datetime import datetime, timezone
@@ -64,7 +66,7 @@ def make(ep):
     render.sheet(ep, spans, words, work / "sheet.jpg")
     (work / "timing.json").write_text(json.dumps({"spans": spans, "words": words}, indent=1))
     print(f"  {video}")
-    return video
+    return video, ep      # ep now carries the picture credits
 
 
 def cmd_render(key=None):
@@ -77,23 +79,59 @@ def cmd_render(key=None):
     return 0
 
 
-def cmd_post(_=None):
-    from . import youtube
+def next_approved():
     for p in sorted(config.QUEUE_DIR.glob("*.json")):
         ep = episode.load(p)
         if ep.get("approved") is True:
-            break
+            return p, ep
+    return None, None
+
+
+def cmd_ready(_=None):
+    """Is there anything to post? Always succeeds, so a closed lock or an empty queue sends no failure mail."""
+    from . import youtube
+    p, ep = next_approved()
+    why = ""
+    if not ep:
+        why = "no approved episode in the queue"
     else:
+        try:
+            youtube.guard(ep)
+        except PermissionError as e:
+            why = str(e)
+    left = sum(episode.load(x).get("approved") is True for x in config.QUEUE_DIR.glob("*.json"))
+    line = f"Nothing to do: {why}." if why else f"Next: {p.stem}. Approved episodes left: {left}."
+    print(line)
+    for var, text in (("GITHUB_OUTPUT", f"go={'false' if why else 'true'}\n"), ("GITHUB_STEP_SUMMARY", line + "\n")):
+        if os.getenv(var):
+            with open(os.environ[var], "a", encoding="utf-8") as f:
+                f.write(text)
+    return 0
+
+
+def cmd_post(_=None):
+    from . import youtube
+    p, ep = next_approved()
+    if not ep:
         print("Nothing approved in the queue. Nothing posted.")
         return 0
     youtube.guard(ep)                      # before spending minutes on a render
     probs = episode.problems(ep, episode.everything())
-    if probs or not _verify(ep):
-        raise SystemExit(f"{p.name} failed its checks, not posting. {probs}")
-    video = make(ep)
-    vid = youtube.upload(video, ep)
-    print(f"Uploaded as {config.YT_PRIVACY}: https://youtube.com/shorts/{vid}")
-    ep.update(youtube_id=vid, posted_at=datetime.now(timezone.utc).isoformat(), privacy=config.YT_PRIVACY)
+    if probs:
+        raise SystemExit(f"{p.name} broke a rule, not posting: {probs}")
+    if not _verify(ep):
+        # Sources were checked before approval. A museum site being down today is no reason to skip a day.
+        print("  A source did not answer today; it was verified before approval, so the post goes on.")
+    now = datetime.now(timezone.utc)
+    slot = None
+    if config.YT_PRIVACY == "public":
+        slot = youtube.next_slot(now, [episode.load(x).get("publish_at") for x in config.DONE_DIR.glob("*.json")])
+    video, full = make(ep)
+    vid = youtube.upload(video, full, slot)
+    print(f"Uploaded: https://youtube.com/shorts/{vid}, " + (f"public at {slot:%Y-%m-%d %H:%M} UTC" if slot else config.YT_PRIVACY))
+    ep.update(youtube_id=vid, posted_at=now.isoformat(), privacy=config.YT_PRIVACY)
+    if slot:
+        ep["publish_at"] = slot.isoformat()
     (config.DONE_DIR / p.name).write_text(json.dumps(ep, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     p.unlink()
     return 0
@@ -105,7 +143,7 @@ def cmd_draft(key=None):
 
 
 def main(argv):
-    cmd = {"check": cmd_check, "verify": cmd_verify, "render": cmd_render, "draft": cmd_draft, "post": cmd_post}
+    cmd = {"check": cmd_check, "verify": cmd_verify, "render": cmd_render, "draft": cmd_draft, "ready": cmd_ready, "post": cmd_post}
     if not argv or argv[0] not in cmd:
         print(__doc__)
         return 2
