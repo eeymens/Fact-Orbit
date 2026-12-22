@@ -128,6 +128,12 @@ def test_draft_that_cannot_be_drawn_goes_back(ep):
     assert "scene 1 (bars)" in writer.undrawable(ep)[0]
 
 
+def test_draft_values_become_numbers():
+    s = writer.tidy({"say": "x", "visual": "sizes", "params": {"small": ["a", "1,380.5 nm"], "big": ["b", 740]}})
+    assert s["params"] == {"small": ["a", 1380.5], "big": ["b", 740]}
+    assert writer.tidy({"say": "x", "visual": "bars", "params": {"items": [["a", "7", "7 m"]]}})["params"]["items"] == [["a", 7.0, "7 m"]]
+
+
 def test_unknown_cue_fails_loudly(ep):
     _, spans, words = tts.fake(ep)
     s = scenes.Scene(ep["scenes"][0], spans[0], words, 0, ep)
