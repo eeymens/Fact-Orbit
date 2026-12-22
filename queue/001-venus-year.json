@@ -43,7 +43,7 @@
     "voice": "0",
     "speed": 1.05,
     "say": [
-      "Venüs koca bir {yılı|year} bitiriyor ama kendi etrafındaki {tek|spin} bir turu hâlâ tamamlayamıyor.",
+      "Venüs'te bir {yıl|year}, kendi etrafındaki {tek|spin} bir turdan daha kısa.",
       "Oka bak. Güneş'in etrafında {bir|one} tur, 225 Dünya günü. Kendi etrafında {tam|one.2} bir tur ise 243 gün.",
       "Üstelik {ters|backwards} yöne dönüyor. {Yani|so} Venüs'te {Güneş|rises} {batıdan|west} doğuyor.",
       "İşin tuhafı da burada. Dönüşü yörüngesine {ters|because} olduğu için Güneş, yaklaşık 117 Dünya günü sonra {yeniden|back} doğuyor.",

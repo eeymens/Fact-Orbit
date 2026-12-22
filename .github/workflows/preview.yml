@@ -60,6 +60,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
       - run: python -m src.main render "$EPISODE"
+      - run: python -m src.main dub "$EPISODE"
       - uses: actions/upload-artifact@v5
         if: always()
         with:
@@ -67,4 +68,5 @@ jobs:
           path: |
             work/*/final.mp4
             work/*/sheet.jpg
+            work/turkce/*
           retention-days: 14

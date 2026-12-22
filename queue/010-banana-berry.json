@@ -36,7 +36,7 @@
       "Botanikte üzümsü meyve, {tek|one} bir çiçeğin {yumurtalığından|ovary} {büyüyen|grow} meyvedir.",
       "{Muz|bananas}, {domates|tomatoes} ve {üzüm|grapes} sınavı geçiyor. {Balkabağı|pumpkin} da öyle.",
       "Çileğin kırmızı kısmı, çiçeğin {şişmiş|swollen} {tabanı|base}. Peki ya o {noktalar|dots}? Her biri kendi başına minicik bir {meyve|fruit}, içinde de bir {tohum|seed} var.",
-      "Yani çilek {koca|whole} bir meyve {kalabalığı|crowd}. Sadece {numara|pretending} yapıyor, {tek|one} meyveymiş gibi.",
+      "Yani çilek {koca|whole} bir {kalabalık|crowd}. {Tek|one} meyve {numarası|pretending} yapıyor.",
       "Sırada hangi yiyeceği sorguya çekelim? Şüphelini yorumlara yaz."
     ],
     "labels": {"BERRY": "ÜZÜMSÜ", "NOT A BERRY": "ÜZÜMSÜ DEĞİL", "OVARY": "YUMURTALIK", "1 FLOWER, 1 OVARY": "1 ÇİÇEK, 1 YUMURTALIK", "BERRIES": "ÜZÜMSÜLER", "{} of {}": "{} / {}", "SWOLLEN FLOWER BASE": "ŞİŞMİŞ ÇİÇEK TABANI", "SEED": "TOHUM", "1 DOT = 1 FRUIT": "1 NOKTA = 1 MEYVE", "TOTALLY 1 BERRY": "KESİN TEK MEYVE", "WHAT'S NEXT?": "SIRADA NE OLSUN?", "YOU?": "SENCE?", "peanuts": "yer fıstığı", "honey": "bal", "tomatoes": "domates"}

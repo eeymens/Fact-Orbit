@@ -32,7 +32,7 @@
     "voice": "0",
     "speed": 1.05,
     "say": [
-      "Elmas sonsuza kadar {kalmaz|not}. Onu {yakabilirsin|burn}.",
+      "Elmas sonsuz {değil|not}. Onu {yakabilirsin|burn}.",
       "Elmas saf {karbon|carbon}. {Odunda|the} {yanan|burns} element de {bu|wood}.",
       "Sadece {daha|more} çok ısı ister. Havada yaklaşık 900 derecede {alev|catches} alır.",
       "Sonra her karbon atomu {oksijeni|grabs|oxygen} kapıp {gaz|gas} olarak uçar gider, çoğu da {karbondioksit|dioxide} olur.",

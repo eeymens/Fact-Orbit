@@ -121,6 +121,13 @@ def test_draft_numbers_must_come_from_the_page(ep):
     assert any("numbers that are not" in b for b in bad) and any("quote is not" in b for b in bad)
 
 
+def test_draft_that_cannot_be_drawn_goes_back(ep):
+    ep["scenes"][0].update(visual="bars", params={"title": "x", "items": [["a", 1, "1"], ["b", 2, "2"]]})
+    assert writer.undrawable(ep) == []
+    ep["scenes"][0]["params"]["items"][0][1] = "one"
+    assert "scene 1 (bars)" in writer.undrawable(ep)[0]
+
+
 def test_unknown_cue_fails_loudly(ep):
     _, spans, words = tts.fake(ep)
     s = scenes.Scene(ep["scenes"][0], spans[0], words, 0, ep)

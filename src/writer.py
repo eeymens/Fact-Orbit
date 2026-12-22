@@ -77,6 +77,24 @@ def faults(ep, pages):
         bad.append("the title must state the surprise in at least 4 words")
     if len({s["visual"] for s in ep["scenes"][:-1]}) < 3:
         bad.append("use at least 3 different visuals")
+    return bad or undrawable(ep)
+
+
+def undrawable(ep):
+    """Draws one frame of each scene, so a parameter of the wrong kind goes back to the model and not to the renderer."""
+    import skia
+
+    from . import render, tts
+    _, spans, words = tts.fake(ep)
+    bad, c = [], skia.Surface(render.W, render.H).getCanvas()
+    film = render.Film(ep, spans, words)
+    for i, s in enumerate(film.scenes):
+        if s.name == "photo":
+            continue
+        try:
+            film._paint(c, s, s.d * .9)
+        except Exception as e:
+            bad.append(f"scene {i + 1} ({s.name}) cannot be drawn, use numbers for values: {type(e).__name__} {e}")
     return bad
 
 

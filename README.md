@@ -14,11 +14,12 @@ Her gün **21.00** ve **02.00**'de (Türkiye, kış saati; New York'ta 13.00 ve 
 | `python -m src.main check` | Kuyruktaki her bölümü kurallara göre denetler |
 | `python -m src.main verify all` | Kaynak sayfaları açar, alıntının gerçekten orada olduğuna bakar. Site o gün kapalıysa daha önce bulunduğu tarihe (`checked`) güvenir |
 | `python -m src.main stamp 015` | Aynı kontrolü yapar, bulduğu alıntıya tarih damgası koyar |
-| `python -m src.main render 001 all` | Videoyu İngilizce ve Türkçe üretir (`en`, `tr` ya da `all`), `work/` içine koyar, yüklemez |
+| `python -m src.main render 001` | Videoyu üretir, `work/` içine koyar, yüklemez. Sonuna `tr` yazarsan yazıları da Türkçe bir sürüm çıkar |
+| `python -m src.main dub 001` | Aynı videonun Türkçe ses izini `work/turkce/` içine koyar |
 | `python -m src.main draft` | Konu listesinden yapay zekâ taslağı yazar, `drafts/` içine koyar |
 | `python -m src.main ready` | Yüklenecek bir şey var mı, yoksa neden yok, onu söyler |
 | `python -m src.main try-upload 001` | Bir bölümü **gizli** deneme olarak yükler, sadece YouTube anahtarı ister |
-| `python -m src.main post` | Sıradaki **onaylı** bölümü yükler (kilitli) |
+| `python -m src.main post` | **Onaylı** bölümleri yayın saatleriyle önceden yükler (kilitli) |
 
 GitHub'da: **Actions → Preview** aynı videoları bulutta üretir, çalışmanın sayfasından indirirsin. Bu iş akışında YouTube anahtarı yoktur.
 
@@ -26,19 +27,31 @@ GitHub'da: **Actions → Preview** aynı videoları bulutta üretir, çalışman
 - Her bilginin güvenilir bir sitede (NASA, ESA, NOAA, müzeler, üniversiteler) kaynağı ve birebir alıntısı olacak. Kaynaklar açıklamaya da yazılır.
 - Benzer konu reddedilir. Arka arkaya iki video aynı biçim, ses ve renkte olamaz.
 - İlk cümle en fazla 16 kelime. Metin 45-110 kelime.
+- Her video, sıradaki konuyu yorumlara yazdıran **kendine özel** bir soruyla biter (`src/scenes/ask.py`). Aynı soru iki kez kullanılamaz, soru açıklamaya da yazılır.
 - Sahnedeki olaylar söylenen kelimeye bağlı. Metin değişip kelime kaybolursa üretim hata verir.
 
-## Türkçe sürüm
-Her bölümün dosyasında bir `tr` kısmı var: başlık, açıklama, doğal Türkçe metin, ekrandaki yazılar ve ses numarası (0-4 kadın, 5-9 erkek). Animasyon aynı, zamanlaması Türkçe söylenişe göre.
-- Metinde `{ters|backwards}`, "ters" denince İngilizce metindeki `backwards` anının oynayacağını söyler. `{DNA|=de ne a}` okunuşu verir.
-- Kod, İngilizce metinde olmayan bir sayıyı ve ekranda çevrilmemiş kalan bir yazıyı reddeder.
-- Her cümleyi bir konuşma tanıma modeli dinler. Hem kelimelerin saniyesini verir hem de anlaşılmayan cümleyi yeniden söyletir.
-- **Yükleme şimdilik sadece İngilizce sürüm için.** Türkçenin nereye yükleneceği henüz seçilmedi.
+## Türkçe ses izi
+Video tek: ana ses ve ekrandaki yazılar İngilizce. Türkçe kullanan izleyici aynı videoda Türkçe ses duyabilir. YouTube bunu sadece Studio'dan elle ekletiyor ve kanalda **Advanced features** açık olmalı (Studio → Settings → Channel → Feature eligibility). Kapalıyken videolar İngilizce çıkar, ses izini yayındaki videoya sonradan da ekleyebilirsin.
+
+`python -m src.main dub all`, `work/turkce/` içine her video için iki dosya koyar. İkisinin adı da video başlığıyla başlar:
+- `01 - Venus finishes ... - TURKCE.mp3`: videoyla aynı uzunlukta, müziği içinde.
+- Aynı adlı `.txt`: Türkçe başlık ve açıklama.
+
+**Eklemek (bilgisayarda):**
+1. [YouTube Studio](https://studio.youtube.com) → **Languages** → videoyu seç → **Add language** → **Turkish**.
+2. **Dub** yanındaki **Add** → aynı adlı `.mp3` → **Publish**.
+3. İstersen başlık ve açıklamayı `.txt` dosyasından yapıştır.
+
+Metin her bölümün `tr` kısmında durur (ses numarası 0-4 kadın, 5-9 erkek, sırayla).
+- `{ters|backwards}`, "ters" sözünü İngilizce videodaki `backwards` anına yaklaştırır. `{DNA|=de ne a}` okunuşu verir.
+- Kod, İngilizce metinde olmayan bir sayıyı reddeder, sahneye sığmayan cümleyi de söyler.
+- Her cümleyi bir konuşma tanıma modeli dinler, anlaşılmayanı yeniden söyletir.
+- Otomatik Türkçe altyazı yüklemek YouTube'da daha geniş bir izin ister, o yüzden yok.
 
 ## Günde 2 video nasıl çıkıyor?
 1. **Haftada bir toplu hazırlık:** 14 bölümün metni yazılır, kaynakları kontrol edilir, her birine kendi sahneleri çizilir.
 2. **Sen izlersin:** beğendiklerinin dosyasında `"approved": true` olur. Beğenmediğin kuyrukta bekler.
-3. **Gerisi otomatik:** `Post Short` günde 2 kez çalışır, sıradaki onaylı bölümü üretip YouTube'a gizli yükler. YouTube videoyu tam saatinde kendisi yayınlar, çünkü GitHub'ın zamanlaması saatlerce gecikebiliyor.
+3. **Gerisi otomatik:** `Post Short` günde 2 kez çalışır, onaylı bölümleri üretip YouTube'a **önceden, gizli ve yayın saati verilmiş** yükler (çalışma başına en çok 7). Bütün hafta bir günde Studio'da olur, YouTube her birini kendi saatinde yayınlar. Kanal günlük yükleme sınırına gelirse kalanlar sonraki çalışmada yüklenir.
 4. Onaylı bölüm biterse sessizce bekler.
 
 ### Para kazanma riski

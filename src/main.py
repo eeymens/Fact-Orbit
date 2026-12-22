@@ -104,11 +104,11 @@ def cmd_render(key=None, lang="en"):
 
 
 def cmd_dub(key=None):
-    from . import dub, pictures
+    from . import dub
     for p in queued(key):
         ep = episode.load(p)
         print(ep["id"])
-        dub.make(pictures.prepare(ep))
+        dub.make(ep)
     return 0
 
 
