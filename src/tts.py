@@ -124,6 +124,11 @@ def _trim(audio, words, keep=0.04):
 
 def narrate(episode: dict):
     """Speaks every scene. Returns (audio, scene spans, words with absolute times)."""
+    if episode.get("lang") == "tr":
+        from . import tts_tr, turkish
+        speak, split = tts_tr.say, turkish.sentences
+    else:
+        speak, split = say, lambda s: re.split(r"(?<=[.!?…])\s+", s.strip())
     voice, speed = episode["voice"], float(episode.get("speed", 1.05))
     out, spans, words, t = [], [], [], 0.0
 
@@ -135,10 +140,10 @@ def narrate(episode: dict):
     push(np.zeros(int(0.08 * SR), np.float32))
     for i, sc in enumerate(episode["scenes"]):
         start = 0.0 if i == 0 else t
-        for sent in re.split(r"(?<=[.!?…])\s+", sc["say"].strip()):
-            audio, ws = _trim(*say(sent, voice, speed))
+        for sent in split(sc["say"]):
+            audio, ws = _trim(*speak(sent, voice, speed))
             for w in ws:
-                words.append({"word": w["word"], "start": w["start"] + t, "end": w["end"] + t, "scene": i})
+                words.append({**{k: v for k, v in w.items() if k in ("word", "cues")}, "start": w["start"] + t, "end": w["end"] + t, "scene": i})
             push(audio)
             push(np.zeros(int(0.17 * SR), np.float32))
         push(np.zeros(int(float(sc.get("hold", 0.12)) * SR), np.float32))
@@ -151,8 +156,13 @@ def fake(episode: dict):
     spans, words, t = [], [], 0.0
     for i, sc in enumerate(episode["scenes"]):
         start = t
-        for w in sc["say"].split():
-            words.append({"word": w, "start": t, "end": t + 0.33, "scene": i})
+        if episode.get("lang") == "tr":
+            from . import turkish
+            said = [{"word": w["word"], "cues": w["cues"]} for w in turkish.words(sc["say"])]
+        else:
+            said = [{"word": w} for w in sc["say"].split()]
+        for w in said:
+            words.append({**w, "start": t, "end": t + 0.33, "scene": i})
             t += 0.37
         t += 0.3
         spans.append([start, t])
@@ -160,6 +170,6 @@ def fake(episode: dict):
 
 
 def fingerprint(episode: dict) -> str:
-    key = episode["voice"] + str(episode.get("speed", 1.05)) + "|".join(
+    key = str(episode["voice"]) + str(episode.get("speed", 1.05)) + "|".join(
         s["say"] + str(s.get("hold", "")) for s in episode["scenes"])
     return hashlib.sha1(key.encode()).hexdigest()[:12]

@@ -307,16 +307,22 @@ class Kit:
         self.c.drawPath(p, self.fill(c, a, **k))
 
     # text
+    def tr(self, s):
+        """On-screen words in the language of the narration."""
+        table = self.look.get("labels")
+        return table(s) if table else s
+
     def width(self, s, size, f=None):
-        return font(f or self.look["display"], size).measureText(s)
+        return font(f or self.look["display"], size).measureText(self.tr(s))
 
     def text(self, s, x, y, size, c=None, a=1.0, f=None, align="c", stroke=0, stroke_c=(0, 0, 0), scale=1.0, rot=0.0,
-             fit=None, blur=0):
+             fit=None, blur=0, own=False):
         """y is the vertical centre of the capitals."""
         if a <= 0 or scale <= 0:
             return
+        s = s if own else self.tr(s)            # own: already in the viewer's language
         f = f or self.look["display"]
-        w = self.width(s, size, f)
+        w = font(f, size).measureText(s)
         if fit and w > fit:
             size, w = size * fit / w, fit
         ft = font(f, size)

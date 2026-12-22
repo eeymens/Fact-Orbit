@@ -34,5 +34,19 @@
   ],
   "description": "Venus laps the Sun in about 225 Earth days but needs about 243 to turn once, and it turns backwards. That mismatch makes its sunrise-to-sunrise day about 117 Earth days.",
   "tags": ["venus", "planets", "solar system"],
-  "approved": false
+  "approved": false,
+  "tr": {
+    "title": "Venüs'te bir yıl, iki günden kısa",
+    "description": "Venüs, Güneş'in etrafını yaklaşık 225 Dünya gününde dolanır ama kendi etrafında bir kez dönmesi 243 gün sürer, üstelik ters yöne döner. Bu yüzden iki gün doğumu arası yaklaşık 117 Dünya günüdür.",
+    "voice": "4",
+    "speed": 1.05,
+    "say": [
+      "Venüs koca bir {yılı|year} bitiriyor ama kendi etrafındaki {tek|spin} bir turu hâlâ tamamlayamıyor.",
+      "Oka bak. Güneş'in etrafında {bir|one} tur, 225 Dünya günü. Kendi etrafında {tam|one.2} bir tur ise 243 gün.",
+      "Üstelik {ters|backwards} yöne dönüyor. {Yani|so} Venüs'te {Güneş|rises} {batıdan|west} doğuyor.",
+      "İşin tuhafı da burada. Dönüşü yörüngesine {ters|because} olduğu için Güneş, yaklaşık 117 Dünya günü sonra {yeniden|back} doğuyor.",
+      "Yani Venüs'te koca bir yıl, {iki|two} günden kısa. Takvimi {tek|one} sayfaya sığar."
+    ],
+    "labels": {"EARTH DAYS": "DÜNYA GÜNÜ", "1 YEAR: DONE": "1 YIL: BİTTİ", "of one spin": "bir turun", "YEAR DONE": "YIL BİTTİ", "SPIN DONE": "TUR BİTTİ", "EARTH": "DÜNYA", "VENUS": "VENÜS", "WEST": "BATI", "EAST": "DOĞU", "SUNRISE": "GÜN DOĞUMU", "SUNRISE AGAIN": "YENİDEN GÜN DOĞUMU", "VENUS CALENDAR": "VENÜS TAKVİMİ", "DAY": "GÜN", "NEW YEAR": "YENİ YIL"}
+  }
 }
