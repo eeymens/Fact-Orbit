@@ -16,11 +16,11 @@
     {"say": "Just add water. A few hours later, it walks off.", "visual": "tardi_wake", "hold": 0.6}
   ],
   "claims": [
-    {"text": "Up to about a millimetre long", "url": "https://www.smithsonianmag.com/science-nature/how-does-the-tiny-waterbear-survive-in-outer-space-30891298/", "publisher": "Smithsonian Magazine", "quote": "no longer than one millimeter in length"},
-    {"text": "They orbited for 12 days in September 2007", "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space", "publisher": "ESA", "quote": "12 days orbiting the Earth in September 2007"},
-    {"text": "Metabolism can fall to 0.01 percent of normal", "url": "https://www.smithsonianmag.com/science-nature/how-does-the-tiny-waterbear-survive-in-outer-space-30891298/", "publisher": "Smithsonian Magazine", "quote": ".01 percent of normal"},
-    {"text": "68 percent of the shielded animals survived", "url": "https://www.smithsonianmag.com/science-nature/how-does-the-tiny-waterbear-survive-in-outer-space-30891298/", "publisher": "Smithsonian Magazine", "quote": "68 percent"},
-    {"text": "In water they return to normal within hours", "url": "https://www.smithsonianmag.com/science-nature/how-does-the-tiny-waterbear-survive-in-outer-space-30891298/", "publisher": "Smithsonian Magazine", "quote": "over the course of a few hours"}
+    {"text": "Up to about a millimetre long", "url": "https://www.smithsonianmag.com/science-nature/how-does-the-tiny-waterbear-survive-in-outer-space-30891298/", "publisher": "Smithsonian Magazine", "quote": "no longer than one millimeter in length", "checked": "2026-12-22 937c9ec9"},
+    {"text": "They orbited for 12 days in September 2007", "url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space", "publisher": "ESA", "quote": "12 days orbiting the Earth in September 2007", "checked": "2026-12-22 4171e2ef"},
+    {"text": "Metabolism can fall to 0.01 percent of normal", "url": "https://www.smithsonianmag.com/science-nature/how-does-the-tiny-waterbear-survive-in-outer-space-30891298/", "publisher": "Smithsonian Magazine", "quote": ".01 percent of normal", "checked": "2026-12-22 4ef37a84"},
+    {"text": "68 percent of the shielded animals survived", "url": "https://www.smithsonianmag.com/science-nature/how-does-the-tiny-waterbear-survive-in-outer-space-30891298/", "publisher": "Smithsonian Magazine", "quote": "68 percent", "checked": "2026-12-22 bfb9de60"},
+    {"text": "In water they return to normal within hours", "url": "https://www.smithsonianmag.com/science-nature/how-does-the-tiny-waterbear-survive-in-outer-space-30891298/", "publisher": "Smithsonian Magazine", "quote": "over the course of a few hours", "checked": "2026-12-22 d16f3cac"}
   ],
   "description": "Dried-out tardigrades rode outside a capsule in 2007. Most of those shielded from radiation came back to life with water.",
   "tags": ["tardigrade", "space", "animals"],

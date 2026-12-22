@@ -69,6 +69,18 @@ def test_quote_check(ep):
     assert [r[0] for r in verify.check(ep, get=lambda u, **k: pages[u])] == [True, False, False]
 
 
+def test_closed_page_passes_only_with_a_valid_stamp(ep, monkeypatch):
+    monkeypatch.setattr(verify.time, "sleep", lambda s: None)
+    class Down:
+        status_code, text = 503, ""
+    c = dict(ep["claims"][0])
+    down = lambda *a, **k: Down()
+    look = lambda c: verify.check({"claims": [c]}, get=down)[0][0]
+    c["checked"] = verify.stamp(c, "2026-12-22")
+    assert look(c)
+    assert not look({**c, "quote": "other words"}) and not look({k: v for k, v in c.items() if k != "checked"})
+
+
 def test_upload_needs_switch_and_approval(ep, monkeypatch):
     ep["approved"] = True
     with pytest.raises(PermissionError, match="Uploads are off"):

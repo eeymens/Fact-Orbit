@@ -16,10 +16,10 @@
     {"say": "So a strawberry is a whole crowd of fruits, pretending to be one.", "visual": "berry_end", "hold": 0.7}
   ],
   "claims": [
-    {"text": "Berries develop from the ovary", "url": "https://www.lsop.colostate.edu/?p=4277", "publisher": "Colorado State University", "quote": "Berries, by definition, develop from the ovary"},
-    {"text": "Bananas and pumpkins are berries", "url": "https://www.lsop.colostate.edu/?p=4277", "publisher": "Colorado State University", "quote": "pumpkins, oranges, and bananas all are berries"},
-    {"text": "The red flesh of a strawberry comes from the receptacle", "url": "https://www.lsop.colostate.edu/?p=4277", "publisher": "Colorado State University", "quote": "the juicy red part of which develops from the receptacle"},
-    {"text": "Each dot is a dry fruit holding one seed", "url": "https://www.lsop.colostate.edu/?p=4277", "publisher": "Colorado State University", "quote": "each contain a single tiny seed"}
+    {"text": "Berries develop from the ovary", "url": "https://www.lsop.colostate.edu/?p=4277", "publisher": "Colorado State University", "quote": "Berries, by definition, develop from the ovary", "checked": "2026-12-22 98ad7493"},
+    {"text": "Bananas and pumpkins are berries", "url": "https://www.lsop.colostate.edu/?p=4277", "publisher": "Colorado State University", "quote": "pumpkins, oranges, and bananas all are berries", "checked": "2026-12-22 e25984eb"},
+    {"text": "The red flesh of a strawberry comes from the receptacle", "url": "https://www.lsop.colostate.edu/?p=4277", "publisher": "Colorado State University", "quote": "the juicy red part of which develops from the receptacle", "checked": "2026-12-22 dc9614b2"},
+    {"text": "Each dot is a dry fruit holding one seed", "url": "https://www.lsop.colostate.edu/?p=4277", "publisher": "Colorado State University", "quote": "each contain a single tiny seed", "checked": "2026-12-22 a892c150"}
   ],
   "description": "Botanists call bananas and pumpkins berries. A strawberry is the swollen base of a flower covered in tiny fruits.",
   "tags": ["botany", "fruit", "berries"],

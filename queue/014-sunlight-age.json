@@ -16,11 +16,11 @@
     {"say": "Then, just 8 minutes later, it lands on your nose. Wear sunscreen.", "visual": "sun_end", "hold": 0.8}
   ],
   "claims": [
-    {"text": "Sunlight takes about 8 minutes to reach Earth", "url": "https://spdf.gsfc.nasa.gov/pub/documents/old/websites/sunearthday.nasa.gov/2007/locations/ttt_sunlight.php", "publisher": "NASA Goddard", "quote": "The 8-minute travel time to Earth by sunlight"},
-    {"text": "Most estimates fall between 10,000 and 170,000 years", "url": "https://spdf.gsfc.nasa.gov/pub/documents/old/websites/sunearthday.nasa.gov/2007/locations/ttt_sunlight.php", "publisher": "NASA Goddard", "quote": "between 10,000 and 170,000 years"},
-    {"text": "Steps are 0.01 to 0.3 cm long", "url": "https://spdf.gsfc.nasa.gov/pub/documents/old/websites/sunearthday.nasa.gov/2007/locations/ttt_sunlight.php", "publisher": "NASA Goddard", "quote": "from 0.01 cm at the core to 0.3 cm near the surface"},
-    {"text": "The Sun's radius is about 700,000 km", "url": "https://science.nasa.gov/sun/facts/", "publisher": "NASA Science", "quote": "700,000 kilometers"},
-    {"text": "The earliest writing we know is a little over 5,000 years old", "url": "https://news.uchicago.edu/story/origins-writing-make-engaging-new-exhibition-oriental-institute-museum", "publisher": "University of Chicago", "quote": "dating to about 3200 BC"}
+    {"text": "Sunlight takes about 8 minutes to reach Earth", "url": "https://spdf.gsfc.nasa.gov/pub/documents/old/websites/sunearthday.nasa.gov/2007/locations/ttt_sunlight.php", "publisher": "NASA Goddard", "quote": "The 8-minute travel time to Earth by sunlight", "checked": "2026-12-22 8253a6e3"},
+    {"text": "Most estimates fall between 10,000 and 170,000 years", "url": "https://spdf.gsfc.nasa.gov/pub/documents/old/websites/sunearthday.nasa.gov/2007/locations/ttt_sunlight.php", "publisher": "NASA Goddard", "quote": "between 10,000 and 170,000 years", "checked": "2026-12-22 eb9b221b"},
+    {"text": "Steps are 0.01 to 0.3 cm long", "url": "https://spdf.gsfc.nasa.gov/pub/documents/old/websites/sunearthday.nasa.gov/2007/locations/ttt_sunlight.php", "publisher": "NASA Goddard", "quote": "from 0.01 cm at the core to 0.3 cm near the surface", "checked": "2026-12-22 3e815b15"},
+    {"text": "The Sun's radius is about 700,000 km", "url": "https://science.nasa.gov/sun/facts/", "publisher": "NASA Science", "quote": "700,000 kilometers", "checked": "2026-12-22 5dd58b22"},
+    {"text": "The earliest writing we know is a little over 5,000 years old", "url": "https://news.uchicago.edu/story/origins-writing-make-engaging-new-exhibition-oriental-institute-museum", "publisher": "University of Chicago", "quote": "dating to about 3200 BC", "checked": "2026-12-22 b191b01b"}
   ],
   "description": "Energy made in the Sun's core zigzags for thousands of years before it escapes and reaches you in eight minutes.",
   "tags": ["sun", "light", "photons"],

@@ -24,11 +24,11 @@
   ],
   "claims": [
     {"text": "Two hearts serve the gills, the third the body",
-     "url": "https://www.nhm.ac.uk/discover/octopuses-keep-surprising-us-here-are-eight-examples-how.html", "publisher": "Natural History Museum, London", "quote": "One heart circulates blood around the body, while the other two pump it past the gills"},
+     "url": "https://www.nhm.ac.uk/discover/octopuses-keep-surprising-us-here-are-eight-examples-how.html", "publisher": "Natural History Museum, London", "quote": "One heart circulates blood around the body, while the other two pump it past the gills", "checked": "2026-12-22 e72cf3bb"},
     {"text": "The body heart stops when it swims, so it prefers crawling",
-     "url": "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/", "publisher": "Smithsonian Magazine", "quote": "stops beating when the octopus swims"},
+     "url": "https://www.smithsonianmag.com/science-nature/ten-wild-facts-about-octopuses-they-have-three-hearts-big-brains-and-blue-blood-7625828/", "publisher": "Smithsonian Magazine", "quote": "stops beating when the octopus swims", "checked": "2026-12-22 102c9a92"},
     {"text": "Copper-based haemocyanin carries oxygen and makes the blood blue",
-     "url": "https://www.nhm.ac.uk/discover/octopuses-keep-surprising-us-here-are-eight-examples-how.html", "publisher": "Natural History Museum, London", "quote": "contains copper rather than iron"}
+     "url": "https://www.nhm.ac.uk/discover/octopuses-keep-surprising-us-here-are-eight-examples-how.html", "publisher": "Natural History Museum, London", "quote": "contains copper rather than iron", "checked": "2026-12-22 8b380c36"}
   ],
   "description": "Two hearts feed the gills and one feeds the body. The body heart stops while an octopus swims, so it usually prefers to crawl.",
   "tags": ["octopus", "ocean", "animals"],
