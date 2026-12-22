@@ -1,0 +1,38 @@
+{
+  "id": "001-venus-year",
+  "number": 1,
+  "theme": "space",
+  "format": "race",
+  "title": "Venus finishes its year before one spin",
+  "voice": "af_heart",
+  "speed": 1.06,
+  "look": {"font": "Poppins-ExtraBold", "display": "DMSerifDisplay-Regular", "case": "asis",
+           "bg": "#1C0F17", "ink": "#FFF1D6", "accent": "#FFB23E", "accent2": "#FF6B4A", "dim": "#8A5B4F",
+           "caption": "box", "size": 88, "cut": "slide"},
+  "music": {"mood": "wonder", "seed": 11},
+  "scenes": [
+    {"say": "Venus finishes its whole year before it finishes a single spin.",
+     "visual": "venus_hook"},
+    {"say": "Watch the arrow. One lap around the Sun takes 225 Earth days. But one full turn takes 243.",
+     "visual": "venus_race", "hold": 0.35},
+    {"say": "And it turns backwards. So on Venus, the Sun rises in the west.",
+     "visual": "venus_backwards"},
+    {"say": "Here's the twist. Because the spin runs against the orbit, sunrise comes back after only about 117 Earth days.",
+     "visual": "venus_sunrise", "hold": 0.2},
+    {"say": "So a whole year on Venus is shorter than two of its days. The calendar would fit on one page.",
+     "visual": "venus_calendar", "hold": 0.5}
+  ],
+  "claims": [
+    {"text": "One rotation takes 243 Earth days",
+     "url": "https://science.nasa.gov/venus/venus-facts/", "publisher": "NASA Science", "quote": "243 Earth days long"},
+    {"text": "One orbit takes 225 Earth days",
+     "url": "https://science.nasa.gov/venus/venus-facts/", "publisher": "NASA Science", "quote": "225 Earth days"},
+    {"text": "It spins backwards and the Sun rises in the west",
+     "url": "https://science.nasa.gov/venus/venus-facts/", "publisher": "NASA Science", "quote": "the Sun would rise in the west and set in the east"},
+    {"text": "Sunrise to sunrise takes 2802 hours, about 117 Earth days",
+     "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html", "publisher": "NASA NSSDC", "quote": "2802.0"}
+  ],
+  "description": "Venus laps the Sun in about 225 Earth days but needs about 243 to turn once, and it turns backwards. That mismatch makes its sunrise-to-sunrise day about 117 Earth days.",
+  "tags": ["venus", "planets", "solar system"],
+  "approved": false
+}

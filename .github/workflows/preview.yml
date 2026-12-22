@@ -1,0 +1,70 @@
+name: Preview
+
+# Renders videos for a human to watch. It has no YouTube secrets, so it cannot post anything.
+on:
+  pull_request:
+    paths: ["src/**", "queue/**", "assets/**", "tests/**", "requirements.txt", ".github/workflows/preview.yml", ".github/actions/**"]
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Start of a file name in queue/ (for example 004), or all"
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - run: pip install -q pytest && python -m pytest -q tests
+      - run: python -m src.main check
+      - name: Open every source and look for the quoted words
+        run: python -m src.main verify all
+
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      episodes: ${{ steps.find.outputs.episodes }}
+    env:
+      EPISODE: ${{ inputs.episode || 'all' }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: find
+        run: |
+          [ "$EPISODE" = all ] && EPISODE=""
+          names=$(cd queue && ls | grep '\.json$' | grep -E "^$EPISODE" | sed 's/\.json$//' | jq -R . | jq -sc .)
+          echo "episodes=$names" >> "$GITHUB_OUTPUT"
+
+  videos:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        episode: ${{ fromJSON(needs.list.outputs.episodes) }}
+    env:
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}   # only for scenes that ask for an AI picture
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      EPISODE: ${{ matrix.episode }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - run: python -m src.main render "$EPISODE"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: ${{ matrix.episode }}
+          path: |
+            work/*/final.mp4
+            work/*/sheet.jpg
+          retention-days: 14
