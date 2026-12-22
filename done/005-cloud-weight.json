@@ -1,0 +1,136 @@
+{
+  "id": "005-cloud-weight",
+  "number": 5,
+  "theme": "physics",
+  "format": "weigh-in",
+  "title": "That cloud weighs 500,000 kilograms",
+  "voice": "am_fenrir",
+  "speed": 1.06,
+  "look": {
+    "font": "Poppins-ExtraBold",
+    "display": "Poppins-ExtraBold",
+    "bg": "#14406E",
+    "ink": "#FFFFFF",
+    "accent": "#FFD23F",
+    "accent2": "#FF7B54",
+    "dim": "#6FA3D0",
+    "size": 86,
+    "cut": "slide",
+    "caption": "box"
+  },
+  "music": {
+    "mood": "curious",
+    "seed": 31
+  },
+  "scenes": [
+    {
+      "say": "That fluffy little cloud weighs about 500,000 kilograms.",
+      "visual": "cloud_hook",
+      "hold": 0.2
+    },
+    {
+      "say": "Picture a block of cloud, one kilometer on every side. Each cubic meter holds just half a gram of water.",
+      "visual": "cloud_cube",
+      "hold": 0.2
+    },
+    {
+      "say": "But there are a billion of those cubic meters. Half a gram, a billion times, is 500 tons.",
+      "visual": "cloud_sum",
+      "hold": 0.4
+    },
+    {
+      "say": "So why doesn't it fall? The same block of dry air weighs even more. The cloud floats on it, like oil on water.",
+      "visual": "cloud_float",
+      "hold": 0.3
+    },
+    {
+      "say": "Half a million kilos, held up by nothing but air.",
+      "visual": "cloud_end",
+      "hold": 0.6
+    },
+    {
+      "say": "What else up in the sky makes you curious? Ask us in the comments.",
+      "visual": "ask_typing",
+      "params": {
+        "ideas": [
+          "hail?",
+          "fog?",
+          "blue skies?"
+        ]
+      },
+      "hold": 0.8
+    }
+  ],
+  "claims": [
+    {
+      "text": "A one cubic kilometre cumulus holds about 500,000 kg of water",
+      "url": "https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh",
+      "publisher": "USGS",
+      "quote": "about 500,000 kilograms",
+      "checked": "2026-12-22 7a7c944a"
+    },
+    {
+      "text": "About half a gram of water per cubic metre",
+      "url": "https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh",
+      "publisher": "USGS",
+      "quote": "0.5 gram per cubic meter",
+      "checked": "2026-12-22 f111aa22"
+    },
+    {
+      "text": "A cubic kilometre is a billion cubic metres",
+      "url": "https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh",
+      "publisher": "USGS",
+      "quote": "1 billion cubic meters",
+      "checked": "2026-12-22 c90546e0"
+    },
+    {
+      "text": "Cloud is less dense than the same volume of dry air, so it floats",
+      "url": "https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh",
+      "publisher": "USGS",
+      "quote": "less than the density of the same amount of dry air",
+      "checked": "2026-12-22 dae83057"
+    }
+  ],
+  "description": "A fair-weather cloud one kilometre on each side holds about 500 tons of water, spread so thin that the air around it is still heavier.",
+  "tags": [
+    "clouds",
+    "weather"
+  ],
+  "approved": true,
+  "tr": {
+    "title": "Şu bulut 500.000 kilogram",
+    "description": "Kenarları birer kilometre olan sıradan bir bulutta yaklaşık 500 ton su vardır. Su o kadar yayılmıştır ki çevresindeki hava daha ağır kalır.",
+    "voice": "5",
+    "speed": 1.05,
+    "say": [
+      "Şu pofuduk bulut yaklaşık 500.000 {kilogram|kilograms} geliyor.",
+      "Her kenarı {bir|one} kilometre olan bir bulut {küpü|side} düşün. {Metreküp|each} başına sadece {yarım|half} gram su düşüyor.",
+      "Ama o küpte bir {milyar|billion} metreküp var. {Yarım|half} gramı bir milyarla çarp, 500 ton eder.",
+      "Peki neden {düşmüyor|fall}? {Aynı|same} boyda kuru hava {daha|more} da ağır. Bulut üstünde yüzüyor, {tıpkı|like} {yağın|oil} {suda|water} yüzmesi gibi.",
+      "Yarım milyon kiloyu {sadece|nothing} hava taşıyor.",
+      "Gökyüzünde başka neyi merak ediyorsun? Sorunu yorumlara yaz."
+    ],
+    "labels": {
+      "500 TONS": "500 TON",
+      "1 cubic meter": "1 metreküp",
+      "= 500 TONS": "= 500 TON",
+      "CLOUD": "BULUT",
+      "DRY AIR": "KURU HAVA",
+      "SAME SIZE": "AYNI BOYUT",
+      "OIL": "YAĞ",
+      "WATER": "SU",
+      "NEXT VIDEO?": "SIRADA NE VAR?",
+      "COMMENT IT": "YORUMA YAZ",
+      "the Moon?": "Ay?",
+      "all the ants?": "tüm karıncalar?",
+      "the ocean?": "okyanus?",
+      "hail?": "dolu?",
+      "fog?": "sis?",
+      "blue skies?": "mavi gök?"
+    }
+  },
+  "youtube_id": "rIMZY2-84Lc",
+  "posted_at": "2026-12-22T08:14:05.582202+00:00",
+  "privacy": "public",
+  "publish_at": "2026-12-24T18:00:00+00:00"
+}

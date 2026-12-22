@@ -1,0 +1,135 @@
+{
+  "id": "007-neutron-teaspoon",
+  "number": 7,
+  "theme": "space",
+  "format": "kitchen",
+  "title": "One teaspoon. As heavy as Mount Everest.",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "look": {
+    "font": "ArchivoBlack-Regular",
+    "display": "ArchivoBlack-Regular",
+    "bg": "#150B2E",
+    "ink": "#F7EEFF",
+    "accent": "#57E2FF",
+    "accent2": "#FF4FA3",
+    "dim": "#5B4A86",
+    "size": 84,
+    "cut": "flash",
+    "caption": "box"
+  },
+  "music": {
+    "mood": "wonder",
+    "seed": 61
+  },
+  "scenes": [
+    {
+      "say": "One teaspoon of this star weighs as much as Mount Everest.",
+      "visual": "ns_hook",
+      "hold": 0.2
+    },
+    {
+      "say": "It's a neutron star, the core left behind when a giant star collapses.",
+      "visual": "ns_collapse",
+      "hold": 0.15
+    },
+    {
+      "say": "The crush is so strong that protons and electrons get squeezed together into neutrons.",
+      "visual": "ns_crush",
+      "hold": 0.2
+    },
+    {
+      "say": "More mass than the Sun, packed into a ball about 20 kilometers across. That's the size of a city.",
+      "visual": "ns_city",
+      "hold": 0.3
+    },
+    {
+      "say": "So please don't stir your tea with it.",
+      "visual": "ns_tea",
+      "hold": 0.7
+    },
+    {
+      "say": "What in space should go on the scale next? Comment below.",
+      "visual": "ask_orbit",
+      "params": {
+        "ideas": [
+          "the Sun",
+          "Jupiter",
+          "the Moon"
+        ]
+      },
+      "hold": 0.8
+    }
+  ],
+  "claims": [
+    {
+      "text": "One teaspoon weighs as much as Mount Everest",
+      "url": "https://science.nasa.gov/universe/stories/quick-reads/whats-inside-a-dead-star/",
+      "publisher": "NASA Science",
+      "quote": "one teaspoon of neutron star matter would weigh as much as Mount Everest",
+      "checked": "2026-12-22 1dd4ebe0"
+    },
+    {
+      "text": "The collapse crushes protons and electrons into neutrons",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html",
+      "publisher": "NASA Goddard",
+      "quote": "every proton and electron into a neutron",
+      "checked": "2026-12-22 c48f4171"
+    },
+    {
+      "text": "About 20 kilometres across, the size of a city",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html",
+      "publisher": "NASA Goddard",
+      "quote": "about 20 kilometers",
+      "checked": "2026-12-22 855f97b8"
+    },
+    {
+      "text": "More mass than the Sun",
+      "url": "https://science.nasa.gov/universe/stories/quick-reads/whats-inside-a-dead-star/",
+      "publisher": "NASA Science",
+      "quote": "more mass than the Sun",
+      "checked": "2026-12-22 de987583"
+    }
+  ],
+  "description": "Neutron stars pack more mass than the Sun into a ball the size of a city.",
+  "tags": [
+    "neutron star",
+    "stars"
+  ],
+  "approved": true,
+  "tr": {
+    "title": "Bir çay kaşığı, Everest kadar ağır",
+    "description": "Nötron yıldızları, Güneş'ten daha fazla kütleyi bir şehir büyüklüğünde topa sıkıştırır.",
+    "voice": "9",
+    "speed": 1.05,
+    "say": [
+      "Bu yıldızın bir çay {kaşığı|weighs} {Everest|everest} Dağı kadar ağır.",
+      "Adı nötron yıldızı. Dev bir yıldızın {çekirdeği|core} {çökünce|collapses} geriye bu kalıyor.",
+      "Öyle bir basınç ki {protonlarla|protons} {elektronlar|electrons} {sıkışıp|squeezed} {birleşiyor|together} ve {nötrona|neutrons} dönüşüyor.",
+      "Güneş'ten daha ağır ama {sıkıştığı|packed} {topun|ball} eni yaklaşık 20 kilometre. Yani bir {şehir|city} kadar.",
+      "O yüzden {çayını|stir} sakın bununla {karıştırma|tea}.",
+      "Uzaydan sırada neyi tartalım? Yorumlara yaz, teraziyi biz getiririz."
+    ],
+    "labels": {
+      "1 TEASPOON": "1 ÇAY KAŞIĞI",
+      "MT. EVEREST": "EVEREST",
+      "SAME WEIGHT": "AYNI AĞIRLIK",
+      "CORE": "ÇEKİRDEK",
+      "NEUTRON STAR": "NÖTRON YILDIZI",
+      "PROTONS + ELECTRONS": "PROTON + ELEKTRON",
+      "NEUTRONS": "NÖTRON",
+      "THE SUN": "GÜNEŞ",
+      "1 CITY WIDE": "BİR ŞEHİR KADAR",
+      "OOPS": "EYVAH",
+      "PICK THE NEXT ONE": "SIRADAKİNİ SEÇ",
+      "COMMENTS": "YORUMLARA YAZ",
+      "the Sun": "Güneş",
+      "Jupiter": "Jüpiter",
+      "the Moon": "Ay"
+    }
+  },
+  "youtube_id": "VExni9zgR7A",
+  "posted_at": "2026-12-22T08:16:52.906090+00:00",
+  "privacy": "public",
+  "publish_at": "2026-12-25T18:00:00+00:00"
+}
