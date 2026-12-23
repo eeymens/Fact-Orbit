@@ -8,6 +8,9 @@
   python -m src.main draft   [topic-id]  machine-written draft into drafts/, never posted
   python -m src.main ready               say whether `post` would do anything, never fails
   python -m src.main try-upload 001      render one episode and upload it as private, never published by itself
+  python -m src.main instagram-ready     say whether `instagram` would do anything, never fails
+  python -m src.main try-instagram       everything except publishing: proves the Instagram key works
+  python -m src.main instagram           publish the next Reel, once its video is public on YouTube (off by default)
   python -m src.main post                render + upload the approved episodes ahead of their slots (off by default)
 """
 import json
@@ -136,12 +139,7 @@ def cmd_ready(_=None):
             why = str(e)
     left = sum(episode.load(x).get("approved") is True for x in config.QUEUE_DIR.glob("*.json"))
     line = f"Nothing to do: {why}." if why else f"Next: {p.stem}. Approved episodes left: {left}."
-    print(line)
-    for var, text in (("GITHUB_OUTPUT", f"go={'false' if why else 'true'}\n"), ("GITHUB_STEP_SUMMARY", line + "\n")):
-        if os.getenv(var):
-            with open(os.environ[var], "a", encoding="utf-8") as f:
-                f.write(text)
-    return 0
+    return _tell(not why, line)
 
 
 def cmd_post(_=None):
@@ -182,7 +180,7 @@ def cmd_post(_=None):
 def cmd_try(key="001"):
     """Proves the YouTube connection. Needs only the keys: it opens no lock, approves nothing and moves no file."""
     from . import youtube
-    p = queued(key or "001")[0]
+    p = queued(key or "001", posted=True)[0]
     yt = youtube.connect()
     video, ep = make(episode.load(p))
     vid = youtube.upload(yt, video, ep, cover=Path(video).with_name("cover.jpg"), trial=True)
@@ -194,6 +192,59 @@ def cmd_try(key="001"):
     return 0
 
 
+def _tell(go, line):
+    print(line)
+    for var, text in (("GITHUB_OUTPUT", f"go={'true' if go else 'false'}\n"), ("GITHUB_STEP_SUMMARY", line + "\n")):
+        if os.getenv(var):
+            with open(os.environ[var], "a", encoding="utf-8") as f:
+                f.write(text)
+    return 0
+
+
+def _next_reel():
+    from . import instagram
+    return instagram.due([episode.load(p) for p in config.DONE_DIR.glob("*.json")], datetime.now(timezone.utc))
+
+
+def cmd_ig_ready(_=None):
+    from . import instagram
+    try:
+        instagram.guard()
+    except PermissionError as e:
+        return _tell(False, f"Nothing to do: {e}.")
+    ep = _next_reel()
+    return _tell(bool(ep), f"Next Reel: {ep['id']}." if ep else "Nothing to do: every public video is on Instagram.")
+
+
+def cmd_ig_try(_=None):
+    """Signs in, hands over the video and lets Instagram check it. The last step, publishing, is not in this command."""
+    from . import instagram
+    if not config.IG_ACCESS_TOKEN:
+        raise SystemExit("Eksik secret: IG_ACCESS_TOKEN. README'deki 'Instagram'ı bağlamak' bölümüne bak.")
+    ep = _next_reel()
+    if not ep:
+        raise SystemExit("YouTube'da yayınlanmış, Instagram'a gitmemiş video yok.")
+    instagram.account()                    # before minutes are spent on a render
+    name, _ = instagram.send(*make(ep), trial=True)
+    return _tell(True, f"Instagram bağlantısı çalışıyor: @{name} hesabı {ep['id']} videosunu kabul etti. Hiçbir şey paylaşılmadı.")
+
+
+def cmd_ig(_=None):
+    from . import instagram
+    instagram.guard()
+    ep = _next_reel()
+    if not ep:
+        print("Every public video is on Instagram.")
+        return 0
+    instagram.account()
+    name, media = instagram.send(*make(ep))
+    ep.update(instagram_id=media, instagram_at=datetime.now(timezone.utc).isoformat())
+    path = next(p for p in config.DONE_DIR.glob("*.json") if episode.load(p)["id"] == ep["id"])
+    path.write_text(json.dumps(ep, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Published on Instagram @{name}: {ep['id']} ({media})")
+    return 0
+
+
 def cmd_draft(key=None):
     from . import writer
     return writer.run(key)
@@ -201,7 +252,7 @@ def cmd_draft(key=None):
 
 def main(argv):
     cmd = {"check": cmd_check, "verify": cmd_verify, "stamp": cmd_stamp, "render": cmd_render, "dub": cmd_dub, "draft": cmd_draft, "ready": cmd_ready, "post": cmd_post,
-           "try-upload": cmd_try}
+           "try-upload": cmd_try, "instagram": cmd_ig, "try-instagram": cmd_ig_try, "instagram-ready": cmd_ig_ready}
     if not argv or argv[0] not in cmd:
         print(__doc__)
         return 2

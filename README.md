@@ -17,6 +17,7 @@ Her gün **21.00** ve **02.00**'de (Türkiye, kış saati; New York'ta 13.00 ve 
 | `python -m src.main render 001` | Videoyu üretir, `work/` içine koyar, yüklemez. Sonuna `tr` yazarsan yazıları da Türkçe bir sürüm çıkar |
 | `python -m src.main dub 001` | Aynı videonun Türkçe ses izini `work/turkce/` içine koyar |
 | `python -m src.main draft` | Konu listesinden yapay zekâ taslağı yazar, `drafts/` içine koyar |
+| `python -m src.main try-instagram` | Instagram bağlantısını dener, hiçbir şey paylaşmaz |
 | `python -m src.main ready` | Yüklenecek bir şey var mı, yoksa neden yok, onu söyler |
 | `python -m src.main try-upload 001` | Bir bölümü **gizli** deneme olarak yükler, sadece YouTube anahtarı ister |
 | `python -m src.main post` | **Onaylı** bölümleri yayın saatleriyle önceden yükler |
@@ -111,6 +112,28 @@ Takılırsan:
 **Kapak:** Her videoya ilk sahnesinden kapak eklenir. Bunun için kanalın [telefonla doğrulanmış](https://www.youtube.com/verify) olması gerekir. Değilse video yine çıkar, kapağı YouTube seçer.
 
 **Hata olursa:** Çalışma kırmızı olur, sana mail gelir ve kayıtta ne yapacağın yazar. Bölüm kuyrukta kalır, bir sonraki çalışmada yeniden denenir.
+
+## Instagram
+Aynı videolar Reel olarak da çıkabilir. Hat hazır ama **kapalı**: `.github/workflows/instagram.yml` içindeki `INSTAGRAM_ENABLED` ilk paylaşım onaylanınca `yes` olur. YouTube akışından ayrı çalışır, biri hata verirse diğeri etkilenmez.
+
+- Sadece YouTube'da **yayınlanmış** videoyu paylaşır, çalışma başına bir tane, en eskiden başlayarak.
+- Meta'nın resmi yolunu kullanır (Instagram API with Instagram Login). Kendi hesabın için uygulama incelemesi gerekmiyor.
+- Açıklamada kaynak kurumların adı ve sesin yapay olduğu yazar, videoya Instagram'ın yapay zekâ etiketi konur.
+- Meta videoyu bir internet adresinden aldığı için dosya birkaç dakika geçici bir GitHub sürümünde durur, sonra silinir.
+
+### Instagram'ı bağlamak
+1. Fact Orbit'in Instagram hesabı **herkese açık** ve **profesyonel** (Creator) olsun: Ayarlar → Hesap türü ve araçlar → Profesyonel hesaba geç.
+2. Bir Facebook hesabıyla [Meta for Developers](https://developers.facebook.com/apps)'a kaydol, **Create App** de. Instagram kullanım alanını seç, soru gelirse uygulama türü **Business**.
+3. Uygulamada **Instagram → API setup with Instagram login** sayfasını aç, **Add all required permissions**'a bas. **Permissions and features** listesinden `instagram_business_content_publish` iznini de ekle, paylaşım izni bu.
+4. **Generate access tokens** altında Fact Orbit hesabını ekle, giriş yap, izin ver ve çıkan anahtarı kopyala.
+5. [Secrets sayfasında](https://github.com/eeymens/Fact-Orbit/settings/secrets/actions) `IG_ACCESS_TOKEN` adıyla kaydet. Kimseye, Claude'a da gönderme.
+
+**Denemek:** [Instagram](https://github.com/eeymens/Fact-Orbit/actions/workflows/instagram.yml) → **Run workflow** (kutu işaretli kalsın). Instagram videoyu alıp kontrol eder, **hiçbir şey paylaşılmaz**.
+
+**Anahtar 60 gün sürer.** Süresi dolunca çalışma kırmızı olur, 4. ve 5. adımı tekrarlarsın.
+
+## TikTok neden otomatik değil?
+TikTok'un paylaşım API'si, denetimden geçmemiş uygulamanın videolarını [sadece sana görünür](https://developers.tiktok.com/docs/en/content-sharing-guidelines) yapıyor. Kendi hesabına video yükleyen kişisel araçları da denetime kabul etmiyor. Onaylı ve ücretsiz aracı [Buffer](https://buffer.com/pricing) bunu yapabiliyor ama kullanım şartı 18 yaş. O zamana kadar video elle yüklenir. Şifreyle giren botlar hesabı kapattırabildiği için kullanılmaz.
 
 ## Geliştirme
 ```

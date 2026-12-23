@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 import pytest
 import skia
 
-from src import captions, config, dub, episode, main, render, scenes, tts, tts_tr, turkish, verify, writer, youtube
+from src import captions, config, dub, episode, instagram, main, render, scenes, tts, tts_tr, turkish, verify, writer, youtube
 
 
 def queue():
@@ -395,3 +395,118 @@ def test_token_script_explains_wrong_files(tmp_path):
         f.write_text(body)
         assert (word in tok.check(f)) if word else tok.check(f) is None
     assert tok.find(["x", f'"{f}"']) == f
+
+
+# ---------- Instagram ----------
+class Meta:
+    """Stands in for Meta's and GitHub's servers and remembers every request."""
+    def __init__(self, states=("IN_PROGRESS", "FINISHED"), feed=(), publish=200):
+        self.states, self.feed, self.publish, self.log = list(states), list(feed), publish, []
+
+    def request(self, method, url, **k):
+        self.log.append((method, url, k))
+        path, status, body = url.split("/", 4)[-1], 200, {}
+        if "api.github.com" in url:
+            status, body = 201, {"id": 7}
+        elif "uploads.github.com" in url:
+            status, body = 201, {"browser_download_url": "https://github.com/x/video.mp4"}
+        elif path == "me":
+            body = {"user_id": "42", "username": "factorbit"}
+        elif path == "42/media" and method == "GET":
+            body = {"data": [{"id": "old", "caption": c} for c in self.feed]}
+        elif path == "42/media":
+            body = {"id": "box"}
+        elif path == "box":
+            body = {"status_code": self.states.pop(0), "status": "why"}
+        elif path == "42/media_publish":
+            status, body = self.publish, {"id": "reel"} if self.publish == 200 else {"error": {"code": 190, "message": "expired"}}
+        r = type("R", (), {"status_code": status, "json": lambda s: body, "raise_for_status": lambda s: None})
+        return r()
+
+    def did(self, end):
+        return [k for m, u, k in self.log if m == "POST" and u.endswith(end)]
+
+
+@pytest.fixture
+def reel(desk, clip, monkeypatch, ep):
+    """The desk after YouTube: one public episode in done/, one that waits for its slot."""
+    root = desk[0]
+    for f in (root / "queue").iterdir():
+        f.unlink()
+    for n, at in ((1, "2026-12-01T18:00:00+00:00"), (2, "2099-01-01T18:00:00+00:00")):
+        e = {**ep, "id": f"{n:03d}-x", "number": n, "youtube_id": "y", "publish_at": at}
+        e.pop("instagram_id", None)
+        (root / "done" / f"{n:03d}-x.json").write_text(json.dumps(e))
+    clip.with_name("timing.json").write_text(json.dumps({"spans": [[0, 4.2], [4.2, 9]]}))
+    monkeypatch.setattr(main, "make", lambda e: (clip, e))
+    monkeypatch.setattr(instagram, "suited", lambda v: v)
+    monkeypatch.setattr(instagram.time, "sleep", lambda s: None)
+    monkeypatch.setattr(config, "INSTAGRAM_ENABLED", True)
+    monkeypatch.setattr(config, "IG_ACCESS_TOKEN", "sekret")
+    for k, v in {"GITHUB_REPOSITORY": "a/b", "GITHUB_RUN_ID": "5", "GITHUB_TOKEN": "t"}.items():
+        monkeypatch.setenv(k, v)
+
+    def server(**k):
+        m = Meta(**k)
+        monkeypatch.setattr(instagram.requests, "request", m.request)
+        monkeypatch.setattr(instagram.requests, "post", lambda u, **x: m.request("POST", u, **x))
+        monkeypatch.setattr(instagram.requests, "delete", lambda u, **x: m.request("DELETE", u, **x))
+        return m
+    return root, server
+
+
+def test_reel_is_published_once_and_only_after_youtube(reel):
+    root, server = reel
+    m = server()
+    main.cmd_ig()
+    sent = m.did("42/media")[0]["data"]
+    assert sent["media_type"] == "REELS" and sent["is_ai_generated"] == "true" and sent["thumb_offset"] == 4150
+    assert len(m.did("media_publish")) == 1 and json.loads((root / "done" / "001-x.json").read_text())["instagram_id"] == "reel"
+    assert [u for k, u, _ in m.log if k == "DELETE"]                          # the temporary file is gone
+    assert not any("sekret" in u or "sekret" in str(k.get("params")) for _, u, k in m.log)
+    main.cmd_ig()                                                             # the second one is not public yet
+    assert len(m.did("media_publish")) == 1
+
+
+def test_reel_that_is_already_up_is_only_noted(reel, ep):
+    root, server = reel
+    m = server(feed=[ep["title"] + "\n\ntext"])
+    main.cmd_ig()
+    assert not m.did("media_publish") and json.loads((root / "done" / "001-x.json").read_text())["instagram_id"] == "old"
+
+
+def test_instagram_trial_publishes_nothing(reel, monkeypatch):
+    root, server = reel
+    monkeypatch.setattr(config, "INSTAGRAM_ENABLED", False)
+    m = server()
+    assert main.cmd_ig_try() == 0
+    assert m.did("42/media") and not m.did("media_publish")
+    assert "instagram_id" not in json.loads((root / "done" / "001-x.json").read_text())
+
+
+@pytest.mark.parametrize("trouble,words", [({"states": ["ERROR"]}, "işleyemedi"), ({"publish": 400}, "60 gün")])
+def test_instagram_trouble_leaves_the_episode_for_later(reel, trouble, words):
+    root, server = reel
+    m = server(**trouble)
+    with pytest.raises(SystemExit, match=words):
+        main.cmd_ig()
+    assert "instagram_id" not in json.loads((root / "done" / "001-x.json").read_text())
+    assert [u for k, u, _ in m.log if k == "DELETE"]
+
+
+@pytest.mark.parametrize("name,value", [("INSTAGRAM_ENABLED", False), ("IG_ACCESS_TOKEN", "")])
+def test_closed_instagram_is_quiet(reel, monkeypatch, tmp_path, name, value):
+    root, server = reel
+    m = server()
+    monkeypatch.setattr(config, name, value)
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "o"))
+    assert main.cmd_ig_ready() == 0 and (tmp_path / "o").read_text() == "go=false\n"
+    with pytest.raises(PermissionError):
+        main.cmd_ig()
+    assert m.log == []
+
+
+def test_captions_for_instagram():
+    for e in queue():
+        c = instagram.caption(e)
+        assert c.startswith(e["title"]) and len(c) <= 2200 and "http" not in c and c.count("#") <= 5 and "synthetic" in c
