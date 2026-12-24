@@ -118,8 +118,8 @@
     "voice": "2",
     "speed": 1.05,
     "say": [
-      "Yerden {gördüğün|seen} bütün gökkuşaklarının bir parçası {eksikti|missing}.",
-      "Gökkuşağı aslında {tam|full} bir {çember|circle}. Alt tarafını {yer|ground} {kapatıyor|gets}.",
+      "Yerden {gördüğün|seen} bütün gökkuşakları {eksikti|missing}.",
+      "Gökkuşağı {tam|full} bir {çember|circle}. Altını {yer|ground} {kapatıyor|gets}.",
       "Işık damlaya {girer|enters}, arkadan {seker|bounces} ve {renklere|colors} ayrılıp çıkar. {Kırmızı|red} 42 {derecede|degrees}.",
       "{Güneş'in|sun} tam {tersine|away} bak. 42 derece ötedeki {her|every} damla {kırmızı|red} {parlar|lights}. {Birlikte|together} bir {halka|ring} olurlar.",
       "Tamamını mı {istiyorsun|want}? Yağmurun {üstüne|above} çık. {Uçaktan|airplane} bazen {tam|full} {çember|circle} görünür.",
