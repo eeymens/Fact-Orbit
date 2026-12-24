@@ -79,14 +79,21 @@ def cmd_stamp(key="all"):
 
 def make(ep):
     from . import pictures, render, tts
+    from .studio import filmed
     work = config.WORK_DIR / ep["id"]
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
-    ep = pictures.prepare(ep)
+    film = filmed.is_filmed(ep) and ep.get("lang", "en") == "en"
+    if not film:
+        ep = pictures.prepare(ep)
     voice, spans, words = tts.narrate(ep)
     print(f"{ep['id']}: {spans[-1][1]:.1f}s, {len(words)} words, {len(spans)} scenes")
     if spans[-1][1] > 59:
         raise SystemExit("Over 59 seconds")
+    if film:
+        video = filmed.fetch(ep, spans, work)
+        print(f"  {video} (filmed)")
+        return video, ep
     video = render.render(ep, voice, spans, words, work)
     render.sheet(ep, spans, words, work / "sheet.jpg")
     render.cover(ep, spans, words, work / "cover.jpg")

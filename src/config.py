@@ -15,6 +15,7 @@ DONE_DIR = ROOT / "done"        # posted
 TOPICS = ROOT / "topics.json"
 WORK_DIR = ROOT / "work"
 FONT_DIR = ROOT / "assets" / "fonts"
+FILM_DIR = Path(env("FILM_DIR", str(ROOT / "films")))      # finished films, from the branch film-out
 MODEL_DIR = Path(env("MODEL_DIR", str(Path.home() / ".cache" / "fact-orbit")))
 
 CHANNEL_NAME = env("CHANNEL_NAME", "Fact Orbit")

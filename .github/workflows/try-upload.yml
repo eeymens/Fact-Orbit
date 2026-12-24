@@ -27,4 +27,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
+      - name: Fetch the filmed episodes
+        run: |
+          mkdir -p films
+          git fetch -q --depth 1 origin film-out && git archive FETCH_HEAD | tar -x -C films || echo "No films yet"
       - run: python -m src.main try-upload "$EPISODE"

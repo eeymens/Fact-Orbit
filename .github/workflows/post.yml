@@ -47,6 +47,10 @@ jobs:
         with:
           ref: ${{ github.ref_name }}   # newest state, so a queued run never repeats an episode
       - uses: ./.github/actions/setup
+      - name: Fetch the filmed episodes
+        run: |
+          mkdir -p films
+          git fetch -q --depth 1 origin film-out && git archive FETCH_HEAD | tar -x -C films || echo "No films yet"
       - name: Render and upload the approved episodes
         run: python -m src.main post
       - name: Move what was uploaded to done/

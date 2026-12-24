@@ -135,6 +135,9 @@ Aynı videolar Reel olarak da çıkabilir. Hat hazır ama **kapalı**: `.github/
 ## TikTok neden otomatik değil?
 TikTok'un paylaşım API'si, denetimden geçmemiş uygulamanın videolarını [sadece sana görünür](https://developers.tiktok.com/docs/en/content-sharing-guidelines) yapıyor. Kendi hesabına video yükleyen kişisel araçları da denetime kabul etmiyor. Onaylı ve ücretsiz aracı [Buffer](https://buffer.com/pricing) bunu yapabiliyor ama kullanım şartı 18 yaş. O zamana kadar video elle yüklenir. Şifreyle giren botlar hesabı kapattırabildiği için kullanılmaz.
 
+## Stüdyo
+15. bölümden beri videolar minyatür setlerde çekiliyor. Nasıl çalıştığı [docs/STUDYO.md](docs/STUDYO.md), hazır parçaların listesi [docs/STUDYO-LISTE.md](docs/STUDYO-LISTE.md) içinde.
+
 ## Geliştirme
 ```
 pip install -r requirements.txt pytest     # Linux'ta ayrıca: ffmpeg libegl1 libgl1
