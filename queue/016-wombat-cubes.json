@@ -1,0 +1,123 @@
+{
+  "id": "016-wombat-cubes",
+  "number": 16,
+  "theme": "biology",
+  "format": "factory-tour",
+  "title": "The only animal that poops cubes",
+  "voice": "af_bella",
+  "speed": 1.06,
+  "look": {
+    "font": "LilitaOne-Regular",
+    "display": "LilitaOne-Regular",
+    "bg": "#F6DDA6",
+    "ink": "#3A2416",
+    "accent": "#D1495B",
+    "accent2": "#2E7D5B",
+    "dim": "#C9A86A",
+    "size": 106,
+    "cut": "iris"
+  },
+  "music": {
+    "mood": "playful",
+    "seed": 201
+  },
+  "scenes": [
+    {
+      "say": "One animal on Earth makes poop shaped like cubes.",
+      "visual": "wom_hook",
+      "hold": 0.4
+    },
+    {
+      "say": "It's the wombat, from Australia. It can drop up to 100 cubes a day, and nobody else does this.",
+      "visual": "wom_count",
+      "hold": 0.3
+    },
+    {
+      "say": "The secret is in the pipe. Some parts of its gut are stiff, others are stretchy. They squeeze at different speeds, and that makes the corners.",
+      "visual": "wom_gut",
+      "hold": 0.3
+    },
+    {
+      "say": "There's no rush, either. That's about 40,000 squeezes along 10 meters of gut.",
+      "visual": "wom_long",
+      "hold": 0.3
+    },
+    {
+      "say": "Why bother? Maybe to mark its territory. On a rock, a cube stays put. A ball rolls away.",
+      "visual": "wom_rock",
+      "hold": 0.6
+    },
+    {
+      "say": "Which strange animal should we investigate next? Drop a name in the comments.",
+      "visual": "ask_typing",
+      "params": {
+        "ideas": [
+          "sloth?",
+          "narwhal?",
+          "flamingo?"
+        ]
+      },
+      "hold": 0.8
+    }
+  ],
+  "claims": [
+    {
+      "text": "Wombats are the only animals that make cube-shaped scat",
+      "url": "https://www.nationalgeographic.com/animals/article/wombat-poop-cube-why-is-it-square-shaped",
+      "publisher": "National Geographic",
+      "quote": "Wombats are the only animals in the world that produce cube-shaped scat"
+    },
+    {
+      "text": "Up to 100 cubes a day",
+      "url": "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
+      "publisher": "Smithsonian Magazine",
+      "quote": "may poop up to 100 cubes a day"
+    },
+    {
+      "text": "Stiff and stretchy parts contract at different speeds",
+      "url": "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
+      "publisher": "Smithsonian Magazine",
+      "quote": "The rigid and elastic parts contract at different speeds"
+    },
+    {
+      "text": "The gut is 33 feet (10 m) long",
+      "url": "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
+      "publisher": "Smithsonian Magazine",
+      "quote": "At 33 feet long"
+    },
+    {
+      "text": "About 40,000 contractions",
+      "url": "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
+      "publisher": "Smithsonian Magazine",
+      "quote": "40,000 contractions"
+    },
+    {
+      "text": "Cubes may mark territory without rolling away",
+      "url": "https://www.smithsonianmag.com/smart-news/scientists-have-solved-mystery-how-wombats-poop-cubes-180976898/",
+      "publisher": "Smithsonian Magazine",
+      "quote": "mark its territory on rocks and logs"
+    }
+  ],
+  "description": "Wombats are the only animals known to make cube-shaped poop. Stiff and stretchy parts of the gut squeeze at different speeds and shape the corners.",
+  "tags": [
+    "wombat",
+    "animals",
+    "weird nature"
+  ],
+  "approved": false,
+  "tr": {
+    "title": "Küp şeklinde kaka yapan tek hayvan",
+    "description": "Küp şeklinde kaka yaptığı bilinen tek hayvan vombat. Bağırsağının sert ve esnek kısımları farklı hızda kasılıp köşeleri oluşturuyor.",
+    "voice": "6",
+    "speed": 1.05,
+    "say": [
+      "Dünyada bir hayvanın {kakası|poop} {küp|cubes} şeklinde.",
+      "Adı {vombat|wombat}, {Avustralya'da|australia} yaşıyor. Günde 100 {küp|cubes} bırakabiliyor, bunu yapan başka hayvan da {yok|nobody}.",
+      "İşin sırrı {borunun|pipe} içinde. Bağırsağının bazı yerleri {sert|stiff}, bazı yerleri {esnek|stretchy}. Farklı hızlarda {kasılınca|squeeze} {köşeler|corners} ortaya çıkıyor.",
+      "Acelesi de {yok|rush}. 10 metrelik bağırsakta yaklaşık 40.000 {kasılma|squeezes} oluyor.",
+      "Neden küp? Belki {bölgesini|territory} işaretlemek için. Taşın üstünde {küp|cube} yerinde {durur|put}, {top|ball} ise yuvarlanıp {gider|away}.",
+      "Sırada hangi tuhaf hayvanı inceleyelim? Yorumlara bir isim yaz."
+    ],
+    "labels": {"100% REAL": "%100 GERÇEK", "WOMBAT": "VOMBAT", "STIFF": "SERT", "STRETCHY": "ESNEK", "SQUEEZES": "KASILMA", "10 METERS": "10 METRE", "MY ROCK": "BENİM TAŞIM", "TODAY: {}": "BUGÜN: {}", "NEXT VIDEO?": "SIRADA NE VAR?", "COMMENT IT": "YORUMA YAZ", "sloth?": "tembel hayvan?", "narwhal?": "narval?", "flamingo?": "flamingo?"}
+  }
+}

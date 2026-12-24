@@ -1,0 +1,124 @@
+{
+  "id": "017-rainbow-circle",
+  "number": 17,
+  "theme": "physics",
+  "format": "cutaway",
+  "title": "You've only seen half of a rainbow",
+  "voice": "am_fenrir",
+  "speed": 1.06,
+  "look": {
+    "font": "Poppins-ExtraBold",
+    "display": "Poppins-ExtraBold",
+    "bg": "#33425C",
+    "ink": "#FFFFFF",
+    "accent": "#FFE14D",
+    "accent2": "#FF6B6B",
+    "dim": "#7C8CA8",
+    "size": 86,
+    "cut": "slide",
+    "caption": "box"
+  },
+  "music": {
+    "mood": "curious",
+    "seed": 214
+  },
+  "scenes": [
+    {
+      "say": "Every rainbow you've seen from the ground was missing a piece.",
+      "visual": "rb_hook",
+      "hold": 0.4
+    },
+    {
+      "say": "A rainbow is really a full circle. The ground just gets in the way.",
+      "visual": "rb_circle",
+      "hold": 0.4
+    },
+    {
+      "say": "Sunlight enters a raindrop, bounces off the back, and comes out in colors. Red comes out at 42 degrees.",
+      "visual": "rb_drop",
+      "hold": 0.3
+    },
+    {
+      "say": "So look straight away from the Sun. Every drop 42 degrees from that point lights up red. Together, they make a ring.",
+      "visual": "rb_ring",
+      "hold": 0.3
+    },
+    {
+      "say": "Want the whole thing? Get above the rain. From an airplane, you can sometimes catch the full circle.",
+      "visual": "rb_plane",
+      "hold": 0.6
+    },
+    {
+      "say": "Which everyday mystery should we solve next? Tell us in the comments.",
+      "visual": "ask_orbit",
+      "params": {
+        "ideas": [
+          "echoes",
+          "mirrors",
+          "static shock"
+        ]
+      },
+      "hold": 0.8
+    }
+  ],
+  "claims": [
+    {
+      "text": "A full rainbow is a complete circle",
+      "url": "https://scijinks.gov/rainbow",
+      "publisher": "NOAA SciJinks",
+      "quote": "A full rainbow is actually a complete circle"
+    },
+    {
+      "text": "The whole circle can be seen from an airplane",
+      "url": "https://scijinks.gov/rainbow",
+      "publisher": "NOAA SciJinks",
+      "quote": "one can see an entire circular rainbow"
+    },
+    {
+      "text": "The ground gets in the way",
+      "url": "https://www.weather.gov/fgz/Rainbow",
+      "publisher": "US National Weather Service",
+      "quote": "because the earth gets in the way"
+    },
+    {
+      "text": "Light bounces off the back of the drop",
+      "url": "https://scijinks.gov/rainbow",
+      "publisher": "NOAA SciJinks",
+      "quote": "Then the light bounces off the back of the water droplet"
+    },
+    {
+      "text": "Red leaves at 42 degrees",
+      "url": "https://scijinks.gov/rainbow",
+      "publisher": "NOAA SciJinks",
+      "quote": "42° for the red primary bow"
+    },
+    {
+      "text": "The centre is opposite the Sun",
+      "url": "https://www.metoffice.gov.uk/learning/rainbows/full-circle-rainbow",
+      "publisher": "Met Office",
+      "quote": "A rainbow's centre is directly opposite the position of the sun in the sky"
+    }
+  ],
+  "description": "Rainbows are full circles. From the ground, the horizon hides the bottom part. From an airplane, you can sometimes see all of it.",
+  "tags": [
+    "rainbow",
+    "light",
+    "weather"
+  ],
+  "approved": false,
+  "tr": {
+    "title": "Gökkuşağının sadece yarısını gördün",
+    "description": "Gökkuşağı aslında tam bir çemberdir. Yerden bakınca alt kısmını ufuk gizler. Uçaktan bakınca bazen tamamı görünür.",
+    "voice": "2",
+    "speed": 1.05,
+    "say": [
+      "Yerden {gördüğün|seen} bütün gökkuşaklarının bir parçası {eksikti|missing}.",
+      "Gökkuşağı aslında tam bir {çember|circle}. Alt tarafını {yer|ground} {kapatıyor|gets}.",
+      "Güneş ışığı yağmur damlasına {girer|enters}, arka duvardan {seker|bounces} ve {renklere|colors} ayrılıp çıkar. {Kırmızı|red} 42 {derecede|degrees} çıkar.",
+      "Şimdi {Güneş'in|sun} tam tersine bak. O noktadan 42 derece uzaktaki {her|every} damla kırmızı {parlar|lights}. Hepsi {birlikte|together} bir halka olur.",
+      "Tamamını mı görmek {istiyorsun|want}? Yağmurun {üstüne|above} çık. {Uçaktan|airplane} bakınca bazen tam {çember|circle} görünür.",
+      "Sırada hangi günlük gizemi çözelim? Yorumlara yaz."
+    ],
+    "labels": {"MISSING": "EKSİK", "FULL CIRCLE": "TAM ÇEMBER", "SUNLIGHT": "GÜNEŞ IŞIĞI", "42°": "42°", "YOU": "SEN", "AWAY FROM THE SUN": "GÜNEŞ'İN TERSİ", "THE GROUND": "YER", "ONE RAINDROP": "BİR DAMLA", "PICK THE NEXT ONE": "SIRADAKİNİ SEÇ", "COMMENTS": "YORUMLARA YAZ", "echoes": "yankı", "mirrors": "aynalar", "static shock": "statik elektrik"}
+  }
+}

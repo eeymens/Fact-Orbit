@@ -1,0 +1,129 @@
+{
+  "id": "022-pando-one-tree",
+  "number": 22,
+  "theme": "biology",
+  "format": "dig-down",
+  "title": "This whole forest is one tree",
+  "voice": "af_heart",
+  "speed": 1.05,
+  "look": {
+    "font": "LilitaOne-Regular",
+    "display": "LilitaOne-Regular",
+    "bg": "#12301F",
+    "ink": "#FFFBEA",
+    "accent": "#FFC93C",
+    "accent2": "#FF8A5B",
+    "dim": "#4C7359",
+    "size": 106,
+    "cut": "iris"
+  },
+  "music": {
+    "mood": "wonder",
+    "seed": 279
+  },
+  "scenes": [
+    {
+      "say": "This whole forest is one tree.",
+      "visual": "pan_hook",
+      "hold": 0.5
+    },
+    {
+      "say": "Its name is Pando, and it lives in Utah. About 47,000 trunks, and a single root system underneath.",
+      "visual": "pan_roots",
+      "hold": 0.3
+    },
+    {
+      "say": "Every trunk is a clone. The roots just keep pushing up new ones, with exactly the same genes.",
+      "visual": "pan_clone",
+      "hold": 0.3
+    },
+    {
+      "say": "Put it on a scale and it weighs around 6 million kilograms. It's one of the biggest living things we know.",
+      "visual": "pan_weight",
+      "hold": 0.3
+    },
+    {
+      "say": "Its name means I spread in Latin. But deer keep eating the baby trunks. So people put fences around a tree the size of 60 soccer fields.",
+      "visual": "pan_deer",
+      "hold": 0.6
+    },
+    {
+      "say": "Which giant of nature should we meet next? Name it in the comments.",
+      "visual": "ask_bubbles",
+      "params": {
+        "ideas": [
+          "blue whale",
+          "sequoias",
+          "giant fungus"
+        ]
+      },
+      "hold": 0.8
+    }
+  ],
+  "claims": [
+    {
+      "text": "47,000 trunks on one root structure",
+      "url": "https://www.nationalgeographic.com/environment/article/the-biggest-living-thing-on-earth-is-being-nibbled-to-death",
+      "publisher": "National Geographic",
+      "quote": "47,000, all connected to a single root structure"
+    },
+    {
+      "text": "The stems are genetically identical",
+      "url": "https://www.nationalgeographic.com/environment/article/the-biggest-living-thing-on-earth-is-being-nibbled-to-death",
+      "publisher": "National Geographic",
+      "quote": "genetically identical stems"
+    },
+    {
+      "text": "It weighs an estimated 13 million pounds, 5.9 million kg",
+      "url": "https://www.usu.edu/today/story/first-comprehensive-assessment-of-pando-aspen-clone-reveals-critical-threats",
+      "publisher": "Utah State University",
+      "quote": "5.9 million kg"
+    },
+    {
+      "text": "Pando means I spread",
+      "url": "https://science.nasa.gov/earth/earth-observatory/saving-a-forest-of-one-151022",
+      "publisher": "NASA Science",
+      "quote": "in Latin"
+    },
+    {
+      "text": "Mule deer eat the young shoots",
+      "url": "https://science.nasa.gov/earth/earth-observatory/saving-a-forest-of-one-151022",
+      "publisher": "NASA Science",
+      "quote": "grazing on the young shoots"
+    },
+    {
+      "text": "It covers 106 acres, 43 hectares: about 60 soccer fields",
+      "url": "https://science.nasa.gov/earth/earth-observatory/saving-a-forest-of-one-151022",
+      "publisher": "NASA Science",
+      "quote": "106 acres (43 hectares)"
+    },
+    {
+      "text": "Fences protect it",
+      "url": "https://www.usu.edu/today/story/first-comprehensive-assessment-of-pando-aspen-clone-reveals-critical-threats",
+      "publisher": "Utah State University",
+      "quote": "weak points in the fence"
+    }
+  ],
+  "description": "Pando in Utah looks like a forest, but it is a single aspen: about 47,000 cloned trunks on one root system, around 6 million kg in total.",
+  "tags": [
+    "pando",
+    "trees",
+    "utah"
+  ],
+  "approved": false,
+  "tr": {
+    "title": "Bu ormanın tamamı tek bir ağaç",
+    "description": "Utah'taki Pando orman gibi görünür ama tek bir titrek kavaktır: tek kök sisteminde yaklaşık 47.000 klon gövde, toplam 6 milyon kilo civarı.",
+    "voice": "9",
+    "speed": 1.05,
+    "say": [
+      "Bu {ormanın|forest} tamamı {tek|one} bir ağaç.",
+      "Adı {Pando|pando}, {Utah'ta|utah|=Yuta'da} yaşıyor. Yaklaşık 47.000 gövdesi var, {altında|underneath} ise tek bir {kök|root} sistemi.",
+      "Her gövde bir {klon|clone}. Kökler durmadan {yenilerini|pushing} çıkarıyor, {genleri|genes} de tıpatıp aynı.",
+      "{Teraziye|scale} koysan yaklaşık 6 milyon {kilo|kilograms} gelir. Bildiğimiz en {büyük|biggest} canlılardan biri.",
+      "Adı Latince '{yayılırım|spread}' demek. Ama {geyikler|deer} yavru {gövdeleri|baby} yiyip duruyor. Bu yüzden 60 {futbol|soccer} sahası büyüklüğünde bir ağaca {çit|fences} çekiliyor.",
+      "Doğanın hangi deviyle tanışalım? Yorumlara adını yaz."
+    ],
+    "labels": {"TREES: {}": "AĞAÇ: {}", "{} TRUNKS": "{} GÖVDE", "1 ROOT SYSTEM": "1 KÖK SİSTEMİ", "SAME GENES": "AYNI GENLER", "CLONE": "KLON", "{} MILLION kg": "{} MİLYON kg", "PANDO": "PANDO", "\"I SPREAD\"": "\"YAYILIRIM\"", "YUM": "NAM NAM", "KEEP OUT": "GİRME", "WHAT'S NEXT?": "SIRADA NE OLSUN?", "YOU?": "SENCE?", "blue whale": "mavi balina", "sequoias": "sekoyalar", "giant fungus": "dev mantar"}
+  }
+}

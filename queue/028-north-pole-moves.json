@@ -1,0 +1,124 @@
+{
+  "id": "028-north-pole-moves",
+  "number": 28,
+  "theme": "physics",
+  "format": "treasure-map",
+  "title": "North has moved",
+  "voice": "af_bella",
+  "speed": 1.06,
+  "look": {
+    "font": "Anton-Regular",
+    "display": "Anton-Regular",
+    "bg": "#0B2D33",
+    "ink": "#FBF3DF",
+    "accent": "#FF5A4D",
+    "accent2": "#F2C14E",
+    "dim": "#4F7B80",
+    "size": 122,
+    "cut": "flash",
+    "case": "upper"
+  },
+  "music": {
+    "mood": "tense",
+    "seed": 357
+  },
+  "scenes": [
+    {
+      "say": "North isn't where it used to be.",
+      "visual": "com_hook",
+      "hold": 0.5
+    },
+    {
+      "say": "Your compass points at the magnetic north pole. And that pole wanders.",
+      "visual": "com_pole",
+      "hold": 0.3
+    },
+    {
+      "say": "In 1831, explorers found it in northern Canada. It used to drift at most 15 kilometers a year. Then it sped up, to more than 50.",
+      "visual": "com_track",
+      "hold": 0.3
+    },
+    {
+      "say": "Why? Our magnetic field comes from an ocean of liquid iron, deep under your feet. When the flow changes, the pole goes for a walk.",
+      "visual": "com_core",
+      "hold": 0.3
+    },
+    {
+      "say": "Now it's heading for Siberia. So the map your phone uses to find north gets redrawn at least every five years.",
+      "visual": "com_phone",
+      "hold": 0.6
+    },
+    {
+      "say": "Which invisible force should we show next? Leave a comment and we'll draw it.",
+      "visual": "ask_typing",
+      "params": {
+        "ideas": [
+          "gravity?",
+          "static?",
+          "radio waves?"
+        ]
+      },
+      "hold": 0.8
+    }
+  ],
+  "claims": [
+    {
+      "text": "It was located in northern Canada in 1831",
+      "url": "https://www.ncei.noaa.gov/products/wandering-geomagnetic-poles",
+      "publisher": "NOAA NCEI",
+      "quote": "In 1831, James Clark Ross located the north dip pole position in northern Canada"
+    },
+    {
+      "text": "It went from 0-15 km a year to 50-60 km a year",
+      "url": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm/Magnetic_north_and_the_elongating_blob",
+      "publisher": "ESA",
+      "quote": "0–15 km a year to its present speed of 50–60 km a year"
+    },
+    {
+      "text": "The field comes from liquid iron in the outer core",
+      "url": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm/Magnetic_north_and_the_elongating_blob",
+      "publisher": "ESA",
+      "quote": "an ocean of superheated, swirling liquid iron that makes up the outer core"
+    },
+    {
+      "text": "The pole is moving toward Siberia",
+      "url": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm/Magnetic_north_and_the_elongating_blob",
+      "publisher": "ESA",
+      "quote": "making a dash towards Siberia"
+    },
+    {
+      "text": "The model phones use is updated at least every five years",
+      "url": "https://www.ncei.noaa.gov/news/world-magnetic-model-2025-released",
+      "publisher": "NOAA NCEI",
+      "quote": "the WMM is updated at least every five years"
+    },
+    {
+      "text": "Phones rely on it",
+      "url": "https://www.ncei.noaa.gov/news/world-magnetic-model-2025-released",
+      "publisher": "NOAA NCEI",
+      "quote": "consumer electronics companies also rely on the WMM"
+    }
+  ],
+  "description": "The magnetic north pole has moved from northern Canada toward Siberia, at times faster than 50 km a year. Phone compasses need a new map of the field at least every five years.",
+  "tags": [
+    "compass",
+    "magnetic north",
+    "earth"
+  ],
+  "approved": false,
+  "tr": {
+    "title": "Kuzey yer değiştirdi",
+    "description": "Manyetik kuzey kutbu Kanada'nın kuzeyinden Sibirya'ya doğru kaydı, bir ara yılda 50 km'den hızlı gitti. Telefon pusulaları bu yüzden en az beş yılda bir yeni harita alıyor.",
+    "voice": "7",
+    "speed": 1.05,
+    "say": [
+      "Kuzey artık eski {yerinde|used} değil.",
+      "Pusulan manyetik kuzey {kutbunu|pole} {gösterir|points}. O kutup ise {geziyor|wanders}.",
+      "1831'de kâşifler onu {Kanada'nın|canada} kuzeyinde buldu. Eskiden yılda en çok 15 {kilometre|kilometers} kayardı. Sonra {hızlandı|sped}, 50'yi geçti.",
+      "Neden? Manyetik {alanımızı|field} ayağının çok altındaki {sıvı|liquid} demir okyanusu üretir. {Akış|flow} değişince kutup {yürüyüşe|walk} çıkar.",
+      "Şimdi {Sibirya'ya|siberia} gidiyor. O yüzden {telefonunun|phone} kuzeyi bulduğu harita en az {beş|five} yılda bir yeniden {çiziliyor|redrawn}.",
+      "Sırada hangi görünmez kuvveti gösterelim? Yorumlara yaz, çizelim."
+    ],
+    "labels": {"N": "K", "S": "G", "NORTH?": "KUZEY?", "CANADA": "KANADA", "SIBERIA": "SİBİRYA", "GREENLAND": "GRÖNLAND", "{} km A YEAR": "YILDA {} km", "LIQUID IRON": "SIVI DEMİR", "NEW MAP": "YENİ HARİTA", "MAGNETIC NORTH": "MANYETİK KUZEY", "CRUST": "KABUK", "NEXT VIDEO?": "SIRADA NE VAR?", "COMMENT IT": "YORUMA YAZ", "gravity?": "yer çekimi?", "static?": "statik elektrik?", "radio waves?": "radyo dalgaları?"}
+  }
+}

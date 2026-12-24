@@ -1,0 +1,117 @@
+{
+  "id": "018-moon-leaving",
+  "number": 18,
+  "theme": "space",
+  "format": "breakup-letter",
+  "title": "The Moon is leaving us",
+  "voice": "af_heart",
+  "speed": 1.05,
+  "look": {
+    "font": "Poppins-ExtraBold",
+    "display": "DMSerifDisplay-Regular",
+    "bg": "#10131F",
+    "ink": "#F5F3EA",
+    "accent": "#A8F03C",
+    "accent2": "#FF9E7A",
+    "dim": "#565C73",
+    "size": 86,
+    "cut": "slide"
+  },
+  "music": {
+    "mood": "wonder",
+    "seed": 227
+  },
+  "scenes": [
+    {
+      "say": "The Moon is leaving us. Slowly.",
+      "visual": "moon_hook",
+      "hold": 0.5
+    },
+    {
+      "say": "We know because Apollo astronauts left mirrors up there. Scientists still shoot lasers at them.",
+      "visual": "moon_mirror",
+      "hold": 0.3
+    },
+    {
+      "say": "The light is back in about 2.5 seconds. Time that, and you get the distance to within a few millimeters.",
+      "visual": "moon_laser",
+      "hold": 0.3
+    },
+    {
+      "say": "The result? Every year the Moon moves 3.8 centimeters farther away. That's how fast your fingernails grow.",
+      "visual": "moon_nail",
+      "hold": 0.3
+    },
+    {
+      "say": "So don't wave goodbye yet. Since 1969 it has gone about 2 meters.",
+      "visual": "moon_end",
+      "hold": 0.6
+    },
+    {
+      "say": "What do you want to know about the Moon next? Leave it in the comments.",
+      "visual": "ask_bubbles",
+      "params": {
+        "ideas": [
+          "moonquakes",
+          "eclipses",
+          "the dark side"
+        ]
+      },
+      "hold": 0.8
+    }
+  ],
+  "claims": [
+    {
+      "text": "The Moon moves away 3.8 cm a year, as fast as fingernails grow",
+      "url": "https://www.nasa.gov/missions/laser-beams-reflected-between-earth-and-moon-boost-science/",
+      "publisher": "NASA",
+      "quote": "at the rate that fingernails grow, or 1.5 inches (3.8 centimeters) per year"
+    },
+    {
+      "text": "Laser light takes about 2.5 seconds to return",
+      "url": "https://www.nasa.gov/missions/laser-beams-reflected-between-earth-and-moon-boost-science/",
+      "publisher": "NASA",
+      "quote": "about 2.5 seconds on average"
+    },
+    {
+      "text": "Distance is known to a few millimeters",
+      "url": "https://www.nasa.gov/missions/laser-beams-reflected-between-earth-and-moon-boost-science/",
+      "publisher": "NASA",
+      "quote": "less than a few millimeters"
+    },
+    {
+      "text": "The reflectors still work",
+      "url": "https://www.nasa.gov/missions/laser-beams-reflected-between-earth-and-moon-boost-science/",
+      "publisher": "NASA",
+      "quote": "these reflectors comprise the last working science experiment from the Apollo era"
+    },
+    {
+      "text": "Apollo astronauts left them",
+      "url": "https://www.nasa.gov/missions/apollo/apollo-11/the-apollo-experiment-that-keeps-on-giving/",
+      "publisher": "NASA",
+      "quote": "those of Apollo 14 and 15 left arrays behind as well"
+    }
+  ],
+  "description": "The Moon drifts 3.8 cm away every year. We know from lasers bounced off reflectors that Apollo astronauts left behind. 57 years at 3.8 cm is about 2 meters.",
+  "tags": [
+    "moon",
+    "apollo",
+    "laser"
+  ],
+  "approved": false,
+  "tr": {
+    "title": "Ay bizi terk ediyor",
+    "description": "Ay her yıl 3,8 cm uzaklaşıyor. Bunu Apollo astronotlarının bıraktığı yansıtıcılara gönderilen lazerlerden biliyoruz. 57 yılda yaklaşık 2 metre eder.",
+    "voice": "7",
+    "speed": 1.05,
+    "say": [
+      "Ay bizi terk {ediyor|leaving}. Hem de çok {yavaş|slowly}.",
+      "Bunu Apollo {astronotlarının|astronauts} oraya bıraktığı {aynalardan|mirrors} biliyoruz. Bilim insanları onlara hâlâ {lazer|lasers} gönderiyor.",
+      "{Işık|light} yaklaşık 2,5 {saniyede|seconds} geri dönüyor. {Süreyi|time} ölçünce mesafeyi birkaç {milimetre|millimeters} hatayla buluyorsun.",
+      "Sonuç? Ay her {yıl|year} 3,8 {santimetre|centimeters} uzaklaşıyor. {Tırnakların|fingernails} da bu hızla uzuyor.",
+      "Yani {el|wave} sallamak için erken. 1969'dan beri yaklaşık 2 {metre|meters} gitti.",
+      "Ay hakkında sırada neyi öğrenmek istersin? Yorumlara bırak."
+    ],
+    "labels": {"IT'S NOT YOU.": "SORUN SENDE DEĞİL.", "IT'S GRAVITY.": "SORUN YER ÇEKİMİNDE.", "- the Moon": "- Ay", "MIRROR": "AYNA", "{} s": "{} sn", "+{} cm": "+{} cm", "EVERY YEAR": "HER YIL", "{} m": "{} m", "SINCE {}": "{}'DAN BERİ", "BYE?": "GÜLE GÜLE?", "EARTH": "DÜNYA", "MOON": "AY", "WHAT'S NEXT?": "SIRADA NE OLSUN?", "YOU?": "SENCE?", "moonquakes": "Ay depremleri", "eclipses": "tutulmalar", "the dark side": "karanlık yüzü"}
+  }
+}

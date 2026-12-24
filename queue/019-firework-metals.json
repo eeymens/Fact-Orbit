@@ -1,0 +1,118 @@
+{
+  "id": "019-firework-metals",
+  "number": 19,
+  "theme": "chemistry",
+  "format": "recipe",
+  "title": "Every firework color is a metal",
+  "voice": "am_michael",
+  "speed": 1.07,
+  "look": {
+    "font": "Anton-Regular",
+    "display": "Anton-Regular",
+    "bg": "#0B0614",
+    "ink": "#FFF6EC",
+    "accent": "#FF3B5C",
+    "accent2": "#5B8CFF",
+    "dim": "#5A4A78",
+    "size": 122,
+    "cut": "flash",
+    "case": "upper"
+  },
+  "music": {
+    "mood": "playful",
+    "seed": 240
+  },
+  "scenes": [
+    {
+      "say": "Every color you see in fireworks comes from a metal.",
+      "visual": "fw_hook",
+      "hold": 0.4
+    },
+    {
+      "say": "Strontium burns red. Calcium burns orange. Sodium burns yellow. Barium burns green.",
+      "visual": "fw_colors",
+      "hold": 0.3
+    },
+    {
+      "say": "Heat gives the metal's electrons extra energy. When they fall back down, they let it go as light.",
+      "visual": "fw_electron",
+      "hold": 0.3
+    },
+    {
+      "say": "Blue is the hardest one. It comes from copper, and only at just the right temperature. Miss it, and the blue goes pale.",
+      "visual": "fw_blue",
+      "hold": 0.3
+    },
+    {
+      "say": "So on New Year's Eve, look for a deep blue. Somebody nailed the chemistry.",
+      "visual": "fw_end",
+      "hold": 0.7
+    },
+    {
+      "say": "What should we explain next, now that it glows? Write it in the comments.",
+      "visual": "ask_reel",
+      "params": {
+        "ideas": [
+          "glow sticks",
+          "matches",
+          "neon signs"
+        ]
+      },
+      "hold": 0.8
+    }
+  ],
+  "claims": [
+    {
+      "text": "Strontium burns red",
+      "url": "https://www.smithsonianmag.com/science-nature/5-things-you-didnt-know-about-the-science-of-fireworks-481649/",
+      "publisher": "Smithsonian Magazine",
+      "quote": "compounds with strontium and lithium burn an intense red"
+    },
+    {
+      "text": "Calcium orange, sodium yellow, barium green, copper blue",
+      "url": "https://www.smithsonianmag.com/science-nature/5-things-you-didnt-know-about-the-science-of-fireworks-481649/",
+      "publisher": "Smithsonian Magazine",
+      "quote": "calcium burns orange, sodium burns yellow, barium burns green and copper burns blue"
+    },
+    {
+      "text": "Electrons are pushed into an excited state",
+      "url": "https://www.smithsonianmag.com/science-nature/5-things-you-didnt-know-about-the-science-of-fireworks-481649/",
+      "publisher": "Smithsonian Magazine",
+      "quote": "electrons to move into an excited state"
+    },
+    {
+      "text": "They release the energy as light",
+      "url": "https://ssec.si.edu/stemvisions-blog/how-fireworks-rain-color",
+      "publisher": "Smithsonian Science Education Center",
+      "quote": "as a photon, which we see as light"
+    },
+    {
+      "text": "Blue needs a very precise temperature",
+      "url": "https://news.northeastern.edu/2017/07/03/the-science-behind-fireworks",
+      "publisher": "Northeastern University",
+      "quote": "the copper salt needs a very precise temperature"
+    }
+  ],
+  "description": "Firework colors come from metals in the mix: strontium for red, calcium for orange, sodium for yellow, barium for green and copper for blue, the hardest one.",
+  "tags": [
+    "fireworks",
+    "chemistry",
+    "new year"
+  ],
+  "approved": false,
+  "tr": {
+    "title": "Havai fişeğin her rengi bir metal",
+    "description": "Havai fişek renkleri karışımdaki metallerden gelir: kırmızı stronsiyum, turuncu kalsiyum, sarı sodyum, yeşil baryum. En zoru bakırla yapılan mavi.",
+    "voice": "3",
+    "speed": 1.05,
+    "say": [
+      "Havai fişekte {gördüğün|see} her renk bir {metalden|metal} geliyor.",
+      "{Stronsiyum|strontium} kırmızı yanar. {Kalsiyum|calcium} turuncu. {Sodyum|sodium} sarı. {Baryum|barium} da yeşil.",
+      "{Isı|heat} metalin elektronlarına fazladan {enerji|energy} verir. Elektronlar geri {düşerken|fall} bu enerjiyi {ışık|light} olarak bırakır.",
+      "En zoru {mavi|blue}. {Bakırdan|copper} gelir ve sadece tam doğru {sıcaklıkta|temperature} olur. Tutturamazsan mavi {soluk|pale} kalır.",
+      "Yılbaşı gecesi {koyu|deep} bir {mavi|blue} ara. Biri kimyayı {tam|nailed} tutturmuş demektir.",
+      "Sırada parlayan neyi anlatalım? Yorumlara yaz."
+    ],
+    "labels": {"METAL": "METAL", "STRONTIUM": "STRONSİYUM", "CALCIUM": "KALSİYUM", "SODIUM": "SODYUM", "BARIUM": "BARYUM", "COPPER": "BAKIR", "ELECTRON": "ELEKTRON", "LIGHT!": "IŞIK!", "TOO COLD": "ÇOK SOĞUK", "JUST RIGHT": "TAM KIVAMINDA", "TOO HOT": "ÇOK SICAK", "10/10": "10/10", "EXTRA ENERGY": "FAZLA ENERJİ", "NEXT VIDEO:": "SIRADAKİ VİDEO:", "YOU DECIDE": "SEN SEÇ", "glow sticks": "ışıklı çubuklar", "matches": "kibrit", "neon signs": "neon tabela"}
+  }
+}
