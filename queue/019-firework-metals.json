@@ -106,11 +106,11 @@
     "voice": "3",
     "speed": 1.05,
     "say": [
-      "Havai fişekte {gördüğün|see} her renk bir {metalden|metal} geliyor.",
-      "{Stronsiyum|strontium} kırmızı yanar. {Kalsiyum|calcium} turuncu. {Sodyum|sodium} sarı. {Baryum|barium} da yeşil.",
-      "{Isı|heat} metalin elektronlarına fazladan {enerji|energy} verir. Elektronlar geri {düşerken|fall} bu enerjiyi {ışık|light} olarak bırakır.",
-      "En zoru {mavi|blue}. {Bakırdan|copper} gelir ve sadece tam doğru {sıcaklıkta|temperature} olur. Tutturamazsan mavi {soluk|pale} kalır.",
-      "Yılbaşı gecesi {koyu|deep} bir {mavi|blue} ara. Biri kimyayı {tam|nailed} tutturmuş demektir.",
+      "Havai fişekte {gördüğün|see} her {renk|color} bir {metalden|metal} geliyor.",
+      "{Stronsiyum|strontium} {kırmızı|red} yanar. {Kalsiyum|calcium} {turuncu|orange}. {Sodyum|sodium} {sarı|yellow}. {Baryum|barium} da {yeşil|green}.",
+      "{Isı|heat} metalin elektronlarına {fazladan|extra} {enerji|energy} verir. Elektronlar geri {düşerken|fall} bu enerjiyi {ışık|light} olarak bırakır.",
+      "En zoru {mavi|blue}. {Bakırdan|copper} gelir ve sadece {tam|just} doğru {sıcaklıkta|temperature} olur. {Tutturamazsan|miss} mavi {soluk|pale} kalır.",
+      "Yılbaşı gecesi {koyu|deep} bir {mavi|blue} ara. Biri kimyayı {tam|nailed} {tutturmuş|chemistry} demektir.",
       "Sırada parlayan neyi anlatalım? Yorumlara yaz."
     ],
     "labels": {"METAL": "METAL", "STRONTIUM": "STRONSİYUM", "CALCIUM": "KALSİYUM", "SODIUM": "SODYUM", "BARIUM": "BARYUM", "COPPER": "BAKIR", "ELECTRON": "ELEKTRON", "LIGHT!": "IŞIK!", "TOO COLD": "ÇOK SOĞUK", "JUST RIGHT": "TAM KIVAMINDA", "TOO HOT": "ÇOK SICAK", "10/10": "10/10", "EXTRA ENERGY": "FAZLA ENERJİ", "NEXT VIDEO:": "SIRADAKİ VİDEO:", "YOU DECIDE": "SEN SEÇ", "glow sticks": "ışıklı çubuklar", "matches": "kibrit", "neon signs": "neon tabela"}

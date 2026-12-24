@@ -106,13 +106,13 @@
     "voice": "5",
     "speed": 1.05,
     "say": [
-      "Ocak başı {buz|freezing} gibi. Ama Dünya da {Güneş'e|closest} en yakın o zaman.",
+      "Ocak başı {buz|freezing} gibi. Ama Dünya da {Güneş'e|closest} en {yakın|sun} o zaman.",
       "Yörüngemiz tam bir {çember|circle} değil. {Ocakta|january} yaklaşık 147 milyon {kilometre|kilometers} uzaktayız. {Temmuzda|july} ise 152.",
-      "O zaman bu {mont|coat} niye? Çünkü mevsimleri {uzaklık|distance} değil, {eğiklik|tilt} yapar.",
-      "Dünya 23,5 {derece|degrees} eğik. {Ocakta|january} kuzey öbür tarafa {yatar|away}, ışık {alçaktan|low} gelip {yayılır|spreads}.",
+      "O zaman bu {mont|coat} niye? Çünkü mevsimleri {uzaklık|distance} {değil|seasons}, {eğiklik|tilt} yapar.",
+      "Dünya 23,5 {derece|degrees} eğik. {Ocakta|january} {kuzey|north} öbür tarafa {yatar|away}, ışık {alçaktan|low} gelip {yayılır|spreads}.",
       "{Avustralya'da|australia} ise tam tersi. Güneş'e en {yakın|closest} an ve {plaj|beach} mevsimi.",
       "Dünya'yla ilgili sırada neyi anlatalım? Yorumlara sor."
     ],
-    "labels": {"JANUARY": "OCAK", "JULY": "TEMMUZ", "{} MILLION km": "{} MİLYON km", "CLOSEST": "EN YAKIN", "DISTANCE": "UZAKLIK", "TILT": "EĞİKLİK", "NORTH": "KUZEY", "SOUTH": "GÜNEY", "{}°": "{}°", "SPREAD THIN": "YAYILMIŞ", "AUSTRALIA": "AVUSTRALYA", "WHY?!": "NEDEN?!", "NEXT VIDEO?": "SIRADA NE VAR?", "COMMENT IT": "YORUMA YAZ", "tides?": "gelgit?", "deserts?": "çöller?", "earthquakes?": "depremler?"}
+    "labels": {"JANUARY": "OCAK", "JULY": "TEMMUZ", "{} MILLION km": "{} MİLYON km", "CLOSEST": "EN YAKIN", "DISTANCE": "UZAKLIK", "TILT": "EĞİKLİK", "NORTH": "KUZEY", "SOUTH": "GÜNEY", "{}°": "{}°", "SPREAD THIN": "YAYILMIŞ", "AUSTRALIA": "AVUSTRALYA", "WHY?!": "NEDEN?!", "shape exaggerated": "şekil abartılı", "NEXT VIDEO?": "SIRADA NE VAR?", "COMMENT IT": "YORUMA YAZ", "tides?": "gelgit?", "deserts?": "çöller?", "earthquakes?": "depremler?"}
   }
 }

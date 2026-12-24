@@ -5,7 +5,6 @@ import numpy as np
 
 from ..kit import H, W, clamp, lerp, mix, out, pop, smooth
 from . import scene
-from .kilogram import oval_ring
 from .props import at, land, oval
 
 BARK, LEAF = "#EFEBDD", ["#FFC93C", "#F7B52C", "#FFD968", "#EDA31F"]
@@ -119,7 +118,6 @@ def pan_clone(k, t, s):
                     k.circle(-x1, yy, 8, "#FFFFFF")
                     k.circle(x1, yy, 8, "#FFFFFF")
     k.tag("CLONE", 540, 262, 124, k.accent, k.bg, scale=pop(t, c), r=22)
-    k.tag("SAME GENES", W / 2, 1325, 78, k.accent2, "#FFFFFF", scale=0, r=22)
 
 
 @scene(lambda s: [(s.at("scale"), "hit", 1), (s.at("6") - .1, "whoosh", .8), (s.at("biggest"), "ding", .9)])
@@ -131,7 +129,7 @@ def pan_weight(k, t, s):
     rng = np.random.default_rng(4)
     for i in range(16):
         aspen(k, 175 + (i * 151) % 740, y - 60 + 60 * (i / 16), .72 + .2 * i / 16, i, t)
-    k.c.drawPath(k.curve([(110, y), (540, y - 34), (970, y), (900, y + 90), (700, y + 130), (540, y + 105), (330, y + 135), (170, y + 85)], True), k.fill("#6B4527"))
+    k.c.drawPath(k.curve([(110, y), (540, y - 34), (970, y), (900, y + 90), (700, y + 130), (540, y + 142), (330, y + 135), (170, y + 85)], True), k.fill("#6B4527"))
     k.c.drawPath(k.curve([(110, y), (540, y - 34), (970, y), (540, y + 40)], True), k.fill("#4F7D3B"))
     k.box(90, y + 120, 900, 46, "#D5DCE4", r=20)
     k.box(170, y + 166, 740, 250, "#5B6878", r=34)
@@ -186,4 +184,4 @@ def pan_deer(k, t, s):
             k.box(x - 13, 1240 - 330 * u, 26, 330 * u, "#7A4B25", r=6)
         for y in (960, 1060, 1160):
             k.line([(30, y), (30 + 610 * out(t, f, f + .4), y)], "#B8C0C8", 10)
-        k.tag("KEEP OUT", 340, 1010, 78, k.accent2, "#FFFFFF", scale=pop(t, f + .3), rot=-3, r=14)
+        k.tag("KEEP OUT", 340, 905, 78, k.accent2, "#FFFFFF", scale=pop(t, f + .3), rot=-3, r=14)

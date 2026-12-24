@@ -117,11 +117,11 @@
     "voice": "9",
     "speed": 1.05,
     "say": [
-      "Bu {ormanın|forest} tamamı {tek|one} bir ağaç.",
+      "Bu {ormanın|forest} tamamı {tek|one} bir {ağaç|tree}.",
       "Adı {Pando|pando}, {Utah'ta|utah|=Yuta'da} yaşıyor. Yaklaşık 47.000 gövdesi var, {altında|underneath} ise tek bir {kök|root} sistemi.",
       "Her gövde bir {klon|clone}. Kökler durmadan {yenilerini|pushing} çıkarıyor, {genleri|genes} de tıpatıp aynı.",
       "{Teraziye|scale} koysan yaklaşık 6 milyon {kilo|kilograms} gelir. Bildiğimiz en {büyük|biggest} canlılardan biri.",
-      "Adı Latince '{yayılırım|spread}' demek. Ama {geyikler|deer} yavru {gövdeleri|baby} yiyip duruyor. Bu yüzden 60 {futbol|soccer} sahası büyüklüğünde bir ağaca {çit|fences} çekiliyor.",
+      "Adı Latince '{yayılırım|spread}' demek. Ama {geyikler|deer} yavru {gövdeleri|baby} {yiyip|eating} duruyor. Bu yüzden 60 {futbol|soccer} sahası büyüklüğünde bir ağaca {çit|fences} çekiliyor.",
       "Doğanın hangi deviyle tanışalım? Yorumlara adını yaz."
     ],
     "labels": {"TREES: {}": "AĞAÇ: {}", "{} TRUNKS": "{} GÖVDE", "1 ROOT SYSTEM": "1 KÖK SİSTEMİ", "SAME GENES": "AYNI GENLER", "CLONE": "KLON", "{} MILLION kg": "{} MİLYON kg", "PANDO": "PANDO", "\"I SPREAD\"": "\"YAYILIRIM\"", "YUM": "NAM NAM", "KEEP OUT": "GİRME", "WHAT'S NEXT?": "SIRADA NE OLSUN?", "YOU?": "SENCE?", "blue whale": "mavi balina", "sequoias": "sekoyalar", "giant fungus": "dev mantar"}

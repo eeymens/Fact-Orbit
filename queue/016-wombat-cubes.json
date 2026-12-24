@@ -111,11 +111,11 @@
     "voice": "6",
     "speed": 1.05,
     "say": [
-      "Dünyada bir hayvanın {kakası|poop} {küp|cubes} şeklinde.",
-      "Adı {vombat|wombat}, {Avustralya'da|australia} yaşıyor. Günde 100 {küp|cubes} bırakabiliyor, bunu yapan başka hayvan da {yok|nobody}.",
+      "Dünyada bir {hayvanın|animal} {kakası|poop|shaped} {küp|cubes} şeklinde.",
+      "Adı {vombat|wombat}, {Avustralya'da|australia} yaşıyor. Günde 100 {küp|cubes} {bırakabiliyor|day}, bunu yapan başka hayvan da {yok|nobody}.",
       "İşin sırrı {borunun|pipe} içinde. Bağırsağının bazı yerleri {sert|stiff}, bazı yerleri {esnek|stretchy}. Farklı hızlarda {kasılınca|squeeze} {köşeler|corners} ortaya çıkıyor.",
       "Acelesi de {yok|rush}. 10 metrelik bağırsakta yaklaşık 40.000 {kasılma|squeezes} oluyor.",
-      "Neden küp? Belki {bölgesini|territory} işaretlemek için. Taşın üstünde {küp|cube} yerinde {durur|put}, {top|ball} ise yuvarlanıp {gider|away}.",
+      "Neden küp? Belki {bölgesini|territory} işaretlemek için. Taşın üstünde {küp|cube} yerinde {durur|put}, {top|ball} ise {yuvarlanıp|rolls} {gider|away}.",
       "Sırada hangi tuhaf hayvanı inceleyelim? Yorumlara bir isim yaz."
     ],
     "labels": {"100% REAL": "%100 GERÇEK", "WOMBAT": "VOMBAT", "STIFF": "SERT", "STRETCHY": "ESNEK", "SQUEEZES": "KASILMA", "10 METERS": "10 METRE", "MY ROCK": "BENİM TAŞIM", "TODAY: {}": "BUGÜN: {}", "NEXT VIDEO?": "SIRADA NE VAR?", "COMMENT IT": "YORUMA YAZ", "sloth?": "tembel hayvan?", "narwhal?": "narval?", "flamingo?": "flamingo?"}

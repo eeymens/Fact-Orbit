@@ -18,7 +18,6 @@ def weight(k, x, y, s, crown=False, face=0, hat=None):
         k.box(-130, -290, 260, 290, "#A9B6C4")
         k.box(-130, -290, 60, 290, "#8494A6")
         k.box(40, -290, 46, 290, "#DCE4EC")
-        oval(k, 0, 0, 130, 34, "#8E9CAB", .0)
         oval(k, 0, -290, 130, 36, "#E9EFF5")
         oval_ring(k, 0, -290, 108, 27, "#B4C0CC", 4)
         if face:
@@ -45,7 +44,7 @@ def kg_hook(k, t, s):
     u = clamp((t - .05) / .25)
     weight(k, W / 2, lerp(500, 995, u * u), 1.45, crown=t > s.at("decided") - .1, face=1)
     k.tag("THE BOSS", W / 2, 1110, 92, k.ink, k.bg, scale=pop(t, l), r=10)
-    k.tag("1 kg", 850, 480, 130, k.accent, "#FFFFFF", scale=pop(t, g), rot=8, r=16)
+    k.tag("1 kg", 890, 790, 130, k.accent, "#FFFFFF", scale=pop(t, g), rot=8, r=16)
 
 
 @scene(lambda s: [(s.at("vault"), "hit", .8), (s.at("three"), "tick", 1.2), (s.at("three") + .22, "tick", 1.2), (s.at("three") + .44, "tick", 1.2), (s.at("keys") + .3, "whoosh", .8)])
@@ -61,11 +60,11 @@ def kg_vault(k, t, s):
     if o > 0:
         weight(k, x, y + 200, .85, face=1)
         for i in range(3):                                # three glass bells
-            k.arc(x, y - 60 + i * 0, 175 + i * 32, 180, 180, "#CFE6F2", 8, .8 * o)
+            k.arc(x, y - 60, 175 + i * 32, 180, 180, "#CFE6F2", 8, .8 * o)
             for d in (-1, 1):
                 k.line([(x + d * (175 + i * 32), y - 60), (x + d * (175 + i * 32), y + 215)], "#CFE6F2", 8, .8 * o)
     if o < 1:
-        with at(k, x - (r + 0) * o * 1.0, y, 1 - .82 * o, 0, 1):
+        with at(k, x - r * o, y, 1 - .82 * o, 0, 1):
             k.circle(0, 0, r, "#8796A7")
             k.ring(0, 0, r - 30, "#6B7A8B", 14)
             for i in range(12):
@@ -85,7 +84,7 @@ def kg_vault(k, t, s):
                 k.line([(-18, 0), (112, 0)], c, 21)
                 k.line([(76, 0), (76, 36)], c, 19)
                 k.line([(108, 0), (108, 44)], c, 19)
-    k.tag("PARIS", W / 2, 262, 84, k.accent2, "#FFFFFF", scale=pop(t, s.at("paris") - .1) * (1 - 0 * o), r=12)
+    k.tag("PARIS", W / 2, 262, 84, k.accent2, "#FFFFFF", scale=pop(t, s.at("paris") - .1), r=12)
 
 
 @scene(lambda s: [(s.at("weighed"), "tick", 1), (s.at("50") - .1, "whoosh", .7), (s.at("lighter") - .1, "hit", 1)])
@@ -179,5 +178,5 @@ def kg_retire(k, t, s):
             with at(k, x, y, z, i * 60 + t * 25):
                 oval_ring(k, 0, 0, 235, 82, k.accent2, 9)
         k.circle(x, y, 84 * z, k.ink)
-        k.text("h", x + 2, y - 4, 130, "#FFFFFF", scale=z)
+        k.text("h", x + 2, y - 4, 130, "#FFFFFF", scale=z, own=True)
         k.tag("NEW BOSS", x, 1075, 84, k.accent2, "#FFFFFF", scale=pop(t, c + .3), r=14)

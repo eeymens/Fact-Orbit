@@ -2,6 +2,7 @@
 import math
 
 import numpy as np
+import skia
 
 from ..kit import H, W, clamp, lerp, mix, out, pop, smooth
 from . import scene
@@ -12,7 +13,7 @@ def deep(k, t, light=.5):
     k.sky(mix("#062630", "#1D6F82", light), "#0A3A47", "#03141B")
     for i in range(4):
         x = 160 + i * 270 + 30 * math.sin(t * .4 + i)
-        k.poly([(x - 30, -20), (x + 40, -20), (x + 190, 1100), (x - 110, 1100)], "#BFF3EE", .05)
+        k.poly([(x - 30, -20), (x + 40, -20), (x + 330, H), (x - 230, H)], "#BFF3EE", .045)
     for x, y, r in np.random.default_rng(20).random((60, 3)):
         k.circle((x * W + 20 * math.sin(t * .5 + y * 9)) % W, (y * 1400 - t * 18 * (1 + r)) % 1400, 2 + 3 * r, "#CFF5F0", .35)
 
@@ -35,7 +36,7 @@ def shark(k, x, y, s, t=0.0, face=1, hat=False, sleepy=True, old=True):
         k.circle(-352, -30, 21, "#E9F4F2")
         k.circle(-356, -28, 12, "#13242A")
         if sleepy:
-            k.c.drawArc(__import__("skia").Rect.MakeLTRB(-375, -53, -329, -7), 180, 180, True, k.fill("#5E7278"))
+            k.c.drawArc(skia.Rect.MakeLTRB(-375, -53, -329, -7), 180, 180, True, k.fill("#5E7278"))
         k.arc(-392, 34, 40, 20, 110, "#3E5055", 7)
         if hat:
             k.poly([(-330, -112), (-222, -128), (-300, -262)], k.accent2)
@@ -85,7 +86,7 @@ def shark_age(k, t, s):
         n = int(392 * out(t, a, s.at("392") + .1))
         k.text(f"{n}", 760, 850, 250, k.accent, scale=pop(t, a), stroke=22, stroke_c=k.bg)
         k.text("YEARS OLD", 760, 1000, 70, k.ink, clamp(pop(t, a)), fit=480)
-    k.tag("AT LEAST 272", 760, 1130, 62, k.accent2, k.bg, scale=pop(t, b), r=16)
+    k.tag("AT LEAST 272", 780, 1115, 56, k.accent2, k.bg, scale=pop(t, b), r=16)
 
 
 @scene(lambda s: [(s.at("eye") - .1, "whoosh", .9), (s.at("proteins"), "pop", .9), (s.at("birth"), "ding", .7), (s.at("carbon") - .1, "tick", 1.4)])
@@ -110,7 +111,7 @@ def shark_eye(k, t, s):
         g = pop(t, p)
         k.glow(x, y, 230 * g, k.accent2, .8)
         k.circle(x, y, 74 * g, k.accent2)
-        k.tag("BORN HERE", x, y - 250, 74, k.accent2, k.bg, scale=pop(t, b), r=16)
+        k.tag("BORN HERE", x, y - 250, 74, k.accent2, k.bg, scale=pop(t, b) * (1 - smooth(t, c - .1, c + .05)), r=16)
         if t > c:                                         # carbon atoms being counted
             for i in range(8):
                 q = pop(t, c + i * .07)
@@ -135,8 +136,8 @@ def shark_slow(k, t, s):
                 k.line([(140 + i * 40, 892), (140 + i * 40, 892 + (70 if i % 5 == 0 else 40))], k.bg, 6, cap=False)
             k.box(140, 868, 40, 22, "#FFFFFF", clamp(q))
             k.tag("UNDER 1 cm A YEAR", W / 2, 1130, 84, k.accent, k.bg, scale=q, r=16)
-        k.text("z", 220, 420 - 20 * ((t * .8) % 1), 90, k.ink, .8 * (1 - (t * .8) % 1))
-        k.text("Z", 160, 340 - 20 * ((t * .8 + .5) % 1), 120, k.ink, .8 * (1 - (t * .8 + .5) % 1))
+        k.text("z", 220, 420 - 20 * ((t * .8) % 1), 90, k.ink, own=True, a=.8 * (1 - (t * .8) % 1))
+        k.text("Z", 160, 340 - 20 * ((t * .8 + .5) % 1), 120, k.ink, own=True, a=.8 * (1 - (t * .8 + .5) % 1))
         return
     u = (t - v) / max(.1, s.d - v)                        # overtaken by someone out for a walk
     k.line([(0, 1010), (W, 1010)], "#2C5964", 10)
@@ -149,7 +150,7 @@ def shark_slow(k, t, s):
 def shark_end(k, t, s):
     deep(k, t, .7)
     a, b, e = s.at("150") - .15, s.at("aunt") - .15, s.at("time") - .15
-    shark(k, 640, 560, .95, t, hat=False)
+    shark(k, 580, 560, .95, t, hat=False)
     if t < b:
         k.tag("150?!", 380, 285, 170, k.accent, k.bg, scale=pop(t, a), rot=-5, r=22)
     for i in range(3):                                    # pups, some day

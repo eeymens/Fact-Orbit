@@ -106,11 +106,11 @@
     "voice": "1",
     "speed": 1.05,
     "say": [
-      "Bir kar tanesinin {kenarlarını|count} say. Hep {altı|six} çıkar.",
+      "Bir kar tanesinin {kenarlarını|count} {say|sides}. Hep {altı|six} çıkar.",
       "Bu süs değil. Su {donarken|freezes} molekülleri altıgen {halkalara|rings} {kilitlenir|lock}. Kristal bu şekli {kopyalar|copying}, sonunda {gözle|see} görünür.",
       "Sonra {düşer|falls}. {Sıcaklık|temperature} ya da {nem|moisture} her değiştiğinde {büyümesi|grows} de değişir.",
       "Altı {kol|arms} da {aynı|same} havadan birlikte geçer. Bu yüzden her biri diğer {beşine|five} benzer.",
-      "Ama hiçbir {iki|two} tane aynı {yoldan|trip} inmez. O yüzden tam bir {ikizini|twin} asla bulamazsın.",
+      "Ama hiçbir {iki|two} tane aynı {yoldan|trip} inmez. O yüzden tam bir {ikizini|twin} {asla|never} bulamazsın.",
       "Kışla ilgili sırada hangi soruyu cevaplayalım? Yorumlara yaz."
     ],
     "labels": {"{}": "{}", "WATER": "SU", "SIX SIDES": "ALTI KENAR", "COLDER": "DAHA SOĞUK", "WETTER": "DAHA NEMLİ", "SAME AIR": "AYNI HAVA", "TWINS?": "İKİZ Mİ?", "NOPE": "YOK", "x{}": "x{}", "PICK THE NEXT ONE": "SIRADAKİNİ SEÇ", "COMMENTS": "YORUMLARA YAZ", "icicles": "buz sarkıtları", "black ice": "gizli buz", "foggy breath": "buharlı nefes"}

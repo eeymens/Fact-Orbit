@@ -112,10 +112,10 @@
     "voice": "7",
     "speed": 1.05,
     "say": [
-      "Kuzey artık eski {yerinde|used} değil.",
-      "Pusulan manyetik kuzey {kutbunu|pole} {gösterir|points}. O kutup ise {geziyor|wanders}.",
+      "Kuzey {artık|isnt} eski {yerinde|used} {değil|be}.",
+      "Pusulan {manyetik|magnetic} kuzey {kutbunu|pole} {gösterir|points}. O kutup ise {geziyor|wanders}.",
       "1831'de kâşifler onu {Kanada'nın|canada} kuzeyinde buldu. Eskiden yılda en çok 15 {kilometre|kilometers} kayardı. Sonra {hızlandı|sped}, 50'yi geçti.",
-      "Neden? Manyetik {alanımızı|field} ayağının çok altındaki {sıvı|liquid} demir okyanusu üretir. {Akış|flow} değişince kutup {yürüyüşe|walk} çıkar.",
+      "Neden? Manyetik {alanımızı|field} ayağının çok {altındaki|deep} {sıvı|liquid} demir okyanusu üretir. {Akış|flow} {değişince|changes} kutup {yürüyüşe|walk} çıkar.",
       "Şimdi {Sibirya'ya|siberia} gidiyor. O yüzden {telefonunun|phone} kuzeyi bulduğu harita en az {beş|five} yılda bir yeniden {çiziliyor|redrawn}.",
       "Sırada hangi görünmez kuvveti gösterelim? Yorumlara yaz, çizelim."
     ],

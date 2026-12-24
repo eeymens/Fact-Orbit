@@ -113,10 +113,10 @@
     "speed": 1.05,
     "say": [
       "Yerden {gördüğün|seen} bütün gökkuşaklarının bir parçası {eksikti|missing}.",
-      "Gökkuşağı aslında tam bir {çember|circle}. Alt tarafını {yer|ground} {kapatıyor|gets}.",
+      "Gökkuşağı aslında {tam|full} bir {çember|circle}. Alt tarafını {yer|ground} {kapatıyor|gets}.",
       "Güneş ışığı yağmur damlasına {girer|enters}, arka duvardan {seker|bounces} ve {renklere|colors} ayrılıp çıkar. {Kırmızı|red} 42 {derecede|degrees} çıkar.",
-      "Şimdi {Güneş'in|sun} tam tersine bak. O noktadan 42 derece uzaktaki {her|every} damla kırmızı {parlar|lights}. Hepsi {birlikte|together} bir halka olur.",
-      "Tamamını mı görmek {istiyorsun|want}? Yağmurun {üstüne|above} çık. {Uçaktan|airplane} bakınca bazen tam {çember|circle} görünür.",
+      "Şimdi {Güneş'in|sun} tam {tersine|away} bak. O noktadan 42 derece uzaktaki {her|every} damla {kırmızı|red} {parlar|lights}. Hepsi {birlikte|together} bir {halka|ring} olur.",
+      "Tamamını mı görmek {istiyorsun|want}? Yağmurun {üstüne|above} çık. {Uçaktan|airplane} bakınca bazen {tam|full} {çember|circle} görünür.",
       "Sırada hangi günlük gizemi çözelim? Yorumlara yaz."
     ],
     "labels": {"MISSING": "EKSİK", "FULL CIRCLE": "TAM ÇEMBER", "SUNLIGHT": "GÜNEŞ IŞIĞI", "42°": "42°", "YOU": "SEN", "AWAY FROM THE SUN": "GÜNEŞ'İN TERSİ", "THE GROUND": "YER", "ONE RAINDROP": "BİR DAMLA", "PICK THE NEXT ONE": "SIRADAKİNİ SEÇ", "COMMENTS": "YORUMLARA YAZ", "echoes": "yankı", "mirrors": "aynalar", "static shock": "statik elektrik"}

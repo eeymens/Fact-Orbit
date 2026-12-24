@@ -106,10 +106,10 @@
     "speed": 1.05,
     "say": [
       "Bu uzay {aracı|spacecraft} o kadar uzakta ki {selam|hi} göndermek koca bir {gün|day} sürüyor.",
-      "Voyager 1, 1977'de {Dünya'dan|earth} ayrıldı. O günden beri saatte yaklaşık 61.000 {kilometreyle|kilometers} uzaklaşıyor.",
-      "Radyo {sinyali|signal} ışık {hızında|light} gidiyor. Daha hızlısı {yok|nothing}. {Yine|still} de bize ulaşması 24 {saat|hours} sürüyor.",
+      "Voyager 1, 1977'de {Dünya'dan|earth} ayrıldı. O günden beri {saatte|flying} yaklaşık 61.000 {kilometreyle|kilometers} uzaklaşıyor.",
+      "Radyo {sinyali|signal} ışık {hızında|light} gidiyor. Daha hızlısı {yok|nothing}. {Yine|still} de bize ulaşması 24 {saat|hours} {sürüyor|us}.",
       "Kasım 2026'da tam bir ışık {günü|lightday} uzağa geçti. Yani yaklaşık 26 {milyar|billion} kilometre.",
-      "Pazartesi bir {soru|ask} sorsan {cevabı|answer} {çarşamba|wednesday} gelir.",
+      "{Pazartesi|monday} bir {soru|ask} sorsan {cevabı|answer} {çarşamba|wednesday} gelir.",
       "Sırada hangi uzay görevini anlatalım? Yorumlara yaz."
     ],
     "labels": {"HI!": "SELAM!", "ARRIVES TOMORROW": "YARIN VARIR", "LAUNCHED {}": "FIRLATILIŞ {}", "SPEED OF LIGHT": "IŞIK HIZI", "{} h": "{} sa", "EARTH": "DÜNYA", "1 LIGHT-DAY": "1 IŞIK GÜNÜ", "{} BILLION km": "{} MİLYAR km", "MONDAY": "PAZARTESİ", "TUESDAY": "SALI", "WEDNESDAY": "ÇARŞAMBA", "HOW ARE YOU?": "NASILSIN?", "COLD.": "ÜŞÜDÜM.", "{} km/h": "{} km/sa", "NEXT VIDEO:": "SIRADAKİ VİDEO:", "YOU DECIDE": "SEN SEÇ", "James Webb": "James Webb", "Juno": "Juno", "Hubble": "Hubble"}

@@ -118,10 +118,10 @@
     "speed": 1.05,
     "say": [
       "Arkeologlar binlerce {yıllık|thousands} {bal|honey} buldu, hâlâ {bozulmamıştı|good}.",
-      "Mikropların hiç {şansı|chance} yok. {Birincisi|first}, balda çok az {su|water} var. İçine düşen {kurur|dries}.",
+      "Mikropların hiç {şansı|chance} yok. {Birincisi|first}, balda çok az {su|water} var. İçine {düşen|lands} {kurur|dries}.",
       "{İkincisi|second}, bal {asitli|acidic}. Çoğu mikrop buna {dayanamaz|handle}.",
-      "{Üçüncüsü|third}, gizli bir silahı var. {Arıların|bees} kattığı bir {enzim|enzyme} hidrojen {peroksit|peroxide} üretir. Eskiden {yaralara|wounds} bal sürülürmüş.",
-      "Tek bir {kural|rule} var. {Kapağı|lid} kapalı tut. İçine {su|water} girerse {büyü|magic} bozulur.",
+      "{Üçüncüsü|third}, gizli bir silahı var. {Arıların|bees} kattığı bir {enzim|enzyme} {hidrojen|hydrogen} {peroksit|peroxide} üretir. Eskiden {yaralara|wounds} bal sürülürmüş.",
+      "Tek bir {kural|rule} var. {Kapağı|lid} kapalı tut. {İçine|let} {su|water} girerse {büyü|magic} {bozulur|gone}.",
       "Mutfaktaki hangi gizemi açalım? Yorumlara yaz."
     ],
     "labels": {"BEST BEFORE:": "SON TÜKETİM:", "NEVER": "YOK", "WATER": "SU", "TOO DRY": "FAZLA KURU", "pH {}": "pH {}", "TOO SOUR": "FAZLA EKŞİ", "PEROXIDE": "PEROKSİT", "HONEY": "BAL", "LID ON": "KAPAK KAPALI", "+ WATER": "+ SU", "1": "1", "2": "2", "3": "3", "NEXT VIDEO:": "SIRADAKİ VİDEO:", "YOU DECIDE": "SEN SEÇ", "popcorn": "patlamış mısır", "onions": "soğan", "bread": "ekmek"}

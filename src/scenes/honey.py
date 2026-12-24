@@ -5,7 +5,7 @@ import numpy as np
 
 from ..kit import H, W, clamp, lerp, mix, out, pop, smooth
 from . import scene
-from .props import at, check, oval, oval_ring
+from .props import at, oval
 
 GOLD, DEEP = "#FFB400", "#D97B00"
 
@@ -66,7 +66,7 @@ def badge(k, n, t, t0):
 def hon_hook(k, t, s):
     h, th, g = s.at("honey") - .15, s.at("thousands") - .1, s.at("good") - .1
     k.sky("#E8A33D", "#F3C770", "#D8973C", stops=[0, .45, .7])
-    k.circle(840, 330, 88, "#FFF1BF")
+    k.circle(190, 330, 88, "#FFF1BF")
     k.poly([(40, 950), (400, 430), (760, 950)], "#C98A35")
     k.poly([(400, 430), (760, 950), (520, 950)], "#A86E25")
     k.poly([(620, 950), (860, 610), (1130, 950)], "#C08030")
@@ -121,7 +121,6 @@ def hon_acid(k, t, s):
         x = 75 + 67 * 2.75 + 30                            # honey sits between 3 and 4.5
         k.frame(75 + 67 * 2 - 8, 432, 67 * 2 + 10, 184, "#FFFFFF", 11, clamp(q), r=20)
         k.poly([(x - 30, 400), (x + 30, 400), (x, 426)], "#FFFFFF", clamp(q))
-        k.tag("HONEY", x + 10, 345 + 0, 0.1, k.accent, k.bg, scale=0)
     k.tag("TOO SOUR", 640, 290, 108, k.accent2, k.bg, scale=pop(t, a), r=22)
     k.box(0, 1090, W, H, GOLD)
     k.box(0, 1090, W, 26, "#FFD15C")
@@ -181,7 +180,7 @@ def hon_bee(k, t, s):
                 k.text("O", x, 2, 70, "#FFFFFF")
             for x, y in ((-140, -84), (140, 84)):
                 k.circle(x, y, 42, "#FFFFFF")
-                k.text("H", x, y, 50, "#3B1D04")
+                k.text("H", x, y, 50, "#3B1D04", own=True)
         k.tag("PEROXIDE", 640, 290, 104, k.accent2, k.bg, scale=pop(t, h), r=22)
     if z > 0:
         with at(k, 540, 830, z, -10):                      # an arm, a wound, a dab of honey

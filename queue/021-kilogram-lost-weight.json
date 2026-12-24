@@ -111,11 +111,11 @@
     "voice": "4",
     "speed": 1.05,
     "say": [
-      "Bir kilogramın ne olduğuna yüz yıldan uzun süre tek bir {metal|metal} parçası karar {verdi|kilogram}.",
-      "Paris yakınında bir {kasada|vault} duruyordu. Kapıyı {açmak|opening} için {üç|three} ayrı {anahtar|keys} gerekiyordu.",
-      "Sonra bilim insanları onu {kopyalarıyla|copies} tarttı. 50 {mikrogram|micrograms} daha hafif {çıktı|lighter}.",
-      "Sorun şu: {Tanım|definition} gereği o asla {yanılamazdı|wrong}. Yani o hafiflediyse {evrendeki|everything} her şey {ağırlaşmış|heavier} demekti.",
-      "Sonunda 2019'da {emekli|retired} oldu. Artık bu işi bir doğa {sabiti|constant} yapıyor. Onu da kimse yere {düşüremez|drop}.",
+      "Bir kilogramın ne olduğuna yüz yıldan uzun süre tek bir {metal|lump} parçası {karar|decided} {verdi|kilogram}.",
+      "{Paris|paris} yakınında bir {kasada|vault} duruyordu. Kapıyı {açmak|opening} için {üç|three} ayrı {anahtar|keys} gerekiyordu.",
+      "Sonra bilim insanları onu {kopyalarıyla|copies} {tarttı|weighed}. 50 {mikrogram|micrograms} daha hafif {çıktı|lighter}.",
+      "Sorun şu: {Tanım|definition} gereği o {asla|never} {yanılamazdı|wrong}. Yani o {hafiflediyse|lost} {evrendeki|everything} her şey {ağırlaşmış|heavier} demekti.",
+      "Sonunda 2019'da {emekli|retired} oldu. Artık bu işi bir doğa {sabiti|constant} yapıyor. Onu da kimse {yere|floor} {düşüremez|drop}.",
       "Sırada neyi ölçelim? Fikrini yorumlara yaz."
     ],
     "labels": {"1 kg": "1 kg", "THE BOSS": "PATRON", "PARIS": "PARİS", "COPY": "KOPYA", "ORIGINAL": "ORİJİNAL", "-{} µg": "-{} µg", "NEVER WRONG": "ASLA YANILMAZ", "+HEAVIER": "+AĞIRLAŞTI", "RETIRED {}": "EMEKLİ {}", "NEW BOSS": "YENİ PATRON", "PICK THE NEXT ONE": "SIRADAKİNİ SEÇ", "COMMENTS": "YORUMLARA YAZ", "a second": "bir saniye", "a meter": "bir metre", "the wind": "rüzgâr"}

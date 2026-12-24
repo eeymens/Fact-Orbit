@@ -114,12 +114,18 @@ def land(k, y, c, amp=30, seed=0.0, n=9, y1=None):
     k.c.drawPath(p, k.fill(c))
 
 
+def twigs(seed):
+    """(where along the arm, how long) for the side branches of one flake."""
+    rng = np.random.default_rng(seed)
+    n = int(rng.integers(3, 6))
+    return [(.32 + .56 * (i + rng.uniform(0, .5)) / n, rng.uniform(.14, .50) * (1.2 - i / n) * .8) for i in range(n)]
+
+
 def flake(k, x, y, r, seed=1, g=1.0, c="#FFFFFF", w=None, rot=0.0, a=1.0):
     """A six-armed ice crystal. g grows it from a small hexagon to its full arms."""
     if r * g <= 1:
         return
-    rng = np.random.default_rng(seed)
-    side = [(u, rng.uniform(.16, .38) * (1.15 - u)) for u in (.34, .5, .66, .82)]
+    side = twigs(seed)
     w = w or max(3, r * .05)
     with at(k, x, y, 1, rot):
         core = r * .22 * clamp(g * 3)

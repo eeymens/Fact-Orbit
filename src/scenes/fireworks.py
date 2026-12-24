@@ -83,7 +83,7 @@ def fw_colors(k, t, s):
         on = smooth(t, b, b + .12)
         with at(k, 165, y, q):
             k.box(-95, -95, 190, 190, mix("#4A4458", c, on), r=22)
-            k.text(sym, 0, 4, 120, "#FFFFFF" if not on else "#120A22")
+            k.text(sym, 0, 4, 120, "#FFFFFF" if not on else "#120A22", own=True)
         k.text(name, 300, y, 88, mix("#A79FBC", c, on), clamp(q), align="l", fit=430)
         if t > b:
             u = (t - b) / 1.3
@@ -169,6 +169,6 @@ def fw_end(k, t, s):
         burst(k, W / 2 + (j - 1) * 24, 650 + 20 * j, 390, BLUE, (t - d - j * .9) / 2.2, 50 + j, 34, 10)
     city(k, 1190)
     for i, x in enumerate((330, 440)):                    # two people looking up
-        k.circle(x, 1085, 34, "#05030F")
-        k.box(x - 42, 1118, 84, 130, "#05030F", r=26)
+        k.circle(x, 1085, 34, "#3A2A5E")
+        k.box(x - 42, 1118, 84, 130, "#3A2A5E", r=26)
     k.tag("10/10", 760, 1085, 150, BLUE, "#FFFFFF", scale=pop(t, n), rot=-6, r=18)
