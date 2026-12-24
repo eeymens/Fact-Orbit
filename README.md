@@ -1,4 +1,6 @@
-# Fact Orbit: bilim Shorts hattı
+# Desk Lamp Sun: bilim Shorts hattı
+
+Kanalın adı 24 Aralık 2026'da Fact Orbit'ten Desk Lamp Sun'a döndü. Repo adı ve dosya yolları aynı kaldı.
 
 Kaynağı kontrol edilmiş kısa bilim videoları üretir. Her video konusuna özel **çizilmiş animasyon** kullanır, hazır görsel geçişi değildir.
 
@@ -122,10 +124,10 @@ Aynı videolar Reel olarak da çıkabilir. Hat hazır ama **kapalı**: `.github/
 - Meta videoyu bir internet adresinden aldığı için dosya birkaç dakika geçici bir GitHub sürümünde durur, sonra silinir.
 
 ### Instagram'ı bağlamak
-1. Fact Orbit'in Instagram hesabı **herkese açık** ve **profesyonel** (Creator) olsun: Ayarlar → Hesap türü ve araçlar → Profesyonel hesaba geç.
+1. Desk Lamp Sun'ın Instagram hesabı **herkese açık** ve **profesyonel** (Creator) olsun: Ayarlar → Hesap türü ve araçlar → Profesyonel hesaba geç.
 2. Bir Facebook hesabıyla [Meta for Developers](https://developers.facebook.com/apps)'a kaydol, **Create App** de. Instagram kullanım alanını seç, soru gelirse uygulama türü **Business**.
 3. Uygulamada **Instagram → API setup with Instagram login** sayfasını aç, **Add all required permissions**'a bas. **Permissions and features** listesinden `instagram_business_content_publish` iznini de ekle, paylaşım izni bu.
-4. **Generate access tokens** altında Fact Orbit hesabını ekle, giriş yap, izin ver ve çıkan anahtarı kopyala.
+4. **Generate access tokens** altında Desk Lamp Sun hesabını ekle, giriş yap, izin ver ve çıkan anahtarı kopyala.
 5. [Secrets sayfasında](https://github.com/eeymens/Fact-Orbit/settings/secrets/actions) `IG_ACCESS_TOKEN` adıyla kaydet. Kimseye, Claude'a da gönderme.
 
 **Denemek:** [Instagram](https://github.com/eeymens/Fact-Orbit/actions/workflows/instagram.yml) → **Run workflow** (kutu işaretli kalsın). Instagram videoyu alıp kontrol eder, **hiçbir şey paylaşılmaz**.
