@@ -117,7 +117,7 @@
     "food",
     "chemistry"
   ],
-  "approved": true,
+  "approved": false,
   "tr": {
     "title": "Bu yiyecek bir imparatorluktan uzun yaşar",
     "description": "Kapağı kapalı bal binlerce yıl dayanabilir. Suyu çok azdır, asitlidir ve arı enzimiyle oluşan biraz hidrojen peroksit içerir.",
