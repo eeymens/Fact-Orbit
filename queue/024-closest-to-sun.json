@@ -66,31 +66,36 @@
       "text": "Earth is closest to the Sun in January",
       "url": "https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons",
       "publisher": "NOAA NESDIS",
-      "quote": "when we are closest-occurs in January"
+      "quote": "when we are closest-occurs in January",
+      "checked": "2026-12-24 dffe4f30"
     },
     {
       "text": "Closest: 91.4 million miles, 147 million km",
       "url": "https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons",
       "publisher": "NOAA NESDIS",
-      "quote": "91,400,000 miles from sun"
+      "quote": "91,400,000 miles from sun",
+      "checked": "2026-12-24 fa1e9d5b"
     },
     {
       "text": "Farthest: 94.5 million miles, 152 million km",
       "url": "https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons",
       "publisher": "NOAA NESDIS",
-      "quote": "94,500,000 miles from sun"
+      "quote": "94,500,000 miles from sun",
+      "checked": "2026-12-24 b78e07b1"
     },
     {
       "text": "Farthest in July",
       "url": "https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons",
       "publisher": "NOAA NESDIS",
-      "quote": "farthest from the sun-occurs in July"
+      "quote": "farthest from the sun-occurs in July",
+      "checked": "2026-12-24 09ed0fab"
     },
     {
       "text": "Seasons come from a 23.5 degree tilt",
       "url": "https://www.weather.gov/dvn/Climate_Astronomical_Seasons",
       "publisher": "US National Weather Service",
-      "quote": "tilted on its axis by 23.5"
+      "quote": "tilted on its axis by 23.5",
+      "checked": "2026-12-24 0b949a2e"
     }
   ],
   "description": "Earth is closest to the Sun in early January, about 147 million km away. Seasons come from Earth's 23.5 degree tilt, not from the distance.",
@@ -99,7 +104,7 @@
     "seasons",
     "perihelion"
   ],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Güneş'e en yakın olduğumuz an kışın",
     "description": "Dünya Güneş'e en çok ocak başında yaklaşır: yaklaşık 147 milyon km. Mevsimleri uzaklık değil, Dünya'nın 23,5 derecelik eğikliği yapar.",

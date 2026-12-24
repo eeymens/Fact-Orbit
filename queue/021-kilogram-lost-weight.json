@@ -65,37 +65,43 @@
       "text": "One cylinder defined mass for more than a century",
       "url": "https://www.nationalgeographic.com/science/article/kilogram-forever-changed-why-mass-matters",
       "publisher": "National Geographic",
-      "quote": "has defined mass around the globe for more than a century"
+      "quote": "has defined mass around the globe for more than a century",
+      "checked": "2026-12-24 da4b55e1"
     },
     {
       "text": "Three people hold keys to the vault",
       "url": "https://www.scientificamerican.com/article/the-race-to-replace-the-kilogram/",
       "publisher": "Scientific American",
-      "quote": "Only three people in the world hold keys to the vault"
+      "quote": "Only three people in the world hold keys to the vault",
+      "checked": "2026-12-24 39740afc"
     },
     {
       "text": "It differs from its copies by about 50 micrograms",
       "url": "https://www.nationalgeographic.com/science/article/kilogram-forever-changed-why-mass-matters",
       "publisher": "National Geographic",
-      "quote": "mass differs from its copies by about 50 micrograms"
+      "quote": "mass differs from its copies by about 50 micrograms",
+      "checked": "2026-12-24 9ddc0d07"
     },
     {
       "text": "The copies outweighed it",
       "url": "https://www.scientificamerican.com/article/the-race-to-replace-the-kilogram/",
       "publisher": "Scientific American",
-      "quote": "the copies outweighed Le Grand K slightly"
+      "quote": "the copies outweighed Le Grand K slightly",
+      "checked": "2026-12-24 3f1fd561"
     },
     {
       "text": "The new definition took effect on 20 May 2019",
       "url": "https://www.nationalgeographic.com/science/article/kilogram-forever-changed-why-mass-matters",
       "publisher": "National Geographic",
-      "quote": "The change takes effect May 20, 2019"
+      "quote": "The change takes effect May 20, 2019",
+      "checked": "2026-12-24 75101123"
     },
     {
       "text": "It is now based on Planck's constant",
       "url": "https://www.nationalgeographic.com/science/article/kilogram-forever-changed-why-mass-matters",
       "publisher": "National Geographic",
-      "quote": "based on a fundamental factor in physics"
+      "quote": "based on a fundamental factor in physics",
+      "checked": "2026-12-24 e7e6f4a3"
     }
   ],
   "description": "Until 2019, a metal cylinder near Paris defined the kilogram. It drifted about 50 micrograms from its copies, so scientists replaced it with a constant of nature.",
@@ -104,7 +110,7 @@
     "measurement",
     "physics"
   ],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Kilogramın kendisi zayıfladı",
     "description": "2019'a kadar kilogramı Paris yakınındaki metal bir silindir tanımlıyordu. Kopyalarından yaklaşık 50 mikrogram farklı çıkınca yerini bir doğa sabiti aldı.",

@@ -1,10 +1,6 @@
 {
   "about": "Topic bank. 'writer' and the weekly batch take the next idea for the day's theme. Move an idea out when its video is in queue/ or done/.",
   "topics": [
-    {"id": "moon-leaving", "theme": "space", "idea": "The Moon moves a little farther from Earth every year, and lasers bounced off Apollo mirrors measure it", "sources": ["https://www.nasa.gov/missions/laser-beams-reflected-between-earth-and-moon-boost-science/", "https://www.nasa.gov/solar-system/the-apollo-experiment-that-keeps-on-giving/"]},
-    {"id": "rainbow-circle", "theme": "physics", "idea": "Every rainbow is a full circle, and no two people see the same one", "sources": ["https://www.weather.gov/fgz/Rainbow", "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-causes-rainbow"]},
-    {"id": "pando-one-tree", "theme": "biology", "idea": "A whole forest in Utah is a single tree with one root system", "sources": ["https://qanr.usu.edu/western-aspen-alliance/pando/index.php", "https://www.usu.edu/today/story/usu-scientists-study-worlds-largest-organism-and-why-its-in-peril"]},
-    {"id": "honey-forever", "theme": "chemistry", "idea": "Sealed honey can last for thousands of years, and chemistry explains why", "sources": ["https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/"]}
   ],
   "dropped": [
     {"id": "humanity-sugar-cube", "why": "The 'atoms are empty space' picture it rests on is a popular oversimplification, so it would draw fair corrections in the comments"}

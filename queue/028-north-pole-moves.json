@@ -66,37 +66,43 @@
       "text": "It was located in northern Canada in 1831",
       "url": "https://www.ncei.noaa.gov/products/wandering-geomagnetic-poles",
       "publisher": "NOAA NCEI",
-      "quote": "In 1831, James Clark Ross located the north dip pole position in northern Canada"
+      "quote": "In 1831, James Clark Ross located the north dip pole position in northern Canada",
+      "checked": "2026-12-24 447a38fe"
     },
     {
       "text": "It went from 0-15 km a year to 50-60 km a year",
       "url": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm/Magnetic_north_and_the_elongating_blob",
       "publisher": "ESA",
-      "quote": "0–15 km a year to its present speed of 50–60 km a year"
+      "quote": "0–15 km a year to its present speed of 50–60 km a year",
+      "checked": "2026-12-24 5eaba9e3"
     },
     {
       "text": "The field comes from liquid iron in the outer core",
       "url": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm/Magnetic_north_and_the_elongating_blob",
       "publisher": "ESA",
-      "quote": "an ocean of superheated, swirling liquid iron that makes up the outer core"
+      "quote": "an ocean of superheated, swirling liquid iron that makes up the outer core",
+      "checked": "2026-12-24 91f31c31"
     },
     {
       "text": "The pole is moving toward Siberia",
       "url": "https://www.esa.int/Applications/Observing_the_Earth/FutureEO/Swarm/Magnetic_north_and_the_elongating_blob",
       "publisher": "ESA",
-      "quote": "making a dash towards Siberia"
+      "quote": "making a dash towards Siberia",
+      "checked": "2026-12-24 99e5bd28"
     },
     {
       "text": "The model phones use is updated at least every five years",
       "url": "https://www.ncei.noaa.gov/news/world-magnetic-model-2025-released",
       "publisher": "NOAA NCEI",
-      "quote": "the WMM is updated at least every five years"
+      "quote": "the WMM is updated at least every five years",
+      "checked": "2026-12-24 3afe5b63"
     },
     {
       "text": "Phones rely on it",
       "url": "https://www.ncei.noaa.gov/news/world-magnetic-model-2025-released",
       "publisher": "NOAA NCEI",
-      "quote": "consumer electronics companies also rely on the WMM"
+      "quote": "consumer electronics companies also rely on the WMM",
+      "checked": "2026-12-24 672fe866"
     }
   ],
   "description": "The magnetic north pole has moved from northern Canada toward Siberia, at times faster than 50 km a year. Phone compasses need a new map of the field at least every five years.",
@@ -105,7 +111,7 @@
     "magnetic north",
     "earth"
   ],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Kuzey yer değiştirdi",
     "description": "Manyetik kuzey kutbu Kanada'nın kuzeyinden Sibirya'ya doğru kaydı, bir ara yılda 50 km'den hızlı gitti. Telefon pusulaları bu yüzden en az beş yılda bir yeni harita alıyor.",

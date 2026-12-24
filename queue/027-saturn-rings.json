@@ -66,37 +66,43 @@
       "text": "The rings are mostly water ice, from dust to boulders",
       "url": "https://www.nasa.gov/news-release/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/",
       "publisher": "NASA",
-      "quote": "rings are mostly chunks of water ice ranging in size from microscopic dust grains to boulders"
+      "quote": "rings are mostly chunks of water ice ranging in size from microscopic dust grains to boulders",
+      "checked": "2026-12-24 3301dbf8"
     },
     {
       "text": "Ring rain could fill an Olympic pool in half an hour",
       "url": "https://www.nasa.gov/news-release/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/",
       "publisher": "NASA",
-      "quote": "could fill an Olympic-sized swimming pool from Saturn's rings in half an hour"
+      "quote": "could fill an Olympic-sized swimming pool from Saturn's rings in half an hour",
+      "checked": "2026-12-24 5f3bf00f"
     },
     {
       "text": "Gone in 300 million years",
       "url": "https://www.nasa.gov/news-release/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/",
       "publisher": "NASA",
-      "quote": "the entire ring system will be gone in 300 million years"
+      "quote": "the entire ring system will be gone in 300 million years",
+      "checked": "2026-12-24 00b24213"
     },
     {
       "text": "Maybe less than 100 million years",
       "url": "https://www.nasa.gov/news-release/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/",
       "publisher": "NASA",
-      "quote": "the rings have less than 100 million years to live"
+      "quote": "the rings have less than 100 million years to live",
+      "checked": "2026-12-24 b9cd6fba"
     },
     {
       "text": "The rings are likely younger than 100 million years",
       "url": "https://www.nasa.gov/news-release/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/",
       "publisher": "NASA",
-      "quote": "unlikely to be older than 100 million years"
+      "quote": "unlikely to be older than 100 million years",
+      "checked": "2026-12-24 3bbc9293"
     },
     {
       "text": "The first dinosaurs lived around 240 million years ago",
       "url": "https://www.nhm.ac.uk/discover/the-triassic-period-the-rise-of-the-dinosaurs.html",
       "publisher": "Natural History Museum, London",
-      "quote": "around 240 million years ago that the first dinosaurs appear"
+      "quote": "around 240 million years ago that the first dinosaurs appear",
+      "checked": "2026-12-24 aa22d70c"
     }
   ],
   "description": "Saturn's rings fall onto the planet as ring rain, enough to fill an Olympic pool every half hour. They may be gone in 300 million years or less.",
@@ -105,7 +111,7 @@
     "rings",
     "nasa"
   ],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Satürn halkalarını kaybediyor",
     "description": "Satürn'ün halkaları buz yağmuru olarak gezegene düşüyor: yarım saatte bir olimpik havuz. 300 milyon yıl içinde, belki daha erken yok olabilirler.",

@@ -66,31 +66,36 @@
       "text": "Frozen water forms six-sided crystals",
       "url": "https://www.nesdis.noaa.gov/about/k-12-education/ice-snow/how-do-snowflakes-form",
       "publisher": "NOAA NESDIS",
-      "quote": "The crystal structure of frozen ice is a six-sided shape"
+      "quote": "The crystal structure of frozen ice is a six-sided shape",
+      "checked": "2026-12-24 e904eee4"
     },
     {
       "text": "Molecules crystallize into a six-ring",
       "url": "https://www.smithsonianmag.com/smart-news/snowflakes-may-have-different-designs-but-they-always-have-six-sides-172052136/",
       "publisher": "Smithsonian Magazine",
-      "quote": "crystallize into a six-ring or hexagonal structure"
+      "quote": "crystallize into a six-ring or hexagonal structure",
+      "checked": "2026-12-24 6c023c5e"
     },
     {
       "text": "Temperature and moisture change its growth",
       "url": "https://www.nesdis.noaa.gov/about/k-12-education/ice-snow/how-do-snowflakes-form",
       "publisher": "NOAA NESDIS",
-      "quote": "changes in temperature and the amount of water in the air"
+      "quote": "changes in temperature and the amount of water in the air",
+      "checked": "2026-12-24 1cf34507"
     },
     {
       "text": "Each line looks like the other five",
       "url": "https://www.nesdis.noaa.gov/about/k-12-education/ice-snow/how-do-snowflakes-form",
       "publisher": "NOAA NESDIS",
-      "quote": "repeated on the five other lines"
+      "quote": "repeated on the five other lines",
+      "checked": "2026-12-24 8ac10b7b"
     },
     {
       "text": "No two are truly identical",
       "url": "https://www.nesdis.noaa.gov/about/k-12-education/ice-snow/how-do-snowflakes-form",
       "publisher": "NOAA NESDIS",
-      "quote": "you will never find two truly identical flakes"
+      "quote": "you will never find two truly identical flakes",
+      "checked": "2026-12-24 98dbb3da"
     }
   ],
   "description": "Water molecules freeze into six-sided rings, so snowflakes grow with six sides. Each one takes its own path through the air, so no two truly match.",
@@ -99,7 +104,7 @@
     "winter",
     "ice"
   ],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Kar tanesi neden hep altı köşeli?",
     "description": "Su molekülleri donarken altıgen halkalar kurar, bu yüzden kar tanesi altı kollu büyür. Her biri havada kendi yolunu izlediği için ikisi asla tam aynı olmaz.",
