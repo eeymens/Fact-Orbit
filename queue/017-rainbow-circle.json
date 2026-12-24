@@ -111,7 +111,7 @@
     "light",
     "weather"
   ],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Gökkuşağının sadece yarısını gördün",
     "description": "Gökkuşağı aslında tam bir çemberdir. Yerden bakınca alt kısmını ufuk gizler. Uçaktan bakınca bazen tamamı görünür.",
