@@ -1,0 +1,530 @@
+"""The prop shop: things more than one episode needs. Everything stands on z = 0 unless said otherwise."""
+import json
+import math
+import random
+
+from . import kit3d as K
+from .kit3d import *            # noqa: F403
+
+
+# ---------- paper, signs, numbers ----------
+def typed(lines, parent, at=(0, 0, 0), size=.34, gap=.52, t=.35, every=.72, c="#16202c", flat=True, font="SpaceMono-Bold", per=.055):
+    """Types lines letter by letter, left-aligned from `at`."""
+    ink, rot = plain(c, .85), (0, 0, 0) if flat else (90, 0, 0)
+    for i, s in enumerate(lines):
+        t0 = t + i * every
+        p = (at[0], at[1] - i * gap, at[2]) if flat else (at[0], at[1], at[2] - i * gap)
+        for j in range(1, len(s) + 1):
+            if s[j - 1] == " ":
+                continue
+            o = text(s[:j], size, ink, p, rot, .0006, font, parent, align="LEFT")
+            end = next((q for q in range(j + 1, len(s) + 1) if s[q - 1] != " "), None)
+            show(o, t0 + (j - 1) * per, None if end is None else t0 + (end - 1) * per)
+
+
+def card(title, lines, at, rot=(0, 0, 0), w=3.7, h=2.75, c="#a8261c", paper_c="#f4ecd8", **k):
+    """An index card lying flat, with a heading and typed ideas."""
+    g = group(at, rot)
+    box(w, h, .014, paper(paper_c), parent=g, bevel=0)
+    for i in range(7):
+        box(w - .2, .008, .0006, plain("#9db4c0", .9), (0, h * .5 - .65 - i * .3, .015), parent=g, bevel=0)
+    text(title, .37, plain(c, .8), (0, h * .5 - .36, .015), depth=.0006, font="DMSerifDisplay-Regular", parent=g, spacing=1.05)
+    typed(lines, g, (-w / 2 + .35, h * .5 - .86, .015), **k)
+    return g
+
+
+def board(s, at, rot=(0, 0, 0), w=1.9, h=.6, size=.36, dark="#8a5c34", light="#d2a26c", ink="#3a1a10", posts=True, high=1.0, parent=None,
+          font="LilitaOne-Regular"):
+    """A wooden sign, one line of paint per entry in s."""
+    g, m = group(at, rot, parent), wood(dark, light, .7)
+    s = [s] if isinstance(s, str) else s
+    if posts:
+        for x in (-w * .32, w * .32) if w > 1.6 else (0,):
+            box(.09, .09, high + h * .7, m, (x, .07, 0), parent=g, bevel=.01)
+    box(w, .08, h, m, (0, 0, high), parent=g, bevel=.018)
+    for i, q in enumerate(s):
+        text(q, size, plain(ink, .8), (0, -.05, high + h - h * (i + .5) / len(s)), (90, 0, 0), .003, font, g)
+    return g
+
+
+def counter(at, keys, digits=3, s=1.0, rot=(0, 0, 0), c="#efe6cf", ink="#17130f", case=None, parent=None):
+    """A mechanical counter with turning number wheels. keys: [(seconds, value)]."""
+    g = group(at, rot, parent)
+    g.scale = (s, s, s)
+    m, k, w = case or paint("#26323a", .4), plain(ink, .7), .56
+    W = digits * w
+    for x in (-W / 2 - .12, W / 2 + .12):
+        box(.24, .9, 1.16, m, (x, 0, 0), parent=g, bevel=.05)
+    for z in (0, .93):
+        box(W + .1, .9, .23, m, (0, 0, z), parent=g, bevel=.04)
+    drum = plain(c, .55)
+    for d in range(digits):
+        h = group((-W / 2 + w * (d + .5), .12, .58), parent=g)
+        cyl(.42, w - .03, drum, (-(w - .03) / 2, 0, 0), (0, 90, 0), h, bevel=.01, n=60)
+        for n in range(10):
+            a = n * 36
+            q = group((0, 0, 0), (a, 0, 0), h)
+            text(str(n), .4, k, (0, -.425, 0), (90, 0, 0), .003, "Anton-Regular", q)
+        p = 10 ** (digits - 1 - d)
+        for t, v in keys:
+            low = v % p / p if p > 1 else 0
+            turn = v // p + (max(0, low - .9) * 10 if p > 1 else v % 1)
+            key(h, "rot", t, (-36 * turn, 0, 0), "SINE", "EASE_IN_OUT")
+    return g
+
+
+# ---------- planets ----------
+def globe_mat(sea="#1f5f8f", land="#7c9a4e", land2="#c3a468", snow=False):
+    m = K.Mat("globe", sea, .32)
+    im = m.node("ShaderNodeTexImage")
+    im.image = bpy.data.images.load(str(K.ASSETS / "land.png"), check_existing=True)
+    im.image.colorspace_settings.name = "Non-Color"
+    im.extension = "REPEAT"
+    c = m.node("ShaderNodeTexCoord")
+    m.link(c.outputs["UV"], im.inputs[0])
+    mask = m.ramp(im.outputs[0], (.45, 0.0), (.55, 1.0))
+    ground = m.ramp(m.noise(2.6, 4), (.35, land), (.7, land2))
+    mix = m.node("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    m.link(mask, mix.inputs["Factor"])
+    mix.inputs[6].default_value = (*rgb(sea), 1)
+    m.link(ground, mix.inputs[7])
+    out = mix.outputs[2]
+    if snow:                                                    # white caps by height
+        x = m.node("ShaderNodeSeparateXYZ")
+        m.link(m.coords(), x.inputs[0])
+        cap = m.node("ShaderNodeMath")
+        cap.operation = "ABSOLUTE"
+        m.link(x.outputs["Z"], cap.inputs[0])
+        m2 = m.node("ShaderNodeMix")
+        m2.data_type = "RGBA"
+        m.link(m.ramp(cap.outputs[0], (.88, 0.0), (.93, 1.0)), m2.inputs["Factor"])
+        m.link(out, m2.inputs[6])
+        m2.inputs[7].default_value = (.85, .9, .95, 1)
+        out = m2.outputs[2]
+    m.color(out)
+    m.link(m.ramp(mask, (0, .25), (1, .75)), m.b.inputs["Roughness"])
+    return m.bump(mask, .6, .03).m
+
+
+def globe(r, at=(0, 0, 0), parent=None, lon=0.0, **k):
+    """Real coastlines. `at` is the centre, lon the longitude that faces the camera (-y)."""
+    return ball(r, globe_mat(**k), at, parent=parent, rot=(0, 0, 90 - lon - 180))
+
+
+def saturn_model(R=1.0, parent=None, rings=True, at=(0, 0, 0)):
+    """Centred on `at`. Returns (group, ring objects)."""
+    g = group(at, parent=parent)
+    m = K.Mat("saturn", "#d8b77a", .55)
+    n = m.noise(1.1 / R, 4, .5, (.04, .04, 3.2), .3)
+    m.color(m.ramp(n, (.28, "#8f6238"), (.42, "#cfa668"), (.55, "#e8cf98"), (.72, "#b98a52")))
+    ball(R, m.m, scale=(1, 1, .92), parent=g)
+    rs = []
+    if rings:
+        r = K.Mat("ring", "#cdb68c", .7)
+        x = r.node("ShaderNodeVectorMath")
+        x.operation = "LENGTH"
+        r.link(r.coords((1 / R, 1 / R, 0)), x.inputs[0])
+        w = r.node("ShaderNodeTexNoise")
+        w.noise_dimensions = "1D"
+        w.inputs["Scale"].default_value = 11
+        r.link(x.outputs["Value"], w.inputs["W"])
+        r.color(r.ramp(w.outputs[0], (.32, "#7a6444"), (.5, "#c9ae80"), (.68, "#f0e0b8")))
+        for a, b in ((1.24, 1.5), (1.53, 1.95), (2.03, 2.27)):
+            rs.append(lathe([(a * R, 0), (b * R, 0)], r.m, parent=g, thick=.012 * R, n=160))
+    return g, rs
+
+
+# ---------- nature ----------
+def ground(c1, c2, r=9, z=0.0, bump=.6, scale=1.1, at=(0, 0)):
+    m = K.Mat("ground", c1, .95)
+    n = m.noise(scale, 4, .62)
+    m.color(m.ramp(n, (.3, c1), (.7, c2))).bump(m.noise(scale * 3.4, 4, .72), bump, .09)
+    return cyl(r, .5, m.m, (at[0], at[1], z - .5), bevel=.12)
+
+
+def snow_mat(c="#e9f0f8"):
+    m = K.Mat("snow", c, .7)
+    m.set("Subsurface Weight", .25)
+    m.b.inputs["Subsurface Radius"].default_value = (.08, .12, .18)
+    return m.bump(m.noise(2.2, 4, .6), .35, .08).m
+
+
+def flurry(n, seed, d, size=.02, area=(5, 4, 7), fall=.7, center=(0, 0, 3), mat=None):
+    """Snow, dust or sea snow, drifting down past the camera."""
+    r, m = random.Random(seed), mat or light_mat("#ffffff", .8)
+    a = ball(size, m, (0, 0, -50))
+    for i in range(n):
+        x, y, z = (center[j] + (r.random() - .5) * 2 * area[j] / (1 if j < 2 else 2) for j in range(3))
+        q = copy(a, (x, y, z), scale=.5 + r.random())
+        dr = r.uniform(-.3, .3)
+        move(q, "at", (0, (x, y, z)), (d, (x + dr * d, y, z - fall * d * (.6 + .8 * r.random()))), ease="LINEAR")
+
+
+def pine(h, m_needle, trunk=None, at=(0, 0, 0), seed=0, snow=None):
+    r, objs = random.Random(seed), []
+    objs.append(cyl(h * .035, h * .3, trunk or wood("#24140b", "#5a3b22"), at, bevel=0, n=10))
+    for i in range(5):
+        f = i / 5
+        rr, z = h * .24 * (1 - f * .82), h * (.16 + f * .66)
+        for m, dz, k in ((m_needle, 0, 1),) + (((snow, h * .035, .82),) if snow else ()):
+            o = cyl(rr * k, h * .26, m, (at[0], at[1], at[2] + z + dz), bevel=0, n=9, r2=h * .012)
+            o.rotation_euler[2] = r.random() * 6
+            for v in o.data.vertices:
+                v.co.x *= 1 + r.uniform(-.13, .13)
+                v.co.y *= 1 + r.uniform(-.13, .13)
+            objs.append(o)
+    bpy.context.view_layer.update()
+    return join(objs)
+
+
+def germ(c="#7fb241", s=.5, face=True, at=(0, 0, 0), parent=None):
+    """A clay germ. Returns (group, body)."""
+    g = group(at, parent=parent)
+    r = random.Random(5)
+    parts = [(0, 0, 0, s)]
+    for i in range(14):
+        a, b = r.random() * math.tau, math.asin(r.uniform(-.9, .9))
+        for q, k in ((1.0, .2), (1.28, .13), (1.42, .15)):
+            parts.append((s * q * math.cos(a) * math.cos(b), s * q * math.sin(a) * math.cos(b), s * q * math.sin(b), s * k))
+    b = blob(parts, clay(c, .4), s * .09, parent=g)
+    if face:
+        w, k = plain("#f7f4ea", .2), plain("#0c0c0c", .1)
+        for x in (-1, 1):
+            ball(s * .24, w, (x * s * .34, -s * .86, s * .2), parent=g)
+            ball(s * .12, k, (x * s * .3, -s * 1.05, s * .2), parent=g)
+    return g, b
+
+
+# ---------- animals ----------
+def swim(o, d, deg=16, period=2.6, axis="Z"):
+    """Bends the body from side to side."""
+    m = o.modifiers.new("swim", "SIMPLE_DEFORM")
+    m.deform_method, m.deform_axis = "BEND", axis
+    n = int(d / period * 2) + 3
+    for i in range(n):
+        m.angle = math.radians(deg if i % 2 else -deg)
+        m.keyframe_insert("angle", frame=i * period / 2 * FPS)
+    return m
+
+
+def shark(L=5.0, at=(0, 0, 0), rot=(0, 0, 0), d=5, parent=None, res=.05, deg=16, period=2.6):
+    """A Greenland shark swimming towards +x: thick, round-nosed, small fins, dark eyes."""
+    g = group(at, rot, parent)
+    s = L / 5
+    m = K.Mat("shark", "#5b6166", .55)
+    n = m.noise(1.7 / s, 4, .65)
+    m.color(m.ramp(n, (.3, "#3d4347"), (.55, "#646b6e"), (.8, "#8b8f8c"))).bump(m.noise(14 / s, 4, .7), .25, .02)
+    p = [(1.9, 0, -.02, .36, 1.2, 1, .85), (1.45, 0, 0, .47, 1.3, 1, .95), (.8, 0, .02, .58, 1.4, 1, 1), (0, 0, .02, .6, 1.5, 1, 1.02),
+         (-.8, 0, .02, .48, 1.5, .95, 1), (-1.45, 0, .03, .32, 1.5, .85, 1), (-2.0, 0, .05, .2, 1.7, .7, 1), (2.2, 0, .02, .24, 1.1, 1, .8)]
+    parts = [blob([(x * s, y * s, z * s, r * s, *q) for x, y, z, r, *q in p], m.m, res * s)]
+
+    def fin(pts, at_, rot_, th=.09):
+        parts.append(slab([(x * s, y * s) for x, y in pts], th * s, m.m, [q * s for q in at_], rot_, bevel=th * .42 * s))
+    fin([(.32, 0), (.1, .34), (-.2, .46), (-.3, .4), (-.22, 0)], (-.15, 0, .52), (90, 0, 0))                 # back
+    fin([(.2, 0), (.02, .22), (-.2, .28), (-.16, 0)], (-1.45, 0, .25), (90, 0, 0), .07)
+    fin([(.35, -.12), (.1, .28), (-.42, .98), (-.6, 1.02), (-.42, .35), (-.32, .05), (-.4, -.35), (-.56, -.62), (-.34, -.6), (.02, -.24)],
+        (-2.38, 0, .04), (90, 0, 0), .09)                                                                    # tail
+    for y in (-1, 1):
+        q = [(.26, 0), (.12, .42), (-.22, .86), (-.42, .84), (-.3, 0)]
+        fin(q if y > 0 else [(a_, -b_) for a_, b_ in q], (.72, y * .4, -.3), (y * -24, 0, 0), .1)
+        fin([(a_ * .6, y * b_ * .5) for a_, b_ in q], (-1.1, y * .2, -.28), (y * -30, 0, 0), .07)
+    dark = plain("#1b1d1f", .5)
+    for y in (-1, 1):
+        parts.append(ball(.07 * s, plain("#0d1210", .06), (1.98 * s, y * .335 * s, .1 * s)))
+        for i in range(5):                                             # gill slits
+            parts.append(tube([((1.12 - i * .1) * s, y * (.475 + i * .008) * s, .16 * s), ((1.09 - i * .1) * s, y * (.51 + i * .008) * s, 0),
+                               ((1.12 - i * .1) * s, y * (.465 + i * .008) * s, -.18 * s)], .013 * s, dark))
+    parts.append(tube([(2.05 * s, -.29 * s, -.17 * s), (2.27 * s, -.12 * s, -.19 * s), (2.3 * s, 0, -.19 * s), (2.27 * s, .12 * s, -.19 * s),
+                       (2.05 * s, .29 * s, -.17 * s)], .013 * s, dark))
+    bpy.context.view_layer.update()
+    body = join(parts)
+    body.parent = g
+    if deg:
+        swim(body, d, deg, period)
+    return g
+
+
+def frog(s=1.0, at=(0, 0, 0), rot=(0, 0, 0), parent=None, c1="#6b4a2a", c2="#b58a55", eyes=True, frost=0.0, legs=True):
+    """A wood frog sitting, looking towards -y. Brown, with the dark mask behind the eyes."""
+    g = group(at, rot, parent)
+    g.scale = (s, s, s)
+    m = K.Mat("frog", c1, .42)
+    n = m.noise(2.4, 4, .6)
+    col = m.ramp(n, (.35, c1), (.7, c2))
+    m.color(col).bump(m.noise(16, 3, .6), .3, .02)
+    if frost:
+        mix = m.node("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        m.link(m.ramp(m.noise(3.2, 4, .75), (.62 - frost * .45, 0.0), (.78 - frost * .35, 1.0)), mix.inputs["Factor"])
+        m.link(col, mix.inputs[6])
+        mix.inputs[7].default_value = (.72, .82, .92, 1)
+        m.color(mix.outputs[2])
+    p = [(0, .25, .42, .5, 1, 1.2, .8), (0, -.3, .58, .42, 1.1, 1, .75), (0, -.62, .56, .26, 1.35, 1, .7), (0, .62, .32, .34, 1, 1, .8)]
+    for x in (-1, 1):
+        p += [(x * .27, -.45, .84, .15)]
+        if legs:
+            p += [(x * .56, .45, .3, .27, .75, 1.35, .8), (x * .72, .1, .14, .15, .9, 1.4, .8), (x * .74, .3, .06, .12, 1, 2, .5),
+                  (x * .8, -.12, .04, .09, 1.2, 1.7, .5), (x * .42, -.45, .28, .13, .8, .9, 1.6), (x * .5, -.6, .06, .1, 1.1, 1.4, .5)]
+            for q in (-1, 0, 1):
+                p += [(x * .5 + q * .09, -.75, .03, .045, .8, 2, .6), (x * .82 + q * .1, -.32, .03, .045, .8, 2.2, .6)]
+    blob(p, m.m, .045, parent=g)
+    if eyes:
+        for x in (-1, 1):
+            ball(.115, plain("#c9962e", .1), (x * .33, -.5, .87), parent=g)
+            ball(.075, plain("#050505", .05), (x * .375, -.555, .88), (.7, .8, .8), parent=g)
+        for x in (-1, 1):
+            ball(.12, plain("#24170e", .5), (x * .43, -.33, .68), (.25, 1.5, .55), parent=g, rot=(0, 0, x * -14))
+    return g
+
+
+def bee(s=1.0, at=(0, 0, 0), rot=(0, 0, 0), parent=None, flap=5.0):
+    """A felt bee facing -x, wings beating."""
+    g = group(at, rot, parent)
+    g.scale = (s, s, s)
+    m = K.Mat("bee", "#e8a817", .85)
+    x = m.node("ShaderNodeSeparateXYZ")
+    m.link(m.coords((1, 1, 1)), x.inputs[0])
+    w = m.node("ShaderNodeMath")
+    w.operation, w.inputs[1].default_value = "SINE", 0
+    k = m.node("ShaderNodeMath")
+    k.operation, k.inputs[1].default_value = "MULTIPLY", 13
+    m.link(x.outputs["X"], k.inputs[0])
+    m.link(k.outputs[0], w.inputs[0])
+    m.color(m.ramp(w.outputs[0], (.45, "#e8a817"), (.55, "#1d140b"))).bump(m.noise(26, 3, .7), .6, .03)
+    blob([(.45, 0, 0, .42, 1.35, 1, 1), (.95, 0, -.05, .22, 1.3, 1, 1)], m.m, .05, parent=g)
+    f = clay("#c98f1c", .9)
+    ball(.32, f, (-.12, 0, .05), parent=g, lump=.15)
+    ball(.24, clay("#2b1d10", .7), (-.48, 0, .02), parent=g)
+    for y in (-1, 1):
+        ball(.11, plain("#0a0a0a", .08), (-.56, y * .16, .08), (.7, .7, 1.1), g)
+        tube([(-.6, y * .08, .18), (-.75, y * .14, .36), (-.92, y * .16, .38)], .017, plain("#17100a"), parent=g)
+        for i in range(3):
+            tube([(-.2 + i * .2, y * .2, -.2), (-.25 + i * .22, y * .36, -.36), (-.28 + i * .26, y * .3, -.58)], .02, plain("#17100a"), parent=g)
+        h = group((-.05, y * .1, .3), parent=g)
+        gl = glass((.86, .92, .95), .8)
+        o = ball(.5, gl, (.18, y * .5, .06), (.55, 1, .02), h, rot=(0, 0, y * -20))
+        o.visible_shadow = False
+        n = int(flap * 12)
+        for i in range(n):
+            key(h, "rot", i / 12, (y * (35 if i % 2 else -12), 0, 0), "LINEAR")
+    return g
+
+
+FUR = [(0, 0, .95, 1, 1.35, .9, .85), (.75, 0, 1.0, .8, 1, .95, .95), (-.85, 0, .95, .85, 1, 1, .95), (1.55, 0, 1.12, .62, 1, 1, .9),
+       (1.95, 0, .98, .36, 1, 1.05, .8)] + [
+    q for y in (-1, 1) for q in ((.85, y * .42, .35, .3, 1, 1, 1.3), (-.95, y * .45, .35, .33, 1, 1, 1.3), (1.0, y * .44, .08, .26, 1.3, 1, .6),
+                                 (-.8, y * .47, .08, .27, 1.3, 1, .6), (1.35, y * .33, 1.62, .2, .7, .8, 1.2))]
+
+
+def wombat(s=1.0, at=(0, 0, 0), rot=(0, 0, 0), parent=None):
+    """A clay wombat facing +x."""
+    g = group(at, rot, parent)
+    g.scale = (s, s, s)
+    f = K.Mat("fur", "#6b4b36", .8)
+    f.color(f.ramp(f.noise(3, 4), (.3, "#4f3626"), (.7, "#8a6549"))).set("Subsurface Weight", .12)
+    f.bump(f.noise(9, 4, .6, (1, 3.5, 3.5)), .55, .06)
+    nose = plain("#1c1412", .32)
+    blob(FUR, f.m, .05, parent=g)
+    ball(.16, nose, (2.27, 0, 1.08), (.6, 1.15, .8), g)
+    for y in (-1, 1):
+        ball(.09, plain("#050505", .05), (1.9, y * .37, 1.3), parent=g)
+        ball(.018, light_mat("#ffffff", 3), (1.96, y * .43, 1.345), parent=g)
+        for i in range(3):
+            ball(.035, nose, (1.36, y * (.36 + .08 * i), .05), (1.6, .7, .7), g)
+    return g
+
+
+def poop_mat():
+    m = K.Mat("poop", "#5a3a22", .75)
+    return m.bump(m.noise(7, 4, .7), .7, .05).m
+
+
+# ---------- machines and tools ----------
+def voyager(s=1.0, at=(0, 0, 0), rot=(0, 0, 0), parent=None):
+    """The probe. Its dish looks along +z."""
+    g = group(at, rot, parent)
+    g.scale = (s, s, s)
+    white, dark, gold, st = plain("#e9e6df", .45), plain("#1b1d21", .5), brass("#d9a23c", .22), steel("#aeb4ba", .3)
+    lathe([(.0001, .0), (.35, .02), (.7, .1), (1.0, .22), (1.25, .37)], white, parent=g, thick=.035)
+    torus(1.25, .025, white, (0, 0, .37), parent=g)
+    for i in range(3):
+        a = i / 3 * math.tau
+        tube([(.75 * math.cos(a), .75 * math.sin(a), .12), (0, 0, .95)], .016, dark, parent=g, smooth=False)
+    cyl(.2, .1, white, (0, 0, .9), parent=g)
+    cyl(.09, .3, dark, (0, 0, .02), parent=g)
+    cyl(.55, .34, gold, (0, 0, -.42), parent=g, bevel=.02, n=10)
+    cyl(.58, .04, dark, (0, 0, -.1), parent=g, n=10)
+    cyl(.16, .02, brass("#ffca5c", .12), (0, -.545, -.25), (90, 0, 0), g)           # the golden record
+    for x, y, L in ((1, .25, 2.1), (-1, .2, 1.7)):
+        for k in (-.05, .05):
+            tube([(x * .4, y + k, -.25), (x * L, y + k, -.3)], .014, st, parent=g, smooth=False)
+        for j in range(9):
+            q = .4 + (L - .4) * j / 8
+            tube([(x * q, y - .05, -.27), (x * min(L, q + .18), y + .05, -.28)], .009, st, parent=g, smooth=False)
+    for i in range(3):
+        cyl(.13, .3, dark, (1.4 + i * .33, .25, -.3), (0, 90, 0), g, n=12)
+    box(.34, .3, .3, white, (-1.75, .2, -.5), parent=g)
+    cyl(.08, .22, dark, (-1.75, .05, -.35), (90, 0, 0), g)
+    tube([(0, .4, -.3), (.35, 3.1, -.5)], .02, st, parent=g, smooth=False)
+    for y in (-1, 1):
+        tube([(-.3, -.4, -.4), (-.9 * y - .2, -1.7, -1.0)], .012, st, parent=g, smooth=False)
+    return g
+
+
+def rocket(h=3.2, at=(0, 0, 0), parent=None, word="", c="#ece8de", trim="#b9382c"):
+    g = group(at, parent=parent)
+    r, w, t = h * .09, plain(c, .4), paint(trim, .35)
+    lathe([(.0001, h), (r * .45, h * .93), (r * .8, h * .85), (r, h * .77), (r, h * .06), (r * .8, h * .04), (r * .8, h * .03)], w, parent=g, n=64)
+    for z in (.3, .62):
+        cyl(r * 1.02, h * .03, t, (0, 0, h * z), parent=g, bevel=0)
+    for x in (-1, 1):
+        lathe([(.0001, h * .62), (r * .4, h * .57), (r * .62, h * .5), (r * .62, h * .05), (r * .5, h * .03)], w, (x * r * 1.6, 0, 0), g, n=48)
+        cyl(r * .65, h * .03, t, (x * r * 1.6, 0, h * .45), parent=g, bevel=0)
+    for i, ch in enumerate(word):
+        text(ch, r * 1.1, plain("#20242a", .7), (0, -r * 1.01, h * (.73 - i * .055)), (90, 0, 0), .003, "Anton-Regular", g)
+    return g
+
+
+def smoke(at, t, d, n=34, seed=1, spread=2.4, s=.5, c="#d9d3cb"):
+    """Cotton-wool smoke rolling outwards from `at`, from second t on."""
+    r, m = random.Random(seed), clay(c, .95)
+    a = ball(1, m, (0, 0, -60), lump=.35, seed=seed)
+    for i in range(n):
+        an, q = r.random() * math.tau, .2 + r.random()
+        x, y = spread * q * math.cos(an), .7 * spread * q * math.sin(an)
+        t0, k = t + r.random() * .9, s * (.55 + .8 * r.random())
+        o = copy(a, at, (r.random() * 360, r.random() * 360, 0))
+        move(o, "scale", (0, (.001,) * 3), (t0, (.001,) * 3), (t0 + .9, (k,) * 3), (d + .5, (k * 1.25,) * 3), ease="SINE", way="EASE_OUT")
+        move(o, "at", (0, at), (t0, at), (t0 + 1.2, (at[0] + x, at[1] + y, at[2] + k * (.3 + r.random()))),
+             (d + 1, (at[0] + x * 1.3, at[1] + y * 1.3, at[2] + k * (.6 + 1.2 * r.random()))), ease="SINE", way="EASE_OUT")
+
+
+def clock(r=1.0, at=(0, 0, 0), rot=(0, 0, 0), parent=None, marks=12, words=(), face="#f1ead8", rim=None):
+    """A wall clock facing the camera. Returns (group, long hand, short hand); turn the hands with rot (0, deg, 0)."""
+    g = group(at, rot, parent)
+    k = plain("#17191c", .6)
+    cyl(r, .12, plain(face, .6), (0, 0, 0), (90, 0, 0), g)
+    torus(r, r * .07, rim or paint("#2f6f73", .3), (0, -.1, 0), (90, 0, 0), g)
+    for i in range(marks):
+        a = i / marks * math.tau
+        big = i % (marks // 4) == 0
+        q = group((r * .84 * math.sin(a), -.13, r * .84 * math.cos(a)), (0, math.degrees(a), 0), g)
+        box(r * (.05 if big else .025), .01, r * (.16 if big else .1), k, (0, 0, -r * .06), parent=q, bevel=0)
+    for w, z, s in words:
+        text(w, r * s, k, (0, -.13, r * z), (90, 0, 0), .003, "Anton-Regular", g)
+    hs = []
+    for L, w, y, c in ((.72, .035, -.2, k), (.48, .06, -.17, k)):
+        h = group((0, y, 0), parent=g)
+        box(r * w * 1.6, .02, r * L, c, (0, 0, -r * .08), parent=h, bevel=.004)
+        hs.append(h)
+    cyl(r * .07, .12, paint("#c23b2a", .3), (0, -.12, 0), (90, 0, 0), g)
+    return g, hs[0], hs[1]
+
+
+def antenna(s=1.0, at=(0, 0, 0), rot=(0, 0, 0), parent=None, tilt=35):
+    """A ground station: a white dish on a small building."""
+    g = group(at, rot, parent)
+    g.scale = (s, s, s)
+    w, st = plain("#e8e6e0", .45), steel("#9aa1a8", .4)
+    box(1.1, .9, .5, plain("#c9c2b4", .8), parent=g, bevel=.03)
+    box(.24, .02, .32, plain("#3a4c55", .4), (-.25, -.46, .02), parent=g, bevel=0)
+    cyl(.22, .7, w, (0, 0, .5), parent=g, r2=.15)
+    h = group((0, 0, 1.3), (tilt, 0, 0), g)
+    lathe([(.0001, .0), (.4, .04), (.8, .16), (1.15, .36)], w, parent=h, thick=.04)
+    for i in range(4):
+        a = i / 4 * math.tau + .5
+        tube([(.8 * math.cos(a), .8 * math.sin(a), .16), (0, 0, .95)], .018, st, parent=h, smooth=False)
+    cyl(.12, .12, st, (0, 0, .88), parent=h)
+    return g
+
+
+# ---------- whole places ----------
+def table(c1="#3a1f10", c2="#7a4a28", back=("#1a2830", "#3f5f66"), y=5.5):
+    """A wooden desk with a painted wall behind it, for close, quiet shots."""
+    box(16, 11, .3, wood(c1, c2, .38), (0, 1, -.3), bevel=.03)
+    sky(y, (-1, back[0]), (6, back[1]), (14, back[0]), power=.3)
+    room(.6)
+
+
+def space(d, seed=1, n=420, back=("#03040a", "#0a1024", "#1b1838"), y=22, drift=0.0):
+    """Stars on a dark painted wall. drift moves them sideways, in units a second."""
+    sky(y, (-14, back[0]), (0, back[1]), (9, back[2]), (22, back[0]), power=1)
+    r = random.Random(seed)
+    ms = [light_mat(c, p) for c, p in (("#ffffff", 5), ("#ffd9a8", 4), ("#a9c8ff", 4))]
+    bs = [ball(.03, m, (0, 0, -90)) for m in ms]
+    g = group()
+    for i in range(n):
+        z = r.uniform(-13, 20)
+        copy(r.choice(bs), (r.uniform(-14, 14 + abs(drift) * d), r.uniform(12, 20), z), scale=.4 + 1.6 * r.random() ** 4, parent=g)
+    if drift:
+        move(g, "at", (0, (0, 0, 0)), (d, (drift * d, 0, 0)), ease="LINEAR")
+    world(.06, (.5, .6, 1))
+
+
+def outback(d, n=230, sun=(-5, 3, 4.5), clear_at=2.0):
+    """Red earth, dry grass and an evening sky."""
+    ground("#7d4526", "#c98a55", bump=.7, scale=1.2)
+    r, straw = random.Random(1), plain("#c9a65a", .8)
+    tufts = []
+    for k in range(4):
+        tufts.append(join([tube([(0, 0, 0), (r.uniform(-.06, .06), 0, .25), (r.uniform(-.25, .25), r.uniform(-.2, .2), r.uniform(.4, .8))], .009, straw) for _ in range(4)]))
+        tufts[-1].location.z = -60
+    for i in range(n):
+        a, q = r.random() * math.tau, 2.4 + r.random() ** .6 * 5
+        x, y = q * math.cos(a), q * math.sin(a)
+        if y > -clear_at or abs(x) > 2.6:
+            copy(tufts[i % 4], (x, y, 0), (0, 0, r.random() * 360), .7 + .6 * r.random())
+    sky(14, (-1, "#ffb36b"), (3, "#f58a62"), (8, "#8a6a93"), (15, "#3a4a80"), power=.6)
+    world(.2, (.8, .8, 1))
+    lamp(sun, (0, 0, 1), .8, 900, "#ffb070")
+    lamp((4, -6, 5), (0, 0, 1), 2.5, 420, "#ffe6d0")
+
+
+def water(d, floor=0.0, seed=1, y=16, n=70, power=.5, deep="#04161c", mid="#0b3f49", top="#3d9aa0"):
+    """Cold green water with light coming down through the ice. floor: height of the sea bed."""
+    sky(y, (-3, deep), (3, mid), (10, top), power=power)
+    ground("#1d3230", "#46605a", 15, floor, .8, .8)
+    r, st = random.Random(seed), clay("#2c3f3d", .9)
+    a = ball(.5, st, (0, 0, -20), lump=.5, seed=2)
+    for i in range(26):
+        copy(a, (r.uniform(-8, 8), r.uniform(1.5, 11), floor + .02), (0, 0, r.random() * 360), (.3 + r.random(), .4 + r.random(), .25 + .6 * r.random()))
+    flurry(n, seed, d, .014, (4.5, 4, 6), .1, (0, -1.5, 2.6), light_mat("#a9d6d4", .7))
+    world(.1, (.35, .75, .8))
+    for i, x in enumerate((-4.2, -1.4, 1.5, 4.4)):
+        q = ray((x + 1.5, 7 + i, 5.4), (0, 9 + 3 * i, 0), 2.6 + .5 * (i % 2), 14)
+        move(q, "at", (0, (x + 1.5, 7 + i, 5.4)), (d, (x + 1.9, 7 + i, 5.4)), ease="LINEAR")
+    lamp((-2, 2, 9), (0, 0, 1.5), 2.6, 900, "#9fe8e2")
+    lamp((3.5, -6, 3), (0, 0, 1.5), 2.4, 240, "#bfe6ea")
+
+
+def ray(at, rot, w, h, c="#6fe0dc", power=.9):
+    """A soft shaft of light: bright in the middle, gone at the edges and at the bottom."""
+    m = bpy.data.materials.new("ray")
+    m.use_nodes = True
+    t = m.node_tree
+    t.nodes.clear()
+    o, mx, tr, e, co, x = (t.nodes.new(k) for k in ("ShaderNodeOutputMaterial", "ShaderNodeMixShader", "ShaderNodeBsdfTransparent",
+                                                    "ShaderNodeEmission", "ShaderNodeTexCoord", "ShaderNodeSeparateXYZ"))
+    e.inputs[0].default_value, e.inputs[1].default_value = (*rgb(c), 1), power
+
+    def math_(op, a, b=0.0):
+        q = t.nodes.new("ShaderNodeMath")
+        q.operation = op
+        for i, v in enumerate((a, b)):
+            if isinstance(v, (int, float)):
+                q.inputs[i].default_value = v
+            else:
+                t.links.new(v, q.inputs[i])
+        return q.outputs[0]
+    t.links.new(co.outputs["Generated"], x.inputs[0])
+    across = math_("POWER", math_("SINE", math_("MULTIPLY", x.outputs["X"], math.pi)), 2)
+    alpha = math_("MULTIPLY", math_("MULTIPLY", across, math_("POWER", x.outputs["Z"], 1.6)), .32)
+    t.links.new(alpha, mx.inputs[0])
+    t.links.new(tr.outputs[0], mx.inputs[1])
+    t.links.new(e.outputs[0], mx.inputs[2])
+    t.links.new(mx.outputs[0], o.inputs[0])
+    q = box(w, .002, h, m, at, rot, bevel=0)
+    q.data.transform(Matrix.Translation((0, 0, -h / 2)))
+    q.visible_shadow = False
+    return q

@@ -4,12 +4,18 @@ Everything is a physical object on a miniature set. No floating labels: words ar
 """
 import math
 import random
+from pathlib import Path
 
-import bpy
-from mathutils import Vector
+try:
+    import bpy
+    from mathutils import Matrix, Vector
+except ImportError:                     # the planning step only reads the cuts, on a machine without Blender
+    bpy = Matrix = Vector = None
 
-FPS = 24
-FONTS = None                 # set by shoot.py: folder with the .ttf files
+from .plan import FPS
+
+ASSETS = Path(__file__).resolve().parents[2] / "assets"
+FONTS = ASSETS / "fonts"
 
 
 # ---------- set ----------
@@ -263,14 +269,14 @@ def cyl(r, h, mat, at=(0, 0, 0), rot=(0, 0, 0), parent=None, bevel=.02, n=96, r2
     """Stands on `at`."""
     bpy.ops.mesh.primitive_cone_add(vertices=n, radius1=r, radius2=r if r2 is None else r2, depth=h)
     o = bpy.context.object
-    o.data.transform(__import__("mathutils").Matrix.Translation((0, 0, h / 2)))
+    o.data.transform(Matrix.Translation((0, 0, h / 2)))
     return _done(o, mat, at, rot, parent, bevel=bevel)
 
 
 def box(x, y, z, mat, at=(0, 0, 0), rot=(0, 0, 0), parent=None, bevel=.02):
     bpy.ops.mesh.primitive_cube_add(size=1)
     o = bpy.context.object
-    M = __import__("mathutils").Matrix
+    M = Matrix
     o.data.transform(M.Translation((0, 0, z / 2)) @ M.Diagonal((x, y, z, 1)))
     return _done(o, mat, at, rot, parent, bevel=bevel)
 
@@ -470,3 +476,89 @@ def fall(o, t0, t1, a, b, bounce=.06):
     key(o, "at", t1, b, "QUAD", "EASE_OUT")
     key(o, "at", t1 + .08, b + Vector((0, 0, bounce)), "QUAD", "EASE_IN")
     key(o, "at", t1 + .16, b, "CONSTANT")
+
+
+# ---------- hand-shaped things ----------
+def blob(parts, mat, res=.06, at=(0, 0, 0), rot=(0, 0, 0), parent=None):
+    """Lumps of clay pressed into one body. parts: (x, y, z, radius[, sx, sy, sz])."""
+    mb = bpy.data.metaballs.new("m")
+    mb.resolution = mb.render_resolution = res
+    mb.threshold = .35
+    o = bpy.data.objects.new("m", mb)
+    bpy.context.collection.objects.link(o)
+    for x, y, z, r, *s in parts:
+        e = mb.elements.new(type="ELLIPSOID")
+        e.co, e.radius = (x, y, z), r * 1.45
+        e.size_x, e.size_y, e.size_z = s or (1, 1, 1)
+    bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bpy.data.objects.remove(o)
+    q = bpy.data.objects.new("blob", me)
+    bpy.context.collection.objects.link(q)
+    return _done(q, mat, at, rot, parent)
+
+
+def slab(points, h, mat, at=(0, 0, 0), rot=(0, 0, 0), parent=None, bevel=0.0):
+    """A flat shape cut out of a board: outline (x, y), thickness h."""
+    cu = bpy.data.curves.new("slab", "CURVE")
+    cu.dimensions, cu.fill_mode, cu.extrude, cu.bevel_depth = "2D", "BOTH", h / 2 - bevel, bevel
+    sp = cu.splines.new("POLY")
+    sp.points.add(len(points) - 1)
+    for p, q in zip(sp.points, points):
+        p.co = (*q, 0, 1)
+    sp.use_cyclic_u = True
+    o = bpy.data.objects.new("slab", cu)
+    bpy.context.collection.objects.link(o)
+    return _done(o, mat, at, rot, parent)
+
+
+def copy(o, at, rot=None, scale=1, parent=None):
+    """The same thing again, sharing its shape: a thousand trees cost one."""
+    q = o.copy()
+    bpy.context.collection.objects.link(q)
+    q.location = at
+    if rot is not None:
+        q.rotation_euler = [math.radians(a) for a in rot]
+    q.scale = (scale,) * 3 if isinstance(scale, (int, float)) else scale
+    if parent:
+        q.parent = parent
+    return q
+
+
+def join(objs):
+    """Several solids become one, so they can be copied."""
+    bpy.ops.object.select_all(action="DESELECT")
+    dg = bpy.context.evaluated_depsgraph_get()
+    new = []
+    for o in objs:
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+        me.transform(o.matrix_world)
+        q = bpy.data.objects.new("part", me)
+        bpy.context.collection.objects.link(q)
+        new.append(q)
+    for o in objs:
+        bpy.data.objects.remove(o)
+    for q in new:
+        q.select_set(True)
+    bpy.context.view_layer.objects.active = new[0]
+    bpy.ops.object.join()
+    return bpy.context.object
+
+
+def grow(o, t, d=.45, s=1.0, start=0.0):
+    """Appears by growing out of the ground, once, without a rubbery bounce."""
+    move(o, "scale", (max(0, t - .02), (start,) * 3), (t, (start,) * 3), (t + d, (s,) * 3), ease="CUBIC", way="EASE_OUT")
+
+
+def glow_key(m, *keys):
+    """Dims or lights a light_mat: (seconds, power)."""
+    e = m.node_tree.nodes["lit"].inputs[1]
+    for t, v in keys:
+        e.default_value = v
+        e.keyframe_insert("default_value", frame=t * FPS)
+
+
+def power_key(o, *keys):
+    for t, v in keys:
+        o.data.energy = v
+        o.data.keyframe_insert("energy", frame=t * FPS)

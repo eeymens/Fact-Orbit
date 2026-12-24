@@ -19,7 +19,6 @@ def main():
     import bpy
 
     from . import kit3d, plan
-    kit3d.FONTS = pathlib.Path(__file__).resolve().parents[2] / "assets" / "fonts"
     job = json.loads(pathlib.Path(a.timing).read_text())
     film = importlib.import_module(f"src.studio.{job['film']}")
     start, end, cues = plan.cuts(job)[a.shot]

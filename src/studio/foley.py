@@ -74,6 +74,67 @@ def make(kind, rng):
         return x
     if kind == "type":
         return (_highpass(noise(.03), 1400) * np.exp(-_t(.03) * 190) + np.sin(2 * np.pi * 190 * v * _t(.03)) * np.exp(-_t(.03) * 120)) * .7
+    if kind == "ding":
+        return _bell(990 * v, ((1, 1), (2.76, .35), (5.4, .12)), 1.6, 3.2) * .25
+    if kind == "deep":                                          # water or space all around
+        t = _t(3.2)
+        return (_lowpass(noise(3.2), 120) * 2.4 + .25 * np.sin(2 * np.pi * 46 * t)) * np.sin(np.pi * t / 3.2) ** 1.2 * .7
+    if kind == "bubbles":
+        x = np.zeros(int(1.1 * SR))
+        for i in range(9):
+            d = rng.uniform(.05, .11)
+            t, f = _t(d), rng.uniform(380, 900)
+            y = np.sin(2 * np.pi * (f * t + f * 3.5 * t * t)) * np.sin(np.pi * t / d) ** 2 * rng.uniform(.15, .5)
+            j = int(rng.uniform(0, .95) * SR)
+            x[j:j + len(y)] += y[:len(x) - j]
+        return x * .5
+    if kind in ("ratchet", "geiger", "crackle"):
+        d, n, hi = {"ratchet": (.8, 16, 1600), "geiger": (.9, 26, 3200), "crackle": (1.4, 60, 2600)}[kind]
+        x = np.zeros(int(d * SR))
+        for i in range(n):
+            y = _highpass(noise(.02), hi) * np.exp(-_t(.02) * 240) * rng.uniform(.3, .8)
+            j = int((i / n if kind == "ratchet" else rng.uniform(0, .97) ** (1.5 if kind == "crackle" else 1)) * d * SR)
+            x[j:j + len(y)] += y[:len(x) - j]
+        return x * .7
+    if kind == "wind":
+        t = _t(3)
+        return _lowpass(_highpass(noise(3), 180), 800) * np.sin(np.pi * t / 3) ** 1.4 * (.6 + .4 * np.sin(2 * np.pi * .7 * t)) * .5
+    if kind == "rocket":
+        t = _t(3)
+        return np.tanh(_lowpass(noise(3), 420) * 3) * np.minimum(1, t * 6) * np.exp(-t * .9) * .8
+    if kind == "squish":
+        t = _t(.35)
+        return _lowpass(_highpass(noise(.35), 250), 900 * v) * np.sin(np.pi * t / .35) ** 2 * (.5 + .5 * np.sin(2 * np.pi * 21 * t)) * 1.5
+    if kind == "pop":
+        t = _t(.12)
+        return np.sin(2 * np.pi * (260 * v * t + 1500 * t * t)) * np.exp(-t * 34) * .7
+    if kind == "thud":
+        t = _t(.3)
+        return (np.sin(2 * np.pi * (85 * v * t + 3 * (1 - np.exp(-t * 50)))) * np.exp(-t * 22) + _lowpass(noise(.3), 600) * np.exp(-t * 50)) * .9
+    if kind == "roll":
+        t = _t(1.3)
+        return _lowpass(noise(1.3), 420) * (.6 + .4 * np.sin(2 * np.pi * (4 * t + 3 * t * t))) * np.sin(np.pi * t / 1.3) ** .7 * 1.6
+    if kind == "beep":
+        t = _t(.13)
+        return np.sin(2 * np.pi * 1320 * t) * np.sin(np.pi * t / .13) ** .5 * .22
+    if kind == "laser":
+        t = _t(.5)
+        return np.sin(2 * np.pi * (2400 * t - 1900 * t * t)) * np.exp(-t * 7) * .2
+    if kind == "firework":
+        t = _t(1.9)
+        x = np.tanh(2.2 * np.sin(2 * np.pi * (64 * t + 5 * (1 - np.exp(-t * 30)))) * np.exp(-t * 7)) * .8 + _lowpass(noise(1.9), 500) * np.exp(-t * 5)
+        y = make("crackle", rng) * .45
+        x[int(.3 * SR):int(.3 * SR) + len(y)] += y[:len(x) - int(.3 * SR)]
+        return x * .8
+    if kind == "flame":
+        t = _t(1.2)
+        return _lowpass(_highpass(noise(1.2), 120), 700) * (np.minimum(1, t * 25) * np.exp(-t * 2)) * (.7 + .3 * _lowpass(noise(1.2), 18) * 9).clip(0, 1.4) * .9
+    if kind == "plane":
+        t = _t(3)
+        return (_lowpass(noise(3), 520) + .2 * np.sin(2 * np.pi * 118 * t)) * np.sin(np.pi * t / 3) * .5
+    if kind == "rain":
+        t = _t(3)
+        return _highpass(noise(3), 1800) * np.sin(np.pi * t / 3) ** .6 * .09
     raise ValueError(f"Unknown sound: {kind}")
 
 
