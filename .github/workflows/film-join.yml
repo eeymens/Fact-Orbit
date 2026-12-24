@@ -1,0 +1,34 @@
+name: Film join
+
+# Puts captions and sound on frames that an earlier Film run already shot. Posts nothing.
+on:
+  push:
+    branches: [studio]
+    paths: [".github/join.json"]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - id: run
+        run: echo "id=$(jq -r .run .github/join.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: "frames-*"
+          path: frames
+          merge-multiple: true
+          run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ github.token }}
+      - run: python -m src.studio.finish join $(jq -r .episode .github/film.json) $(jq -r .film .github/film.json) frames "$PWD/film.mp4"
+      - name: Leave it on the branch film-out
+        run: |
+          mkdir /tmp/o && cp film.mp4 /tmp/o && cd /tmp/o && git init -q -b film-out && git add .
+          git -c user.name=fact-orbit-bot -c user.email=actions@users.noreply.github.com commit -qm "Sample film"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" film-out

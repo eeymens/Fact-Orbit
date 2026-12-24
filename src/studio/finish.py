@@ -72,8 +72,8 @@ def join(key, film, frames, dest=None):
         raise SystemExit(f"{len(gone)} frames are missing, first {gone[:5]}")
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r",
                           str(plan.FPS), "-i", "-", "-vf",
-                          "noise=alls=7:allf=t,vignette=PI/5.5,scale=out_color_matrix=bt709:out_range=tv",
-                          "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-color_primaries", "bt709",
+                          "eq=gamma=1.13:saturation=1.05,vignette=PI/9,noise=alls=4:allf=t,scale=out_color_matrix=bt709:out_range=tv",
+                          "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "16M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-color_primaries", "bt709",
                           "-color_trc", "bt709", "-colorspace", "bt709", str(work / "picture.mp4")], stdin=subprocess.PIPE)
     surf = skia.Surface(W, H)
     c = surf.getCanvas()
