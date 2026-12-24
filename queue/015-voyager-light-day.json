@@ -65,31 +65,36 @@
       "text": "Voyager 1 launched in 1977",
       "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
       "publisher": "NASA JPL",
-      "quote": "The probe, launched in 1977"
+      "quote": "The probe, launched in 1977",
+      "checked": "2026-12-24 8f6caabd"
     },
     {
       "text": "It reached one light-day from Earth on 18 November 2026",
       "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
       "publisher": "NASA JPL",
-      "quote": "has reached one light-day from Earth"
+      "quote": "has reached one light-day from Earth",
+      "checked": "2026-12-24 0c4114d0"
     },
     {
       "text": "A light-day is about 25.9 billion km",
       "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
       "publisher": "NASA JPL",
-      "quote": "16.1 billion miles (25.9 billion kilometers)"
+      "quote": "16.1 billion miles (25.9 billion kilometers)",
+      "checked": "2026-12-24 ab982465"
     },
     {
       "text": "Signals take 24 hours each way",
       "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
       "publisher": "NASA JPL",
-      "quote": "signals now take 24 hours to reach the spacecraft and 24 hours to reach us"
+      "quote": "signals now take 24 hours to reach the spacecraft and 24 hours to reach us",
+      "checked": "2026-12-24 d8b7638f"
     },
     {
       "text": "It travels at about 61,155 km/h",
       "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
       "publisher": "NASA JPL",
-      "quote": "61,155 kph"
+      "quote": "61,155 kph",
+      "checked": "2026-12-24 278fa1ad"
     }
   ],
   "description": "Voyager 1 is now one full light-day away: about 26 billion km. Every message to it takes 24 hours, and so does the reply.",

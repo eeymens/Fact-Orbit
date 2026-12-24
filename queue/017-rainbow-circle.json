@@ -66,37 +66,43 @@
       "text": "A full rainbow is a complete circle",
       "url": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-causes-rainbow",
       "publisher": "NOAA NESDIS",
-      "quote": "A full rainbow is actually a complete circle"
+      "quote": "A full rainbow is actually a complete circle",
+      "checked": "2026-12-24 be358a37"
     },
     {
       "text": "The whole circle can be seen from an airplane",
       "url": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-causes-rainbow",
       "publisher": "NOAA NESDIS",
-      "quote": "one can see an entire circular rainbow"
+      "quote": "one can see an entire circular rainbow",
+      "checked": "2026-12-24 9c72ece0"
     },
     {
       "text": "The ground gets in the way",
       "url": "https://www.weather.gov/fgz/Rainbow",
       "publisher": "US National Weather Service",
-      "quote": "because the earth gets in the way"
+      "quote": "because the earth gets in the way",
+      "checked": "2026-12-24 9bfcbcab"
     },
     {
       "text": "Light bounces off the back of the drop",
       "url": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-causes-rainbow",
       "publisher": "NOAA NESDIS",
-      "quote": "Then the light bounces off the back of the water droplet"
+      "quote": "Then the light bounces off the back of the water droplet",
+      "checked": "2026-12-24 609acdb1"
     },
     {
       "text": "Red leaves at 42 degrees",
       "url": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-causes-rainbow",
       "publisher": "NOAA NESDIS",
-      "quote": "42° for the red primary bow"
+      "quote": "42° for the red primary bow",
+      "checked": "2026-12-24 dae0755b"
     },
     {
       "text": "You see it with the Sun behind you",
       "url": "https://weather.metoffice.gov.uk/learn-about/weather/optical-effects/rainbows",
       "publisher": "Met Office",
-      "quote": "the Sun must be behind you and water droplets in front"
+      "quote": "the Sun must be behind you and water droplets in front",
+      "checked": "2026-12-24 55173195"
     }
   ],
   "description": "Rainbows are full circles. From the ground, the horizon hides the bottom part. From an airplane, you can sometimes see all of it.",

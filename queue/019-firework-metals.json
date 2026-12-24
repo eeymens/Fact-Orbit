@@ -66,31 +66,36 @@
       "text": "Strontium burns red",
       "url": "https://www.smithsonianmag.com/science-nature/5-things-you-didnt-know-about-the-science-of-fireworks-481649/",
       "publisher": "Smithsonian Magazine",
-      "quote": "compounds with strontium and lithium burn an intense red"
+      "quote": "compounds with strontium and lithium burn an intense red",
+      "checked": "2026-12-24 e3a340c6"
     },
     {
       "text": "Calcium orange, sodium yellow, barium green, copper blue",
       "url": "https://www.smithsonianmag.com/science-nature/5-things-you-didnt-know-about-the-science-of-fireworks-481649/",
       "publisher": "Smithsonian Magazine",
-      "quote": "calcium burns orange, sodium burns yellow, barium burns green and copper burns blue"
+      "quote": "calcium burns orange, sodium burns yellow, barium burns green and copper burns blue",
+      "checked": "2026-12-24 c77bf903"
     },
     {
       "text": "Electrons are pushed into an excited state",
       "url": "https://www.smithsonianmag.com/science-nature/5-things-you-didnt-know-about-the-science-of-fireworks-481649/",
       "publisher": "Smithsonian Magazine",
-      "quote": "electrons to move into an excited state"
+      "quote": "electrons to move into an excited state",
+      "checked": "2026-12-24 ed2f3f53"
     },
     {
       "text": "They fall back and give the energy off as colorful light",
       "url": "https://www.smithsonianmag.com/science-nature/5-things-you-didnt-know-about-the-science-of-fireworks-481649/",
       "publisher": "Smithsonian Magazine",
-      "quote": "they release the extra energy as colorful radiation"
+      "quote": "they release the extra energy as colorful radiation",
+      "checked": "2026-12-24 a4e3e175"
     },
     {
       "text": "Blue needs a very precise temperature",
       "url": "https://news.northeastern.edu/2017/07/03/the-science-behind-fireworks",
       "publisher": "Northeastern University",
-      "quote": "the copper salt needs a very precise temperature"
+      "quote": "the copper salt needs a very precise temperature",
+      "checked": "2026-12-24 39515424"
     }
   ],
   "description": "Firework colors come from metals in the mix: strontium for red, calcium for orange, sodium for yellow, barium for green and copper for blue, the hardest one.",
