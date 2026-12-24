@@ -118,6 +118,29 @@
       "Yılbaşı gecesi {koyu|deep} bir {mavi|blue} ara. Biri kimyayı {tam|nailed} {tutturmuş|chemistry} demektir.",
       "Sırada parlayan neyi anlatalım? Yorumlara yaz."
     ],
-    "labels": {"METAL": "METAL", "STRONTIUM": "STRONSİYUM", "CALCIUM": "KALSİYUM", "SODIUM": "SODYUM", "BARIUM": "BARYUM", "COPPER": "BAKIR", "ELECTRON": "ELEKTRON", "LIGHT!": "IŞIK!", "TOO COLD": "ÇOK SOĞUK", "JUST RIGHT": "TAM KIVAMINDA", "TOO HOT": "ÇOK SICAK", "10/10": "10/10", "EXTRA ENERGY": "FAZLA ENERJİ", "NEXT VIDEO:": "SIRADAKİ VİDEO:", "YOU DECIDE": "SEN SEÇ", "glow sticks": "ışıklı çubuklar", "matches": "kibrit", "neon signs": "neon tabela"}
-  }
+    "labels": {
+      "METAL": "METAL",
+      "STRONTIUM": "STRONSİYUM",
+      "CALCIUM": "KALSİYUM",
+      "SODIUM": "SODYUM",
+      "BARIUM": "BARYUM",
+      "COPPER": "BAKIR",
+      "ELECTRON": "ELEKTRON",
+      "LIGHT!": "IŞIK!",
+      "TOO COLD": "ÇOK SOĞUK",
+      "JUST RIGHT": "TAM KIVAMINDA",
+      "TOO HOT": "ÇOK SICAK",
+      "10/10": "10/10",
+      "EXTRA ENERGY": "FAZLA ENERJİ",
+      "NEXT VIDEO:": "SIRADAKİ VİDEO:",
+      "YOU DECIDE": "SEN SEÇ",
+      "glow sticks": "ışıklı çubuklar",
+      "matches": "kibrit",
+      "neon signs": "neon tabela"
+    }
+  },
+  "youtube_id": "yhNKXAfxXfc",
+  "posted_at": "2026-12-24T10:05:57.150779+00:00",
+  "privacy": "public",
+  "publish_at": "2026-12-31T18:00:00+00:00"
 }

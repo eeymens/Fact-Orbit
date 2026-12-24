@@ -125,6 +125,24 @@
       "Tamamını mı {istiyorsun|want}? Yağmurun {üstüne|above} çık. {Uçaktan|airplane} bazen {tam|full} {çember|circle} görünür.",
       "Sırada hangi günlük gizemi çözelim? Yorumlara yaz."
     ],
-    "labels": {"MISSING": "EKSİK", "FULL CIRCLE": "TAM ÇEMBER", "SUNLIGHT": "GÜNEŞ IŞIĞI", "42°": "42°", "YOU": "SEN", "AWAY FROM THE SUN": "GÜNEŞ'İN TERSİ", "THE GROUND": "YER", "ONE RAINDROP": "BİR DAMLA", "PICK THE NEXT ONE": "SIRADAKİNİ SEÇ", "COMMENTS": "YORUMLARA YAZ", "echoes": "yankı", "mirrors": "aynalar", "static shock": "statik elektrik"}
-  }
+    "labels": {
+      "MISSING": "EKSİK",
+      "FULL CIRCLE": "TAM ÇEMBER",
+      "SUNLIGHT": "GÜNEŞ IŞIĞI",
+      "42°": "42°",
+      "YOU": "SEN",
+      "AWAY FROM THE SUN": "GÜNEŞ'İN TERSİ",
+      "THE GROUND": "YER",
+      "ONE RAINDROP": "BİR DAMLA",
+      "PICK THE NEXT ONE": "SIRADAKİNİ SEÇ",
+      "COMMENTS": "YORUMLARA YAZ",
+      "echoes": "yankı",
+      "mirrors": "aynalar",
+      "static shock": "statik elektrik"
+    }
+  },
+  "youtube_id": "YMyRawGj6C4",
+  "posted_at": "2026-12-24T10:03:04.939108+00:00",
+  "privacy": "public",
+  "publish_at": "2026-12-30T18:00:00+00:00"
 }

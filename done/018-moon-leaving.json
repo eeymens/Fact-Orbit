@@ -117,6 +117,28 @@
       "Yani {el|wave} sallamak için erken. 1969'dan beri yaklaşık 2 {metre|meters} gitti.",
       "Ay hakkında sırada neyi öğrenmek istersin? Yorumlara bırak."
     ],
-    "labels": {"IT'S NOT YOU.": "SORUN SENDE DEĞİL.", "IT'S GRAVITY.": "SORUN YER ÇEKİMİNDE.", "- the Moon": "- Ay", "MIRROR": "AYNA", "{} s": "{} sn", "+{} cm": "+{} cm", "EVERY YEAR": "HER YIL", "{} m": "{} m", "SINCE {}": "{}'DAN BERİ", "BYE?": "GÜLE GÜLE?", "EARTH": "DÜNYA", "MOON": "AY", "WHAT'S NEXT?": "SIRADA NE OLSUN?", "YOU?": "SENCE?", "moonquakes": "Ay depremleri", "eclipses": "tutulmalar", "the dark side": "karanlık yüzü"}
-  }
+    "labels": {
+      "IT'S NOT YOU.": "SORUN SENDE DEĞİL.",
+      "IT'S GRAVITY.": "SORUN YER ÇEKİMİNDE.",
+      "- the Moon": "- Ay",
+      "MIRROR": "AYNA",
+      "{} s": "{} sn",
+      "+{} cm": "+{} cm",
+      "EVERY YEAR": "HER YIL",
+      "{} m": "{} m",
+      "SINCE {}": "{}'DAN BERİ",
+      "BYE?": "GÜLE GÜLE?",
+      "EARTH": "DÜNYA",
+      "MOON": "AY",
+      "WHAT'S NEXT?": "SIRADA NE OLSUN?",
+      "YOU?": "SENCE?",
+      "moonquakes": "Ay depremleri",
+      "eclipses": "tutulmalar",
+      "the dark side": "karanlık yüzü"
+    }
+  },
+  "youtube_id": "b-zqXZ6dc_c",
+  "posted_at": "2026-12-24T10:04:25.160312+00:00",
+  "privacy": "public",
+  "publish_at": "2026-12-30T23:00:00+00:00"
 }

@@ -124,6 +124,24 @@
       "Neden küp? Belki {bölgesini|territory} işaretlemek için. Taşın üstünde {küp|cube} yerinde {durur|put}, {top|ball} ise {yuvarlanıp|rolls} {gider|away}.",
       "Sırada hangi tuhaf hayvanı inceleyelim? Yorumlara bir isim yaz."
     ],
-    "labels": {"100% REAL": "%100 GERÇEK", "WOMBAT": "VOMBAT", "STIFF": "SERT", "STRETCHY": "ESNEK", "SQUEEZES": "KASILMA", "10 METERS": "10 METRE", "MY ROCK": "BENİM TAŞIM", "TODAY: {}": "BUGÜN: {}", "NEXT VIDEO?": "SIRADA NE VAR?", "COMMENT IT": "YORUMA YAZ", "sloth?": "tembel hayvan?", "narwhal?": "narval?", "flamingo?": "flamingo?"}
-  }
+    "labels": {
+      "100% REAL": "%100 GERÇEK",
+      "WOMBAT": "VOMBAT",
+      "STIFF": "SERT",
+      "STRETCHY": "ESNEK",
+      "SQUEEZES": "KASILMA",
+      "10 METERS": "10 METRE",
+      "MY ROCK": "BENİM TAŞIM",
+      "TODAY: {}": "BUGÜN: {}",
+      "NEXT VIDEO?": "SIRADA NE VAR?",
+      "COMMENT IT": "YORUMA YAZ",
+      "sloth?": "tembel hayvan?",
+      "narwhal?": "narval?",
+      "flamingo?": "flamingo?"
+    }
+  },
+  "youtube_id": "zJVyEOw3Slw",
+  "posted_at": "2026-12-24T10:01:42.868009+00:00",
+  "privacy": "public",
+  "publish_at": "2026-12-29T23:00:00+00:00"
 }
