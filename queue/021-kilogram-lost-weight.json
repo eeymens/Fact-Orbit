@@ -1,0 +1,123 @@
+{
+  "id": "021-kilogram-lost-weight",
+  "number": 21,
+  "theme": "physics",
+  "format": "case-file",
+  "title": "The kilogram lost weight",
+  "voice": "am_fenrir",
+  "speed": 1.06,
+  "look": {
+    "font": "Poppins-ExtraBold",
+    "display": "DMSerifDisplay-Regular",
+    "bg": "#EFE7D6",
+    "ink": "#1F2430",
+    "accent": "#C8372D",
+    "accent2": "#2C6E8F",
+    "dim": "#B9AD95",
+    "size": 86,
+    "cut": "slide"
+  },
+  "music": {
+    "mood": "tense",
+    "seed": 266
+  },
+  "scenes": [
+    {
+      "say": "For over a century, one lump of metal decided what a kilogram is.",
+      "visual": "kg_hook",
+      "hold": 0.4
+    },
+    {
+      "say": "It sat in a vault near Paris. Opening the door took three different keys.",
+      "visual": "kg_vault",
+      "hold": 0.3
+    },
+    {
+      "say": "Then scientists weighed it against its copies. It came out 50 micrograms lighter.",
+      "visual": "kg_scale",
+      "hold": 0.3
+    },
+    {
+      "say": "Here's the problem. By definition, this one was never wrong. So if it lost weight, everything else in the universe got heavier.",
+      "visual": "kg_universe",
+      "hold": 0.3
+    },
+    {
+      "say": "In 2019 it finally retired. Now a constant of nature does the job, and nobody can drop that on the floor.",
+      "visual": "kg_retire",
+      "hold": 0.6
+    },
+    {
+      "say": "What should we measure next? Give us an idea in the comments.",
+      "visual": "ask_orbit",
+      "params": {
+        "ideas": [
+          "a second",
+          "a meter",
+          "the wind"
+        ]
+      },
+      "hold": 0.8
+    }
+  ],
+  "claims": [
+    {
+      "text": "One cylinder defined mass for more than a century",
+      "url": "https://www.nationalgeographic.com/science/article/kilogram-forever-changed-why-mass-matters",
+      "publisher": "National Geographic",
+      "quote": "has defined mass around the globe for more than a century"
+    },
+    {
+      "text": "Three people hold keys to the vault",
+      "url": "https://www.scientificamerican.com/article/the-race-to-replace-the-kilogram/",
+      "publisher": "Scientific American",
+      "quote": "Only three people in the world hold keys to the vault"
+    },
+    {
+      "text": "It differs from its copies by about 50 micrograms",
+      "url": "https://www.nationalgeographic.com/science/article/kilogram-forever-changed-why-mass-matters",
+      "publisher": "National Geographic",
+      "quote": "mass differs from its copies by about 50 micrograms"
+    },
+    {
+      "text": "The copies outweighed it",
+      "url": "https://www.scientificamerican.com/article/the-race-to-replace-the-kilogram/",
+      "publisher": "Scientific American",
+      "quote": "the copies outweighed Le Grand K slightly"
+    },
+    {
+      "text": "The new definition took effect on 20 May 2019",
+      "url": "https://www.nationalgeographic.com/science/article/kilogram-forever-changed-why-mass-matters",
+      "publisher": "National Geographic",
+      "quote": "The change takes effect May 20, 2019"
+    },
+    {
+      "text": "It is now based on Planck's constant",
+      "url": "https://www.nationalgeographic.com/science/article/kilogram-forever-changed-why-mass-matters",
+      "publisher": "National Geographic",
+      "quote": "based on a fundamental factor in physics"
+    }
+  ],
+  "description": "Until 2019, a metal cylinder near Paris defined the kilogram. It drifted about 50 micrograms from its copies, so scientists replaced it with a constant of nature.",
+  "tags": [
+    "kilogram",
+    "measurement",
+    "physics"
+  ],
+  "approved": false,
+  "tr": {
+    "title": "Kilogramın kendisi zayıfladı",
+    "description": "2019'a kadar kilogramı Paris yakınındaki metal bir silindir tanımlıyordu. Kopyalarından yaklaşık 50 mikrogram farklı çıkınca yerini bir doğa sabiti aldı.",
+    "voice": "4",
+    "speed": 1.05,
+    "say": [
+      "Bir kilogramın ne olduğuna yüz yıldan uzun süre tek bir {metal|lump} parçası {karar|decided} {verdi|kilogram}.",
+      "{Paris|paris} yakınında bir {kasadaydı|vault}. Kapısı {üç|three} ayrı {anahtarla|keys} açılıyordu.",
+      "Sonra bilim insanları onu {kopyalarıyla|copies} {tarttı|weighed}. 50 {mikrogram|micrograms} daha hafif {çıktı|lighter}.",
+      "Sorun şu: {Tanım|definition} gereği o {asla|never} {yanılamazdı|wrong}. Yani o {hafiflediyse|lost} {evrendeki|everything} her şey {ağırlaşmış|heavier} demekti.",
+      "Sonunda 2019'da {emekli|retired} oldu. Artık bu işi bir doğa {sabiti|constant} yapıyor. Onu da kimse {yere|floor} {düşüremez|drop}.",
+      "Sırada neyi ölçelim? Fikrini yorumlara yaz."
+    ],
+    "labels": {"1 kg": "1 kg", "THE BOSS": "PATRON", "PARIS": "PARİS", "COPY": "KOPYA", "ORIGINAL": "ORİJİNAL", "-{} µg": "-{} µg", "NEVER WRONG": "ASLA YANILMAZ", "+HEAVIER": "+AĞIRLAŞTI", "RETIRED {}": "EMEKLİ {}", "NEW BOSS": "YENİ PATRON", "PICK THE NEXT ONE": "SIRADAKİNİ SEÇ", "COMMENTS": "YORUMLARA YAZ", "a second": "bir saniye", "a meter": "bir metre", "the wind": "rüzgâr"}
+  }
+}

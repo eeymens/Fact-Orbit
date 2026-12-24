@@ -1,0 +1,129 @@
+{
+  "id": "023-honey-forever",
+  "number": 23,
+  "theme": "chemistry",
+  "format": "defense-layers",
+  "title": "This food can outlive an empire",
+  "voice": "am_michael",
+  "speed": 1.06,
+  "look": {
+    "font": "PaytoneOne-Regular",
+    "display": "PaytoneOne-Regular",
+    "bg": "#3B1D04",
+    "ink": "#FFF2D0",
+    "accent": "#FFB400",
+    "accent2": "#7BDFF2",
+    "dim": "#8A5A22",
+    "size": 92,
+    "cut": "slide"
+  },
+  "music": {
+    "mood": "curious",
+    "seed": 292
+  },
+  "scenes": [
+    {
+      "say": "Archaeologists have found honey that was thousands of years old, and still good.",
+      "visual": "hon_hook",
+      "hold": 0.4
+    },
+    {
+      "say": "Germs don't stand a chance. First, honey holds very little water. Whatever lands in it dries out.",
+      "visual": "hon_dry",
+      "hold": 0.3
+    },
+    {
+      "say": "Second, it's acidic. Most germs can't handle that.",
+      "visual": "hon_acid",
+      "hold": 0.3
+    },
+    {
+      "say": "Third, there's a secret weapon. Bees add an enzyme that makes hydrogen peroxide. People used honey on wounds long ago.",
+      "visual": "hon_bee",
+      "hold": 0.3
+    },
+    {
+      "say": "There's one rule. Keep the lid on. Let water in, and the magic is gone.",
+      "visual": "hon_lid",
+      "hold": 0.7
+    },
+    {
+      "say": "Which kitchen mystery should we open next? Say it in the comments.",
+      "visual": "ask_reel",
+      "params": {
+        "ideas": [
+          "popcorn",
+          "onions",
+          "bread"
+        ]
+      },
+      "hold": 0.8
+    }
+  ],
+  "claims": [
+    {
+      "text": "Honey thousands of years old was found preserved",
+      "url": "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/",
+      "publisher": "Smithsonian Magazine",
+      "quote": "thousands of years old, and yet still preserved"
+    },
+    {
+      "text": "Honey holds very little water",
+      "url": "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/",
+      "publisher": "Smithsonian Magazine",
+      "quote": "very low moisture"
+    },
+    {
+      "text": "Few germs survive in it",
+      "url": "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/",
+      "publisher": "Smithsonian Magazine",
+      "quote": "Very few bacteria or microorganisms can survive in an environment like that"
+    },
+    {
+      "text": "Its acid kills almost anything",
+      "url": "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/",
+      "publisher": "Smithsonian Magazine",
+      "quote": "that acid will kill off almost anything that wants to grow there"
+    },
+    {
+      "text": "A bee enzyme makes hydrogen peroxide",
+      "url": "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/",
+      "publisher": "Smithsonian Magazine",
+      "quote": "gluconic acid and hydrogen peroxide"
+    },
+    {
+      "text": "It was used on wounds",
+      "url": "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/",
+      "publisher": "Smithsonian Magazine",
+      "quote": "Honey was used to cover a wound"
+    },
+    {
+      "text": "It lasts while the lid is on",
+      "url": "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/",
+      "publisher": "Smithsonian Magazine",
+      "quote": "As long as the lid stays on it and no water is added to it, honey will not go bad"
+    }
+  ],
+  "description": "Sealed honey can last for thousands of years. It is dry, acidic, and holds a little hydrogen peroxide made by a bee enzyme.",
+  "tags": [
+    "honey",
+    "food",
+    "chemistry"
+  ],
+  "approved": false,
+  "tr": {
+    "title": "Bu yiyecek bir imparatorluktan uzun yaşar",
+    "description": "Kapağı kapalı bal binlerce yıl dayanabilir. Suyu çok azdır, asitlidir ve arı enzimiyle oluşan biraz hidrojen peroksit içerir.",
+    "voice": "0",
+    "speed": 1.05,
+    "say": [
+      "Arkeologlar binlerce {yıllık|thousands} {bal|honey} buldu, hâlâ {bozulmamıştı|good}.",
+      "Mikropların hiç {şansı|chance} yok. {Birincisi|first}, balda çok az {su|water} var. İçine {düşen|lands} {kurur|dries}.",
+      "{İkincisi|second}, bal {asitli|acidic}. Çoğu mikrop buna {dayanamaz|handle}.",
+      "{Üçüncüsü|third}, gizli bir silahı var. {Arıların|bees} kattığı bir {enzim|enzyme} {hidrojen|hydrogen} {peroksit|peroxide} üretir. Eskiden {yaralara|wounds} bal sürülürmüş.",
+      "Tek bir {kural|rule} var. {Kapağı|lid} kapalı tut. {İçine|let} {su|water} girerse {büyü|magic} {bozulur|gone}.",
+      "Mutfaktaki hangi gizemi açalım? Yorumlara yaz."
+    ],
+    "labels": {"BEST BEFORE:": "SON TÜKETİM:", "NEVER": "YOK", "WATER": "SU", "TOO DRY": "FAZLA KURU", "pH {}": "pH {}", "TOO SOUR": "FAZLA EKŞİ", "PEROXIDE": "PEROKSİT", "HONEY": "BAL", "LID ON": "KAPAK KAPALI", "+ WATER": "+ SU", "1": "1", "2": "2", "3": "3", "NEXT VIDEO:": "SIRADAKİ VİDEO:", "YOU DECIDE": "SEN SEÇ", "popcorn": "patlamış mısır", "onions": "soğan", "bread": "ekmek"}
+  }
+}

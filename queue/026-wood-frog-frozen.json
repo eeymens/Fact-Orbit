@@ -1,0 +1,129 @@
+{
+  "id": "026-wood-frog-frozen",
+  "number": 26,
+  "theme": "biology",
+  "format": "freeze-frame",
+  "title": "This frog freezes solid, then hops away",
+  "voice": "af_heart",
+  "speed": 1.05,
+  "look": {
+    "font": "LilitaOne-Regular",
+    "display": "LilitaOne-Regular",
+    "bg": "#0F2E3A",
+    "ink": "#F2FBFF",
+    "accent": "#B4E33D",
+    "accent2": "#8FD8FF",
+    "dim": "#41707F",
+    "size": 106,
+    "cut": "slide"
+  },
+  "music": {
+    "mood": "playful",
+    "seed": 331
+  },
+  "scenes": [
+    {
+      "say": "This frog freezes solid every winter. In spring, it hops away.",
+      "visual": "frog_hook",
+      "hold": 0.4
+    },
+    {
+      "say": "It's the wood frog. In Alaska it can stay frozen for up to eight months. No heartbeat. No breathing.",
+      "visual": "frog_frozen",
+      "hold": 0.3
+    },
+    {
+      "say": "Ice inside a cell would wreck it. So the liver floods the body with sugar. That holds the water in the cells, and the ice stays outside.",
+      "visual": "frog_sugar",
+      "hold": 0.3
+    },
+    {
+      "say": "In spring it thaws from the inside out. First the heart. Then the brain. Then the legs.",
+      "visual": "frog_thaw",
+      "hold": 0.3
+    },
+    {
+      "say": "And its first stop after eight months on ice? A pond, to find a date.",
+      "visual": "frog_date",
+      "hold": 0.7
+    },
+    {
+      "say": "Which animal superpower should we cover next? Name it in the comments.",
+      "visual": "ask_bubbles",
+      "params": {
+        "ideas": [
+          "sticky geckos",
+          "bat sonar",
+          "electric eels"
+        ]
+      },
+      "hold": 0.8
+    }
+  ],
+  "claims": [
+    {
+      "text": "Wood frogs freeze solid for up to eight months a year",
+      "url": "https://www.nps.gov/gaar/learn/nature/wood-frog-page-2.htm",
+      "publisher": "US National Park Service",
+      "quote": "freeze solid for up to eight months each year"
+    },
+    {
+      "text": "No heartbeat",
+      "url": "https://www.nps.gov/gaar/learn/nature/wood-frog-page-2.htm",
+      "publisher": "US National Park Service",
+      "quote": "No heartbeat"
+    },
+    {
+      "text": "No breathing",
+      "url": "https://www.nps.gov/gaar/learn/nature/wood-frog-page-2.htm",
+      "publisher": "US National Park Service",
+      "quote": "No breathing"
+    },
+    {
+      "text": "The liver makes lots of sugar",
+      "url": "https://www.nps.gov/gaar/learn/nature/wood-frog-page-2.htm",
+      "publisher": "US National Park Service",
+      "quote": "liver produces large amounts of glucose"
+    },
+    {
+      "text": "It holds the water in the cells",
+      "url": "https://www.nps.gov/gaar/learn/nature/wood-frog-page-2.htm",
+      "publisher": "US National Park Service",
+      "quote": "binds the water molecules inside the cells to prevent dehydration"
+    },
+    {
+      "text": "It thaws from the inside out, heart first",
+      "url": "https://www.nps.gov/gaar/learn/nature/wood-frog-page-2.htm",
+      "publisher": "US National Park Service",
+      "quote": "the wood frog thaws from the inside outward"
+    },
+    {
+      "text": "Then it looks for a breeding pond",
+      "url": "https://www.nps.gov/gaar/learn/nature/wood-frog-page-2.htm",
+      "publisher": "US National Park Service",
+      "quote": "to find a breeding pond"
+    }
+  ],
+  "description": "In Alaska, wood frogs can stay frozen for up to eight months with no heartbeat. Sugar from the liver protects their cells, and in spring they thaw and hop away.",
+  "tags": [
+    "wood frog",
+    "animals",
+    "alaska"
+  ],
+  "approved": false,
+  "tr": {
+    "title": "Bu kurbağa donuyor, sonra zıplayıp gidiyor",
+    "description": "Alaska'daki orman kurbağaları kalpleri durmuş halde sekiz aya kadar donuk kalabiliyor. Karaciğerin ürettiği şeker hücrelerini koruyor, baharda çözülüp gidiyorlar.",
+    "voice": "6",
+    "speed": 1.05,
+    "say": [
+      "Bu kurbağa her kış {taş|freezes} gibi {donuyor|solid}. {Baharda|spring} da {zıplayıp|hops} gidiyor.",
+      "Adı orman {kurbağası|frog}. {Alaska'da|alaska} {sekiz|eight} {aya|months} kadar donuk kalabiliyor. {Kalp|heartbeat} atışı yok. {Nefes|breathing} yok.",
+      "Hücrenin içinde {buz|ice} oluşsa onu {parçalardı|wreck}. Bu yüzden {karaciğer|liver} vücuda {şeker|sugar} pompalar. Şeker {suyu|water} hücrede tutar, buz da {dışarıda|outside} kalır.",
+      "Baharda içten dışa {çözülür|thaws}. Önce {kalp|heart}. Sonra {beyin|brain}. Sonra da {bacaklar|legs}.",
+      "Buzda geçen sekiz {ayın|eight} ardından ilk durağı? Bir {gölet|pond}, kendine {eş|date} aramaya.",
+      "Sırada hangi hayvanın süper gücünü anlatalım? Yorumlara yaz."
+    ],
+    "labels": {"FROZEN": "DONMUŞ", "MONTH {}": "{}. AY", "CELL": "HÜCRE", "SUGAR": "ŞEKER", "ICE": "BUZ", "HEART": "KALP", "BRAIN": "BEYİN", "LEGS": "BACAKLAR", "ON": "AÇIK", "OFF": "KAPALI", "HI :)": "SELAM :)", "ALASKA": "ALASKA", "WHAT'S NEXT?": "SIRADA NE OLSUN?", "YOU?": "SENCE?", "sticky geckos": "yapışkan geko", "bat sonar": "yarasa sonarı", "electric eels": "elektrikli yılan balığı"}
+  }
+}

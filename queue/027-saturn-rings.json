@@ -1,0 +1,124 @@
+{
+  "id": "027-saturn-rings",
+  "number": 27,
+  "theme": "space",
+  "format": "countdown",
+  "title": "Saturn is losing its rings",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "look": {
+    "font": "ArchivoBlack-Regular",
+    "display": "ArchivoBlack-Regular",
+    "bg": "#1A1226",
+    "ink": "#FFF5E4",
+    "accent": "#F3C677",
+    "accent2": "#8AB6FF",
+    "dim": "#61527C",
+    "size": 84,
+    "cut": "slide",
+    "caption": "box"
+  },
+  "music": {
+    "mood": "wonder",
+    "seed": 344
+  },
+  "scenes": [
+    {
+      "say": "Saturn is losing its rings.",
+      "visual": "sat_hook",
+      "hold": 0.5
+    },
+    {
+      "say": "They look solid, but they're mostly chunks of water ice. Some are like dust. Some are like boulders.",
+      "visual": "sat_chunks",
+      "hold": 0.3
+    },
+    {
+      "say": "Saturn's gravity pulls that ice down as ring rain. It could fill an Olympic pool every half hour.",
+      "visual": "sat_rain",
+      "hold": 0.3
+    },
+    {
+      "say": "At that rate, the whole thing is gone in 300 million years. Maybe in less than 100.",
+      "visual": "sat_countdown",
+      "hold": 0.3
+    },
+    {
+      "say": "And the rings may be new. When the first dinosaurs showed up, Saturn might not have had any.",
+      "visual": "sat_dino",
+      "hold": 0.6
+    },
+    {
+      "say": "Which space story do you want next? Comment it, we read them.",
+      "visual": "ask_reel",
+      "params": {
+        "ideas": [
+          "Jupiter's storm",
+          "Pluto's heart",
+          "dark matter"
+        ]
+      },
+      "hold": 0.8
+    }
+  ],
+  "claims": [
+    {
+      "text": "The rings are mostly water ice, from dust to boulders",
+      "url": "https://www.nasa.gov/news-release/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/",
+      "publisher": "NASA",
+      "quote": "rings are mostly chunks of water ice ranging in size from microscopic dust grains to boulders"
+    },
+    {
+      "text": "Ring rain could fill an Olympic pool in half an hour",
+      "url": "https://www.nasa.gov/news-release/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/",
+      "publisher": "NASA",
+      "quote": "could fill an Olympic-sized swimming pool from Saturn's rings in half an hour"
+    },
+    {
+      "text": "Gone in 300 million years",
+      "url": "https://www.nasa.gov/news-release/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/",
+      "publisher": "NASA",
+      "quote": "the entire ring system will be gone in 300 million years"
+    },
+    {
+      "text": "Maybe less than 100 million years",
+      "url": "https://www.nasa.gov/news-release/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/",
+      "publisher": "NASA",
+      "quote": "the rings have less than 100 million years to live"
+    },
+    {
+      "text": "The rings are likely younger than 100 million years",
+      "url": "https://www.nasa.gov/news-release/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/",
+      "publisher": "NASA",
+      "quote": "unlikely to be older than 100 million years"
+    },
+    {
+      "text": "The first dinosaurs lived around 240 million years ago",
+      "url": "https://www.nhm.ac.uk/discover/the-triassic-period-the-rise-of-the-dinosaurs.html",
+      "publisher": "Natural History Museum, London",
+      "quote": "around 240 million years ago that the first dinosaurs appear"
+    }
+  ],
+  "description": "Saturn's rings fall onto the planet as ring rain, enough to fill an Olympic pool every half hour. They may be gone in 300 million years or less.",
+  "tags": [
+    "saturn",
+    "rings",
+    "nasa"
+  ],
+  "approved": false,
+  "tr": {
+    "title": "Satürn halkalarını kaybediyor",
+    "description": "Satürn'ün halkaları buz yağmuru olarak gezegene düşüyor: yarım saatte bir olimpik havuz. 300 milyon yıl içinde, belki daha erken yok olabilirler.",
+    "voice": "2",
+    "speed": 1.05,
+    "say": [
+      "Satürn {halkalarını|rings} {kaybediyor|losing}.",
+      "{Katı|solid} görünüyorlar ama çoğu su {buzundan|ice} {parçalar|chunks}. Kimi {toz|dust} kadar, kimi {kaya|boulders} kadar.",
+      "Satürn'ün {çekimi|gravity} bu buzu halka {yağmuru|rain} olarak aşağı {çekiyor|pulls}. {Yarım|half} {saatte|hour} bir {olimpik|olympic} {havuz|pool} doldurabilir.",
+      "Bu {hızla|rate} hepsi 300 milyon {yılda|years} {bitecek|gone}. {Belki|less} 100 milyondan da kısa sürede.",
+      "Üstelik halkalar {yeni|new} olabilir. İlk {dinozorlar|dinosaurs} ortaya çıktığında Satürn'ün {belki|might} de {halkası|any} yoktu.",
+      "Uzaydan sırada hangi hikâyeyi istersin? Yorumlara yaz."
+    ],
+    "labels": {"WATER ICE": "SU BUZU", "DUST": "TOZ", "BOULDER": "KAYA", "RING RAIN": "HALKA YAĞMURU", "{} MIN": "{} DK", "1 OLYMPIC POOL": "1 OLİMPİK HAVUZ", "{} MILLION YEARS": "{} MİLYON YIL", "OR < 100?": "YA DA < 100?", "{} MILLION YEARS AGO": "{} MİLYON YIL ÖNCE", "NO RINGS?": "HALKA YOK MU?", "GOING...": "GİDİYOR...", "NEXT VIDEO:": "SIRADAKİ VİDEO:", "YOU DECIDE": "SEN SEÇ", "Jupiter's storm": "Jüpiter'in fırtınası", "Pluto's heart": "Plüton'un kalbi", "dark matter": "karanlık madde"}
+  }
+}

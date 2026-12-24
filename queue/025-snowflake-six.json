@@ -1,0 +1,118 @@
+{
+  "id": "025-snowflake-six",
+  "number": 25,
+  "theme": "physics",
+  "format": "close-up",
+  "title": "Why snowflakes always have six sides",
+  "voice": "am_fenrir",
+  "speed": 1.05,
+  "look": {
+    "font": "Poppins-ExtraBold",
+    "display": "Poppins-ExtraBold",
+    "bg": "#0E2F56",
+    "ink": "#FFFFFF",
+    "accent": "#9BE7FF",
+    "accent2": "#FF8FB1",
+    "dim": "#4F7CAE",
+    "size": 86,
+    "cut": "iris",
+    "caption": "box"
+  },
+  "music": {
+    "mood": "wonder",
+    "seed": 318
+  },
+  "scenes": [
+    {
+      "say": "Count the sides of a snowflake. You'll always get six.",
+      "visual": "snow_hook",
+      "hold": 0.4
+    },
+    {
+      "say": "That's not decoration. When water freezes, its molecules lock into six-sided rings. The crystal keeps copying that shape until you can see it.",
+      "visual": "snow_lattice",
+      "hold": 0.3
+    },
+    {
+      "say": "Then it falls. Every change in temperature and moisture changes how it grows.",
+      "visual": "snow_fall",
+      "hold": 0.3
+    },
+    {
+      "say": "All six arms ride through the same air together. That's why each one looks like the other five.",
+      "visual": "snow_arms",
+      "hold": 0.3
+    },
+    {
+      "say": "But no two flakes take the same trip down. So you'll never find a perfect twin.",
+      "visual": "snow_twins",
+      "hold": 0.7
+    },
+    {
+      "say": "Which winter question should we answer next? Tell us below in the comments.",
+      "visual": "ask_orbit",
+      "params": {
+        "ideas": [
+          "icicles",
+          "black ice",
+          "foggy breath"
+        ]
+      },
+      "hold": 0.8
+    }
+  ],
+  "claims": [
+    {
+      "text": "Frozen water forms six-sided crystals",
+      "url": "https://www.nesdis.noaa.gov/about/k-12-education/ice-snow/how-do-snowflakes-form",
+      "publisher": "NOAA NESDIS",
+      "quote": "The crystal structure of frozen ice is a six-sided shape"
+    },
+    {
+      "text": "Molecules crystallize into a six-ring",
+      "url": "https://www.smithsonianmag.com/smart-news/snowflakes-may-have-different-designs-but-they-always-have-six-sides-172052136/",
+      "publisher": "Smithsonian Magazine",
+      "quote": "crystallize into a six-ring or hexagonal structure"
+    },
+    {
+      "text": "Temperature and moisture change its growth",
+      "url": "https://www.nesdis.noaa.gov/about/k-12-education/ice-snow/how-do-snowflakes-form",
+      "publisher": "NOAA NESDIS",
+      "quote": "changes in temperature and the amount of water in the air"
+    },
+    {
+      "text": "Each line looks like the other five",
+      "url": "https://www.nesdis.noaa.gov/about/k-12-education/ice-snow/how-do-snowflakes-form",
+      "publisher": "NOAA NESDIS",
+      "quote": "repeated on the five other lines"
+    },
+    {
+      "text": "No two are truly identical",
+      "url": "https://www.nesdis.noaa.gov/about/k-12-education/ice-snow/how-do-snowflakes-form",
+      "publisher": "NOAA NESDIS",
+      "quote": "you will never find two truly identical flakes"
+    }
+  ],
+  "description": "Water molecules freeze into six-sided rings, so snowflakes grow with six sides. Each one takes its own path through the air, so no two truly match.",
+  "tags": [
+    "snowflake",
+    "winter",
+    "ice"
+  ],
+  "approved": false,
+  "tr": {
+    "title": "Kar tanesi neden hep altı köşeli?",
+    "description": "Su molekülleri donarken altıgen halkalar kurar, bu yüzden kar tanesi altı kollu büyür. Her biri havada kendi yolunu izlediği için ikisi asla tam aynı olmaz.",
+    "voice": "1",
+    "speed": 1.05,
+    "say": [
+      "Bir kar tanesinin {kenarlarını|count} {say|sides}. Hep {altı|six} çıkar.",
+      "Bu süs değil. Su {donarken|freezes} molekülleri altıgen {halkalara|rings} {kilitlenir|lock}. Kristal bu şekli {kopyalar|copying}, sonunda {gözle|see} görünür.",
+      "Sonra {düşer|falls}. {Sıcaklık|temperature} ya da {nem|moisture} her değiştiğinde {büyümesi|grows} de değişir.",
+      "Altı {kol|arms} da {aynı|same} havadan birlikte geçer. Bu yüzden her biri diğer {beşine|five} benzer.",
+      "Ama hiçbir {iki|two} tane aynı {yoldan|trip} inmez. O yüzden tam bir {ikizini|twin} {asla|never} bulamazsın.",
+      "Kışla ilgili sırada hangi soruyu cevaplayalım? Yorumlara yaz."
+    ],
+    "labels": {"{}": "{}", "WATER": "SU", "SIX SIDES": "ALTI KENAR", "COLDER": "DAHA SOĞUK", "WETTER": "DAHA NEMLİ", "SAME AIR": "AYNI HAVA", "TWINS?": "İKİZ Mİ?", "NOPE": "YOK", "x{}": "x{}", "PICK THE NEXT ONE": "SIRADAKİNİ SEÇ", "COMMENTS": "YORUMLARA YAZ", "icicles": "buz sarkıtları", "black ice": "gizli buz", "foggy breath": "buharlı nefes"}
+  }
+}

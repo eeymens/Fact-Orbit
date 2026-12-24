@@ -1,0 +1,130 @@
+{
+  "id": "020-greenland-shark",
+  "number": 20,
+  "theme": "biology",
+  "format": "birthday",
+  "title": "This shark is older than the United States",
+  "voice": "af_bella",
+  "speed": 1.05,
+  "look": {
+    "font": "ArchivoBlack-Regular",
+    "display": "ArchivoBlack-Regular",
+    "bg": "#062630",
+    "ink": "#EFFFFB",
+    "accent": "#7CF5D3",
+    "accent2": "#F2A65A",
+    "dim": "#3C6A73",
+    "size": 84,
+    "cut": "iris",
+    "caption": "box"
+  },
+  "music": {
+    "mood": "curious",
+    "seed": 253
+  },
+  "scenes": [
+    {
+      "say": "This kind of shark can be older than the United States.",
+      "visual": "shark_hook",
+      "hold": 0.4
+    },
+    {
+      "say": "It's the Greenland shark. The biggest one scientists tested was about 392 years old, and at least 272.",
+      "visual": "shark_age",
+      "hold": 0.3
+    },
+    {
+      "say": "How do you ask a shark its age? You look in its eye. Some proteins there form before birth and never change, so you can carbon date them.",
+      "visual": "shark_eye",
+      "hold": 0.3
+    },
+    {
+      "say": "It does everything slowly. It grows less than a centimeter a year and swims under 3 kilometers an hour.",
+      "visual": "shark_slow",
+      "hold": 0.3
+    },
+    {
+      "say": "Females start having babies at around 150. So if your aunt asks, you have time.",
+      "visual": "shark_end",
+      "hold": 0.7
+    },
+    {
+      "say": "Who should we meet from the deep sea next? Put your pick in the comments.",
+      "visual": "ask_typing",
+      "params": {
+        "ideas": [
+          "giant squid?",
+          "anglerfish?",
+          "blobfish?"
+        ]
+      },
+      "hold": 0.8
+    }
+  ],
+  "claims": [
+    {
+      "text": "They live to at least 272 years",
+      "url": "https://www.nationalgeographic.com/animals/article/greenland-sharks-animals-science-age",
+      "publisher": "National Geographic",
+      "quote": "can live to at least 272 years"
+    },
+    {
+      "text": "The largest one tested was about 392 years old",
+      "url": "https://www.nationalgeographic.com/animals/article/greenland-sharks-animals-science-age",
+      "publisher": "National Geographic",
+      "quote": "was estimated to be approximately 392 years old"
+    },
+    {
+      "text": "Eye proteins form before birth",
+      "url": "https://oceanservice.noaa.gov/facts/greenland-shark.html",
+      "publisher": "NOAA Ocean Service",
+      "quote": "there are proteins that are formed before birth"
+    },
+    {
+      "text": "Carbon dating those proteins gives the age",
+      "url": "https://oceanservice.noaa.gov/facts/greenland-shark.html",
+      "publisher": "NOAA Ocean Service",
+      "quote": "by carbon-dating these proteins"
+    },
+    {
+      "text": "They grow less than 1 cm a year",
+      "url": "https://oceanservice.noaa.gov/facts/greenland-shark.html",
+      "publisher": "NOAA Ocean Service",
+      "quote": "less than 1 cm per year"
+    },
+    {
+      "text": "Top speed is under 2.9 km/h",
+      "url": "https://oceanservice.noaa.gov/facts/greenland-shark.html",
+      "publisher": "NOAA Ocean Service",
+      "quote": "its top speed is under 2.9 kilometers per hour"
+    },
+    {
+      "text": "Females start breeding at around 150",
+      "url": "https://www.nationalgeographic.com/animals/article/greenland-sharks-animals-science-age",
+      "publisher": "National Geographic",
+      "quote": "around 150 years old"
+    }
+  ],
+  "description": "Greenland sharks live at least 272 years, longer than any other known animal with a backbone. The United States is 250 years old. Scientists read their age from proteins in the eye.",
+  "tags": [
+    "greenland shark",
+    "ocean",
+    "longevity"
+  ],
+  "approved": false,
+  "tr": {
+    "title": "Bu köpek balığı ABD'den yaşlı olabilir",
+    "description": "Grönland köpek balıkları en az 272 yıl yaşayabiliyor. ABD ise 250 yaşında. Yaşları gözlerindeki proteinlerden anlaşılıyor.",
+    "voice": "8",
+    "speed": 1.05,
+    "say": [
+      "Bu {köpek|shark} balığı {Amerika'dan|united|states} bile {yaşlı|older} olabilir.",
+      "Adı {Grönland|greenland} köpek balığı. İncelenenlerin en büyüğü yaklaşık 392 yaşındaydı, en az da 272.",
+      "Köpek balığına {yaşını|age} nasıl sorarsın? {Gözüne|eye} bakarsın. Oradaki bazı {proteinler|proteins} {doğmadan|birth} oluşur ve hiç {değişmez|never}. Yaşları {karbonla|carbon} ölçülür.",
+      "Her şeyi {yavaş|slowly} yapar. Yılda bir {santimden|centimeter} az {uzar|grows}, saatte 3 {kilometreden|kilometers} yavaş {yüzer|swims}.",
+      "Dişiler ancak 150 yaş civarında {yavrular|babies}. Yani {teyzen|aunt} sorarsa daha {vaktin|time} var.",
+      "Derin denizden sırada kiminle tanışalım? Seçimini yorumlara yaz."
+    ],
+    "labels": {"USA: {}": "ABD: {}", "SHARK: {}+": "KÖPEK BALIĞI: {}+", "YEARS OLD": "YAŞINDA", "AT LEAST {}": "EN AZ {}", "BORN HERE": "BURADA DOĞDU", "UNDER 1 cm A YEAR": "YILDA 1 cm'DEN AZ", "UNDER 3 km/h": "3 km/sa ALTI", "{}?!": "{} Mİ?!", "EYE": "GÖZ", "NO RUSH": "ACELEYE GEREK YOK", "NEXT VIDEO?": "SIRADA NE VAR?", "COMMENT IT": "YORUMA YAZ", "giant squid?": "dev kalamar?", "anglerfish?": "fener balığı?", "blobfish?": "damla balığı?"}
+  }
+}

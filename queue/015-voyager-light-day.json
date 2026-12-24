@@ -1,0 +1,117 @@
+{
+  "id": "015-voyager-light-day",
+  "number": 15,
+  "theme": "space",
+  "format": "radio-call",
+  "title": "It takes a whole day to say hi to this",
+  "voice": "am_michael",
+  "speed": 1.06,
+  "look": {
+    "font": "SpaceMono-Bold",
+    "display": "SpaceMono-Bold",
+    "bg": "#060B1A",
+    "ink": "#EAF2FF",
+    "accent": "#FFC857",
+    "accent2": "#4DD0E1",
+    "dim": "#46557A",
+    "size": 80,
+    "cut": "flash"
+  },
+  "music": {
+    "mood": "wonder",
+    "seed": 188
+  },
+  "scenes": [
+    {
+      "say": "This spacecraft is so far away that saying hi takes a whole day.",
+      "visual": "voy_hook",
+      "hold": 0.4
+    },
+    {
+      "say": "Voyager 1 left Earth in 1977. It has been flying away ever since, at about 61,000 kilometers an hour.",
+      "visual": "voy_launch",
+      "hold": 0.3
+    },
+    {
+      "say": "Its radio signal travels at the speed of light. Nothing is faster. And it still needs 24 hours to reach us.",
+      "visual": "voy_signal",
+      "hold": 0.3
+    },
+    {
+      "say": "In November 2026 it passed a full light-day from Earth. That's about 26 billion kilometers.",
+      "visual": "voy_distance",
+      "hold": 0.4
+    },
+    {
+      "say": "So ask it a question on Monday, and the answer lands on Wednesday.",
+      "visual": "voy_reply",
+      "hold": 0.6
+    },
+    {
+      "say": "Which space mission should we follow next? Tell us in the comments.",
+      "visual": "ask_reel",
+      "params": {
+        "ideas": [
+          "James Webb",
+          "Juno",
+          "Hubble"
+        ]
+      },
+      "hold": 0.8
+    }
+  ],
+  "claims": [
+    {
+      "text": "Voyager 1 launched in 1977",
+      "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+      "publisher": "NASA JPL",
+      "quote": "The probe, launched in 1977"
+    },
+    {
+      "text": "It reached one light-day from Earth on 18 November 2026",
+      "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+      "publisher": "NASA JPL",
+      "quote": "has reached one light-day from Earth"
+    },
+    {
+      "text": "A light-day is about 25.9 billion km",
+      "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+      "publisher": "NASA JPL",
+      "quote": "16.1 billion miles (25.9 billion kilometers)"
+    },
+    {
+      "text": "Signals take 24 hours each way",
+      "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+      "publisher": "NASA JPL",
+      "quote": "signals now take 24 hours to reach the spacecraft and 24 hours to reach us"
+    },
+    {
+      "text": "It travels at about 61,155 km/h",
+      "url": "https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/",
+      "publisher": "NASA JPL",
+      "quote": "61,155 kph"
+    }
+  ],
+  "description": "Voyager 1 is now one full light-day away: about 26 billion km. Every message to it takes 24 hours, and so does the reply.",
+  "tags": [
+    "voyager 1",
+    "nasa",
+    "light day"
+  ],
+  "approved": false,
+  "tr": {
+    "title": "Ona selam göndermek tam bir gün sürüyor",
+    "description": "Voyager 1 artık bizden bir ışık günü uzakta: yaklaşık 26 milyar km. Giden mesaj 24 saat sürüyor, cevap da öyle.",
+    "voice": "1",
+    "speed": 1.05,
+    "say": [
+      "Bu uzay {aracı|spacecraft} o kadar uzakta ki {selam|hi} göndermek koca bir {gün|day} sürüyor.",
+      "Voyager 1, 1977'de {Dünya'dan|earth} ayrıldı. O günden beri {saatte|flying} yaklaşık 61.000 {kilometreyle|kilometers} uzaklaşıyor.",
+      "Radyo {sinyali|signal} ışık {hızında|light} gidiyor. Daha hızlısı {yok|nothing}. {Yine|still} de bize ulaşması 24 {saat|hours} {sürüyor|us}.",
+      "Kasım 2026'da tam bir ışık {günü|lightday} uzağa geçti. Yani yaklaşık 26 {milyar|billion} kilometre.",
+      "{Pazartesi|monday} bir {soru|ask} sorsan {cevabı|answer} {çarşamba|wednesday} gelir.",
+      "Sırada hangi uzay görevini anlatalım? Yorumlara yaz."
+    ],
+    "labels": {"HI!": "SELAM!", "ARRIVES TOMORROW": "YARIN VARIR", "LAUNCHED {}": "FIRLATILIŞ {}", "SPEED OF LIGHT": "IŞIK HIZI", "{} h": "{} sa", "EARTH": "DÜNYA", "1 LIGHT-DAY": "1 IŞIK GÜNÜ", "{} BILLION km": "{} MİLYAR km", "MONDAY": "PAZARTESİ", "TUESDAY": "SALI", "WEDNESDAY": "ÇARŞAMBA", "HOW ARE YOU?": "NASILSIN?", "COLD.": "ÜŞÜDÜM.", "{} km/h": "{} km/sa", "NEXT VIDEO:": "SIRADAKİ VİDEO:", "YOU DECIDE": "SEN SEÇ", "James Webb": "James Webb", "Juno": "Juno", "Hubble": "Hubble"}
+  }
+}
