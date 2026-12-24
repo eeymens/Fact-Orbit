@@ -210,8 +210,7 @@ def dial(d, fifty, lighter):
         if v % 50 == 0:
             text(f"{v:+d}".replace("-", "\u2212") if v else "0", .3, red if v == -50 else ink,
                  (1.86 * math.cos(a), -.425, 1.86 * math.sin(a)), (90, 0, 0), .002, "Poppins-SemiBold")
-    text("micrograms", .23, ink, (0, -.425, -.72), (90, 0, 0), .002, "DMSerifDisplay-Regular")
-    text("\u00b5g", .34, ink, (0, -.425, -1.12), (90, 0, 0), .002, "DMSerifDisplay-Regular")
+    text("\u00b5g", .42, ink, (0, -.425, -.72), (90, 0, 0), .002, "DMSerifDisplay-Regular")
     n = group((0, -.5, 0))
     m = tube([(0, 0, -.35), (0, 0, 1.44)], .024, red, parent=n, smooth=False)
     cyl(.12, .12, brass(), (0, -.42, 0), (90, 0, 0), bevel=.03)
@@ -224,7 +223,7 @@ def dial(d, fifty, lighter):
     lamp((4.5, -2.5, -1.5), (0, 0, 0), 1.6, 110, "#86b0e8").visible_glossy = False
     c, aim = camera((-.6, -7, .4), (.15, -.4, .1), 50, 2.2, (.6, -.45, .6))
     move(c, "at", (0, (-1.6, -7.4, -.3)), (d, (.9, -6.2, .75)), ease="SINE", way="EASE_IN_OUT")
-    move(aim, "at", (0, (0, -.4, 0)), (d, (.6, -.4, .45)))
+    move(aim, "at", (0, (.3, -.4, .05)), (d, (.75, -.4, .45)))
     handheld(c, .012, 4)
 
 
@@ -542,24 +541,10 @@ def desk(d, q):
         box(3.5, .008, .0006, plain("#9db4c0", .9), (0, .72 - i * .3, 0), parent=card, bevel=0)
     text("MEASURE NEXT", .37, plain("#a8261c", .8), (0, 1.0, 0), depth=.0006, font="DMSerifDisplay-Regular", parent=card, spacing=1.05)
     for i, s in enumerate(("a second?", "a meter?", "the wind?")):
-        o = text(s, .34, ink, (-1.5, .52 - i * .52, 0), depth=.0006, font="SpaceMono-Bold", parent=card, align="LEFT")
-        n = len(s)
         t0 = .35 + i * .72
-        for j in range(n + 1):
-            o.data.body = s[:j]
-        o.data.body = s
-        cover = box(3.4, .46, .004, paper("#f4ecd8"), (.05, .52 - i * .52, .0008), parent=card, bevel=0)
-        cover.data.transform(__import__("mathutils").Matrix.Translation((1.7, 0, 0)))
-        cover.location.x -= 1.7
-        for j in range(n + 1):
-            cover.location.x = -1.5 + j * .214 - .02
-            cover.keyframe_insert("location", frame=round((t0 + j * .055) * FPS))
-        for c in curves(cover):
-            for p in c.keyframe_points:
-                p.interpolation = "CONSTANT"
-        for t, v in ((0, False), (t0 + n * .055 + .05, True)):
-            cover.hide_render = v
-            cover.keyframe_insert("hide_render", frame=round(t * FPS))
+        for j in range(1, len(s) + 1):                          # typed letter by letter
+            o = text(s[:j], .34, ink, (-1.5, .52 - i * .52, 0), depth=.0006, font="SpaceMono-Bold", parent=card, align="LEFT")
+            show(o, t0 + (j - 1) * .055, t0 + j * .055 if j < len(s) else None)
     # tape measure
     y, k = paint("#e7a91b", .3), plain("#141414", .4)
     tm = group((1.35, 1.75, 0), (0, 0, -28))

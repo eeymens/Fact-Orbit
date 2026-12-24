@@ -442,6 +442,14 @@ def key(o, path, t, v, ease="BEZIER", way=None):
                         p.easing = way
 
 
+def show(o, start, end=None):
+    """Only in the picture between two moments."""
+    for t, hidden in ((-1, True), (start, False), (end, True)):
+        if t is not None:
+            o.hide_render = hidden
+            o.keyframe_insert("hide_render", frame=round(t * FPS))
+
+
 def curves(o):
     a = o.animation_data.action
     for layer in a.layers:
