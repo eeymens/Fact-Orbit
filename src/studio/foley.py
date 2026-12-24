@@ -132,6 +132,11 @@ def make(kind, rng):
     if kind == "plane":
         t = _t(3)
         return (_lowpass(noise(3), 520) + .2 * np.sin(2 * np.pi * 118 * t)) * np.sin(np.pi * t / 3) * .5
+    if kind == "buzz":
+        t = _t(1.3)
+        f = 215 + 18 * np.sin(2 * np.pi * 3.1 * t) + 9 * np.sin(2 * np.pi * 7 * t)
+        x = np.cumsum(f) / SR
+        return _lowpass(2 * (x % 1) - 1, 2400) * np.sin(np.pi * t / 1.3) ** .8 * .16
     if kind == "rain":
         t = _t(3)
         return _highpass(noise(3), 1800) * np.sin(np.pi * t / 3) ** .6 * .09

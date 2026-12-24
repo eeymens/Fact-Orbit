@@ -762,3 +762,209 @@ def cloud_floor(seed=4, n=170, y=5.4, x=6.5, z=(-3.5, 9), c="#e4e9ef"):
     for i in range(n):
         q = r.uniform(.45, 1.25)
         copy(r.choice(bs), (r.uniform(-x, x), y + .5 - q * .45, r.uniform(*z)), (r.random() * 360, r.random() * 360, 0), q)
+
+
+# ---------- leaves, wood, soil ----------
+def leaves(n, size, mat, spots, seed=0, at=(0, 0, 0), parent=None):
+    """Loose leaves filling balls: spots = [(x, y, z, r, flatness)]."""
+    r, v, f = random.Random(seed), [], []
+    w = [q[3] ** 2 for q in spots]
+    for _ in range(n):
+        x, y, z, R, k = r.choices(spots, w)[0]
+        p = Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1))).normalized() * R * r.random() ** .3
+        p = Vector((x + p.x, y + p.y, z + p.z * k))
+        a = Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1))).normalized()
+        b = a.orthogonal().normalized()
+        s, i = size * r.uniform(.6, 1.3), len(v)
+        v += [p - a * s, p + b * s * .7, p + a * s, p - b * s * .7]
+        f.append((i, i + 1, i + 2, i + 3))
+    me = bpy.data.meshes.new("leaves")
+    me.from_pydata(v, [], f)
+    o = bpy.data.objects.new("leaves", me)
+    bpy.context.collection.objects.link(o)
+    return K._done(o, mat, at, parent=parent, smooth=False)
+
+
+def leaf_mat(c1="#d98a12", c2="#f2c02e"):
+    m = K.Mat("leaf", c1, .6)
+    m.color(m.ramp(m.noise(2.4, 3, .7), (.35, c1), (.65, c2)))
+    m.set("Subsurface Weight", .15)
+    return m.m
+
+
+def bark():
+    """White aspen bark with dark eyes and scars."""
+    m = K.Mat("bark", "#e8e4d6", .75)
+    n = m.noise(5, 4, .65, (.7, .7, 3.4))
+    m.color(m.ramp(n, (.3, "#2b2620"), (.38, "#cfc9b8"), (.6, "#eeeade")))
+    return m.bump(n, .4, .02).m
+
+
+def aspen(h, at=(0, 0, 0), seed=0, mb=None, ml=None, n=900):
+    """A tall, thin, golden aspen as one object."""
+    r = random.Random(seed)
+    k = r.uniform(-.05, .05) * h
+    p = [tube([(0, 0, -.05), (k, 0, h * .4), (k * .4, 0, h * .7), (0, 0, h * .84)], h * .021, mb)]
+    for i in range(6):
+        z, a = h * (.42 + i * .08), r.random() * math.tau
+        p.append(tube([(k * .8, 0, z), (h * .1 * math.cos(a), h * .1 * math.sin(a), z + h * .08)], h * .007, mb))
+    q = [(r.uniform(-.07, .07) * h, r.uniform(-.07, .07) * h, h * (.45 + .098 * i), h * (.13 - .01 * i), 1) for i in range(6)]
+    p.append(leaves(n, h * .017, ml, q, seed))
+    bpy.context.view_layer.update()
+    o = join(p)
+    o.location = at
+    return o
+
+
+def soil(c1="#3a2417", c2="#6a452b"):
+    m = K.Mat("soil", c1, .97)
+    n = m.noise(2.2, 5, .7)
+    return m.color(m.ramp(n, (.3, c1), (.7, c2))).bump(m.noise(7, 5, .8), .9, .08).m
+
+
+def deer(s=1.0, at=(0, 0, 0), rot=(0, 0, 0), parent=None):
+    """A clay deer facing +x with its head down. Returns (group, head group)."""
+    g = group(at, rot, parent)
+    g.scale = (s, s, s)
+    m = K.Mat("deer", "#8a5a34", .75)
+    m.color(m.ramp(m.noise(2.2, 4), (.3, "#6e4424"), (.7, "#9c6c3e"))).bump(m.noise(12, 4, .6, (1, 3, 3)), .3, .02)
+    p = [(0, 0, 1.3, .42, 1.5, .85, .95), (.6, 0, 1.36, .36, 1.1, .85, 1), (-.62, 0, 1.36, .36, 1.1, .9, 1), (.95, 0, 1.4, .22, 1.2, .8, 1.1)]
+    for x, y in ((.62, .17), (.55, -.17), (-.72, .19), (-.65, -.19)):
+        p += [(x, y, .98, .17, 1, .8, 1.6), (x + .02, y, .6, .09, .9, .9, 2.2), (x, y, .25, .07, .9, .9, 2.3), (x + .03, y, .05, .075, 1.3, 1, .8)]
+    blob(p, m.m, .045, parent=g)
+    ball(.12, plain("#efe6d6", .8), (-1.05, 0, 1.45), (.8, .8, 1.2), g)
+    h = group((.98, 0, 1.42), (0, 0, 0), g)
+    blob([(.12, 0, .02, .17, 1.4, .8, 1), (.34, 0, .0, .15, 1.3, .8, .95), (.55, 0, -.02, .17, 1.2, .85, .95), (.8, 0, -.07, .1, 1.5, .85, .85)], m.m, .035, parent=h)
+    ball(.055, plain("#17110d", .3), (.93, 0, -.06), parent=h)
+    for y in (-1, 1):
+        ball(.035, plain("#060606", .05), (.62, y * .125, .05), parent=h)
+        ball(.1, m.m, (.42, y * .2, .1), (1.5, .8, .35), h, rot=(y * 30, 0, y * 60))
+        tube([(.45, y * .06, .12), (.4, y * .14, .34), (.5, y * .22, .55)], .02, plain("#d9c7a2", .6), parent=h)
+        tube([(.42, y * .13, .3), (.56, y * .12, .42)], .016, plain("#d9c7a2", .6), parent=h)
+    return g, h
+
+
+def soccer(r=.3, at=(0, 0, 0), parent=None):
+    g = group(at, parent=parent)
+    ball(r, plain("#f1f0ec", .35), parent=g)
+    k, phi = plain("#17181a", .4), (1 + 5 ** .5) / 2
+    for a in (-1, 1):
+        for b in (-1, 1):
+            for v in ((0, a, b * phi), (a, b * phi, 0), (b * phi, 0, a)):
+                v = Vector(v).normalized()
+                o = cyl(r * .33, r * .03, k, v * r * .955, parent=g, bevel=0, n=5)
+                o.rotation_euler = v.to_track_quat("Z", "Y").to_euler()
+    return g
+
+
+# ---------- kitchen ----------
+def honey_mat():
+    return plain("#e39a04", .05, coat_weight=1, subsurface_weight=.2, emission_color=(*rgb("#e08a00"), 1), emission_strength=.14)
+
+
+def jar(s=1.0, at=(0, 0, 0), fill=.78, honey=None, label="HONEY", parent=None):
+    """A glass jar of honey. Returns (group, honey)."""
+    g = group(at, parent=parent)
+    g.scale = (s, s, s)
+    q = cyl(.66, 1.45 * fill, honey or honey_mat(), (0, 0, .06), parent=g, bevel=.05)
+    o = lathe([(.0001, 0), (.66, 0), (.72, .06), (.72, 1.25), (.66, 1.42), (.56, 1.5), (.56, 1.66)], glass((.97, .98, .95), .8), parent=g)
+    o.visible_shadow = False
+    torus(.56, .03, glass(), (0, 0, 1.66), parent=g).visible_shadow = False
+    if label:
+        n, a = 15, math.radians(48)
+        w = [( .727 * math.sin(-a + 2 * a * i / n), -.727 * math.cos(-a + 2 * a * i / n)) for i in range(n + 1)]
+        me = bpy.data.meshes.new("label")
+        me.from_pydata([(x, y, z) for x, y in w for z in (.42, .98)], [], [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(n)])
+        l_ = bpy.data.objects.new("label", me)
+        bpy.context.collection.objects.link(l_)
+        K._done(l_, paper("#f4ead0"), parent=g)
+        for i, ch in enumerate(label):
+            b = math.radians((i - (len(label) - 1) / 2) * 15.5)
+            text(ch, .27, plain("#6a2f12", .8), (.735 * math.sin(b), -.735 * math.cos(b), .7), (90, 0, math.degrees(b)), .003, "LilitaOne-Regular", g)
+    return g, q
+
+
+def lid(s=1.0, at=(0, 0, 0), parent=None, c="#b3281c"):
+    g = group(at, parent=parent)
+    g.scale = (s, s, s)
+    cyl(.64, .22, paint(c, .3), parent=g, bevel=.03)
+    for i in range(40):
+        a = i / 40 * math.tau
+        cyl(.018, .17, paint(c, .3), (.64 * math.cos(a), .64 * math.sin(a), .02), parent=g, bevel=0, n=8)
+    return g
+
+
+def dip(o, *keys):
+    """Shorthand for a position animation that eases in and out."""
+    move(o, "at", *keys, ease="SINE", way="EASE_IN_OUT")
+
+
+# ---------- ice ----------
+def ice(c="#cfe6f7"):
+    return plain(c, .12, coat_weight=1, subsurface_weight=.35, emission_color=(*rgb("#9fc8f0"), 1), emission_strength=.1)
+
+
+def flake(R=1.5, seed=1, mat=None, at=(0, 0, 0), rot=(90, 0, 0), parent=None, th=.07, arms=None):
+    """A snowflake; the seed decides how its six arms look. Stands facing the camera. arms: a list that receives the six arm groups."""
+    g, r, m = group(at, rot, parent), random.Random(seed), mat or ice()
+    br = [(k, r.uniform(.18, .5) * (1.15 - k)) for k in sorted(r.uniform(.28, .92) for _ in range(r.choice((3, 4, 5))))]
+    tip, plate = r.choice((0, 1, 2)), r.uniform(.12, .24)
+    cyl(R * plate, th, m, (0, 0, -th / 2), parent=g, bevel=.012, n=6)
+    cyl(R * plate * .55, th * 1.7, m, (0, 0, -th * .85), parent=g, bevel=.012, n=6)
+    for i in range(6):
+        h = group((0, 0, 0), (0, 0, i * 60), g)
+        box(R, R * .055, th, m, (R / 2, 0, -th / 2), parent=h, bevel=.012)
+        for k, L in br:
+            for y in (-1, 1):
+                q = group((R * k, 0, 0), (0, 0, y * 60), h)
+                box(R * L, R * .04, th * .8, m, (R * L / 2, 0, -th * .4), parent=q, bevel=.01)
+        if tip:
+            cyl(R * (.05 + .035 * tip), th, m, (R, 0, -th / 2), parent=h, bevel=.01, n=6)
+        if arms is not None:
+            arms.append(h)
+    return g
+
+
+def thermometer(at=(0, 0, 0), h=2.6, keys=((0, .5),), rot=(0, 0, 0), parent=None, c="#c9261c"):
+    """A wall thermometer; keys = [(seconds, fill 0..1)]."""
+    g = group(at, rot, parent)
+    box(.62, .1, h + .5, wood("#8a5c34", "#d2a26c", .5), parent=g, bevel=.05)
+    box(.42, .02, h, plain("#f4efe2", .6), (0, -.055, .32), parent=g, bevel=0)
+    red = plain(c, .15)
+    ball(.13, red, (0, -.09, .24), parent=g)
+    o = cyl(.045, h * .9, red, (0, -.09, .3), parent=g, bevel=0)
+    move(o, "scale", *((t, (1, 1, max(.02, v))) for t, v in keys), ease="SINE", way="EASE_IN_OUT")
+    k = plain("#1c1c1c", .7)
+    for i in range(19):
+        box(.12 if i % 3 else .2, .006, .012, k, (.12, -.07, .42 + i * h * .046), parent=g, bevel=0)
+    return g
+
+
+def sunball(r, at=(0, 0, 0), parent=None, power=1.5):
+    """A sun with a surface: yellow in the middle, orange at the rim, slightly mottled."""
+    m = bpy.data.materials.new("sun")
+    m.use_nodes = True
+    t = m.node_tree
+    t.nodes.clear()
+    o, e, w, n, a, c, x = (t.nodes.new(k) for k in ("ShaderNodeOutputMaterial", "ShaderNodeEmission", "ShaderNodeLayerWeight", "ShaderNodeTexNoise",
+                                                    "ShaderNodeMath", "ShaderNodeValToRGB", "ShaderNodeTexCoord"))
+    n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = 3.2 / r, 4
+    t.links.new(x.outputs["Object"], n.inputs["Vector"])
+    w.inputs[0].default_value = .4
+    a.operation, a.inputs[2].default_value = "MULTIPLY_ADD", -.18
+    a.inputs[1].default_value = .4
+    t.links.new(n.outputs[0], a.inputs[0])
+    b = t.nodes.new("ShaderNodeMath")
+    b.operation = "ADD"
+    t.links.new(a.outputs[0], b.inputs[0])
+    t.links.new(w.outputs["Facing"], b.inputs[1])
+    t.links.new(b.outputs[0], c.inputs[0])
+    q = c.color_ramp.elements
+    q[0].position, q[0].color = .1, (*rgb("#ffc93a"), 1)
+    q[1].position, q[1].color = .95, (*rgb("#d8480a"), 1)
+    k = q.new(.5)
+    k.color = (*rgb("#ff9a14"), 1)
+    t.links.new(c.outputs[0], e.inputs[0])
+    e.inputs[1].default_value, e.name = power, "lit"
+    t.links.new(e.outputs[0], o.inputs[0])
+    return ball(r, m, at, parent=parent)
