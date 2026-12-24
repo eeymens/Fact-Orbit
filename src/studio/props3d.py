@@ -642,6 +642,8 @@ def rainbow(R, at=(0, 0, 0), rot=(90, 0, 0), w=.085, parent=None, colors=("#c826
 def draw(o, t0, t1):
     """A tube is drawn from its first point to its last."""
     c = o.data
+    if t1 <= 0:
+        return o
     for t, v in ((0, 0.0), (t0, 0.0), (t1, 1.0)):
         c.bevel_factor_end = v
         c.keyframe_insert("bevel_factor_end", frame=t * FPS)
@@ -726,3 +728,34 @@ def ruler(at=(0, 0, 0), cm=5, w=5.4, h=.95, parent=None):
             text(str(i // 10), .27, k, (x + .13, -.063, .32), (90, 0, 0), .002, "SpaceMono-Bold", r)
     text("cm", .2, k, (cm / 2 - .15, -.063, .15), (90, 0, 0), .002, "SpaceMono-Bold", r)
     return r
+
+
+def bubble(c="#bfe4f2", rim=.9):
+    """See-through in the middle with a pale rim and highlights: a drop you can look into without bending what is inside."""
+    m = flame_mat(c, rim, 3.2)
+    t = m.node_tree
+    mx, tr, e = (next(n for n in t.nodes if n.bl_idname == k) for k in ("ShaderNodeMixShader", "ShaderNodeBsdfTransparent", "ShaderNodeEmission"))
+    for q in list(t.links):
+        if q.to_node == mx and q.to_socket != mx.inputs[0]:
+            t.links.remove(q)
+    t.links.new(tr.outputs[0], mx.inputs[1])
+    t.links.new(e.outputs[0], mx.inputs[2])
+    g, m2, f = (t.nodes.new(k) for k in ("ShaderNodeBsdfGlossy", "ShaderNodeMixShader", "ShaderNodeFresnel"))
+    g.inputs["Roughness"].default_value, f.inputs[0].default_value = .05, 1.33
+    out = next(n for n in t.nodes if n.bl_idname == "ShaderNodeOutputMaterial")
+    t.links.new(f.outputs[0], m2.inputs[0])
+    t.links.new(mx.outputs[0], m2.inputs[1])
+    t.links.new(g.outputs[0], m2.inputs[2])
+    t.links.new(m2.outputs[0], out.inputs[0])
+    return m
+
+
+def cloud_floor(seed=4, n=170, y=5.4, x=6.5, z=(-3.5, 9), c="#e4e9ef"):
+    """A bank of cumulus seen from above, standing up like a wall."""
+    r, m = random.Random(seed), K.Mat("cumulus", c, .95)
+    m.set("Subsurface Weight", .3)
+    m.bump(m.noise(2.2, 4, .7), .7, .12)
+    bs = [ball(1, m.m, (0, 0, -60), lump=.28, seed=i) for i in range(3)]
+    for i in range(n):
+        q = r.uniform(.45, 1.25)
+        copy(r.choice(bs), (r.uniform(-x, x), y + .5 - q * .45, r.uniform(*z)), (r.random() * 360, r.random() * 360, 0), q)
