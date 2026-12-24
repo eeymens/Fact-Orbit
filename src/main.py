@@ -11,6 +11,8 @@
   python -m src.main instagram-ready     say whether `instagram` would do anything, never fails
   python -m src.main try-instagram       everything except publishing: proves the Instagram key works
   python -m src.main instagram           publish the next Reel, once its video is public on YouTube (off by default)
+  python -m src.main instagram-renew     swap the 60-day Instagram key for a fresh one when a week has passed
+  python -m src.main tiktok-pack FOLDER 2027-01-05   videos named after their captions plus a plan, for TikTok Studio
   python -m src.main post                render + upload the approved episodes ahead of their slots (off by default)
 """
 import json
@@ -216,6 +218,22 @@ def cmd_ig_ready(_=None):
     return _tell(bool(ep), f"Next Reel: {ep['id']}." if ep else "Nothing to do: every public video is on Instagram.")
 
 
+def cmd_ig_renew(_=None):
+    from . import instagram
+    print(instagram.renew(datetime.now(timezone.utc)))
+    return 0
+
+
+def cmd_tt_pack(folder=None, first=None):
+    from . import tiktok
+    if not folder or not first:
+        raise SystemExit("Kullanım: python -m src.main tiktok-pack KLASÖR 2027-01-05")
+    out = config.WORK_DIR / "tiktok"
+    n = tiktok.pack(folder, episode.everything(), tiktok.day(first), out)
+    print(f"{n} video hazır: {out}")
+    return 0
+
+
 def cmd_ig_try(_=None):
     """Signs in, hands over the video and lets Instagram check it. The last step, publishing, is not in this command."""
     from . import instagram
@@ -252,7 +270,8 @@ def cmd_draft(key=None):
 
 def main(argv):
     cmd = {"check": cmd_check, "verify": cmd_verify, "stamp": cmd_stamp, "render": cmd_render, "dub": cmd_dub, "draft": cmd_draft, "ready": cmd_ready, "post": cmd_post,
-           "try-upload": cmd_try, "instagram": cmd_ig, "try-instagram": cmd_ig_try, "instagram-ready": cmd_ig_ready}
+           "try-upload": cmd_try, "instagram": cmd_ig, "try-instagram": cmd_ig_try, "instagram-ready": cmd_ig_ready,
+           "instagram-renew": cmd_ig_renew, "tiktok-pack": cmd_tt_pack}
     if not argv or argv[0] not in cmd:
         print(__doc__)
         return 2

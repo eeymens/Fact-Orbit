@@ -18,6 +18,7 @@ Her gün **21.00** ve **02.00**'de (Türkiye, kış saati; New York'ta 13.00 ve 
 | `python -m src.main dub 001` | Aynı videonun Türkçe ses izini `work/turkce/` içine koyar |
 | `python -m src.main draft` | Konu listesinden yapay zekâ taslağı yazar, `drafts/` içine koyar |
 | `python -m src.main try-instagram` | Instagram bağlantısını dener, hiçbir şey paylaşmaz |
+| `python -m src.main tiktok-pack KLASÖR GÜN` | Videoları TikTok Studio'ya toplu yüklemeye hazırlar |
 | `python -m src.main ready` | Yüklenecek bir şey var mı, yoksa neden yok, onu söyler |
 | `python -m src.main try-upload 001` | Bir bölümü **gizli** deneme olarak yükler, sadece YouTube anahtarı ister |
 | `python -m src.main post` | **Onaylı** bölümleri yayın saatleriyle önceden yükler |
@@ -130,10 +131,15 @@ Aynı videolar Reel olarak da çıkabilir. Hat hazır ama **kapalı**: `.github/
 
 **Denemek:** [Instagram](https://github.com/eeymens/Fact-Orbit/actions/workflows/instagram.yml) → **Run workflow** (kutu işaretli kalsın). Instagram videoyu alıp kontrol eder, **hiçbir şey paylaşılmaz**.
 
-**Anahtar 60 gün sürer.** Süresi dolunca çalışma kırmızı olur, 4. ve 5. adımı tekrarlarsın.
+**Anahtar 60 gün sürer ama kendini yeniler.** Çalışma haftada bir Meta'dan tazesini alır (`instagram-renew`), `state/instagram-key.json` içine şifreli yazar. Dosyayı sadece `IG_ACCESS_TOKEN`'ı bilen açabilir. Yenileme uzun süre başarısız olursa, bitmesine 21 gün kala çalışma kırmızı olur, 4. ve 5. adımı tekrarlarsın. Yeni secret girince eski dosya kendiliğinden devre dışı kalır.
 
-## TikTok neden otomatik değil?
-TikTok'un paylaşım API'si, denetimden geçmemiş uygulamanın videolarını [sadece sana görünür](https://developers.tiktok.com/docs/en/content-sharing-guidelines) yapıyor. Kendi hesabına video yükleyen kişisel araçları da denetime kabul etmiyor. Onaylı ve ücretsiz aracı [Buffer](https://buffer.com/pricing) bunu yapabiliyor ama kullanım şartı 18 yaş. O zamana kadar video elle yüklenir. Şifreyle giren botlar hesabı kapattırabildiği için kullanılmaz.
+## TikTok
+**Neden kendiliğinden çıkmıyor?** TikTok'un paylaşım API'si, denetimden geçmemiş uygulamanın videolarını [sadece sana görünür](https://developers.tiktok.com/docs/en/content-sharing-guidelines) yapıyor, kendi hesabına yükleyen kişisel araçları da denetime kabul etmiyor. Onaylı aracılardan [Buffer](https://buffer.com/legal), Postiz ve Upload-Post şartlarında 18 yaş istiyor, Metricool reşit olmayı istiyor, [Zernio](https://zernio.com/privacy-policy) da 18 yaş altına yönelik olmadığını yazıyor. Şifreyle giren botlar hesabı kapattırabildiği için kullanılmaz.
+
+**Şimdiki yol: haftada bir toplu zamanlama**
+1. `python -m src.main tiktok-pack KLASÖR 2027-01-05`, bölüm videolarını (`12-dna.mp4` gibi) `work/tiktok/` içine açıklamasıyla adlandırıp koyar, yanına gün ve saatleri yazar (`plan.txt`).
+2. Bilgisayarda [TikTok Studio](https://www.tiktok.com/tiktokstudio) → dosyaların hepsini seç. Açıklama dosya adından gelir, gelmezse `plan.txt`'den yapıştır.
+3. Her videoda **Schedule** ile plandaki saati seç, **AI-generated content** seçeneğini aç.
 
 ## Geliştirme
 ```

@@ -3,12 +3,14 @@
 A video goes to Instagram only after it is public on YouTube. Meta fetches the file from a public address, so it sits
 in a temporary GitHub release for those minutes. Nothing here can touch the YouTube run.
 """
+import base64
+import hashlib
 import json
 import os
 import subprocess
 import time
 from contextlib import contextmanager
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -16,8 +18,10 @@ import requests
 from . import config
 
 API = "https://graph.instagram.com/v27.0"
+RENEW = "https://graph.instagram.com/refresh_access_token"
+LIFE, EVERY, ALARM = timedelta(days=60), timedelta(days=7), timedelta(days=21)     # a key's life, renewal rhythm, days left that turn a failed renewal red
 HELP = {
-    190: "Instagram anahtarının süresi dolmuş ya da geçersiz (60 gün sürer). README'deki 'Instagram'ı bağlamak' bölümünün 4. adımıyla yenisini üret, IG_ACCESS_TOKEN'ı güncelle.",
+    190: "Instagram anahtarının süresi dolmuş ya da geçersiz (60 gün sürer). README'deki 'Instagram'ı bağlamak' bölümünün 4. ve 5. adımıyla yenisini üret.",
     10: "Uygulamanın paylaşım izni yok. README'deki 'Instagram'ı bağlamak' adımlarını kontrol et.",
     200: "Uygulamanın paylaşım izni yok. README'deki 'Instagram'ı bağlamak' adımlarını kontrol et.",
     9: "Instagram bugünkü paylaşım sınırına ulaştı, sonraki çalışmada yeniden denenir.",
@@ -49,9 +53,76 @@ def caption(ep):
             f"synthetic.{credits}\n\n" + " ".join("#" + t.replace(" ", "") for t in tags))[:2200]
 
 
+def _box():
+    """Only someone who already has the secret IG_ACCESS_TOKEN can open what this closes."""
+    from cryptography.fernet import Fernet
+    return Fernet(base64.urlsafe_b64encode(hashlib.sha256(b"instagram key file\n" + config.IG_ACCESS_TOKEN.encode()).digest()))
+
+
+def _stored():
+    """The renewed key, or None. A new secret cannot open the old file, so it simply takes over."""
+    from cryptography.fernet import InvalidToken
+    if not config.IG_KEY_FILE.exists():
+        return None
+    d = json.loads(config.IG_KEY_FILE.read_text())
+    try:
+        key = _box().decrypt(d["key"].encode()).decode()
+    except InvalidToken:
+        return None
+    return {"key": key, "got": datetime.fromisoformat(d["got"]), "until": datetime.fromisoformat(d["until"])}
+
+
+def _hide(key):
+    """GitHub hides its own secrets in logs, a renewed key has to be named first."""
+    if os.getenv("GITHUB_ACTIONS"):
+        print(f"::add-mask::{key}", flush=True)
+
+
+def _keep(key, got, until):
+    config.IG_KEY_FILE.parent.mkdir(exist_ok=True)
+    config.IG_KEY_FILE.write_text(json.dumps({"key": _box().encrypt(key.encode()).decode(), "got": got.isoformat(timespec="seconds"),
+                                              "until": until.isoformat(timespec="seconds")}, indent=2) + "\n")
+
+
+def token():
+    t = _stored()
+    if not t:
+        return config.IG_ACCESS_TOKEN
+    _hide(t["key"])
+    return t["key"]
+
+
+def renew(now):
+    """Keeps the 60-day key alive: once a week Meta swaps it for a fresh one. Returns a line for the log."""
+    if not config.IG_ACCESS_TOKEN:
+        return "Instagram anahtarı henüz yok."
+    t = _stored()
+    if t and now - t["got"] < EVERY:
+        return f"Instagram anahtarı taze, {t['until']:%d.%m.%Y} gününe kadar geçerli."
+    try:
+        r = requests.get(RENEW, params={"grant_type": "ig_refresh_token", "access_token": t["key"] if t else config.IG_ACCESS_TOKEN}, timeout=60)
+        status, body = r.status_code, r.json()
+    except (requests.RequestException, ValueError) as e:       # its text may hold the address, and the address holds the key
+        status, body = type(e).__name__, {}
+    if body.get("access_token"):
+        _hide(body["access_token"])
+        until = now + timedelta(seconds=int(body.get("expires_in", LIFE.total_seconds())))
+        _keep(body["access_token"], now, until)
+        return f"Instagram anahtarı yenilendi, {until:%d.%m.%Y} gününe kadar geçerli."
+    why = f"(Meta: {status} {str((body.get('error') or {}).get('message', ''))[:200]})"
+    if not t:                                                  # Meta renews a key only after its first 24 hours
+        account()                                              # a dead key stops here with its own message
+        _keep(config.IG_ACCESS_TOKEN, now - EVERY + timedelta(hours=20), now + LIFE)
+        return f"Yeni Instagram anahtarı çalışıyor, ilk yenileme yarın denenecek. {why}"
+    if t["until"] - now > ALARM:
+        return f"Instagram anahtarı bugün yenilenemedi, yarın yine denenecek. {why}"
+    raise SystemExit(f"HATA: Instagram anahtarı {t['until']:%d.%m.%Y} günü bitiyor ve yenilenemiyor. README'deki 'Instagram'ı bağlamak' "
+                     f"bölümünün 4. ve 5. adımıyla yenisini üret. {why}")
+
+
 def call(method, path, **params):
     """One request. The token travels in a header, so it can never end up in a logged address."""
-    r = requests.request(method, f"{API}/{path}", timeout=60, headers={"Authorization": f"Bearer {config.IG_ACCESS_TOKEN}"},
+    r = requests.request(method, f"{API}/{path}", timeout=60, headers={"Authorization": f"Bearer {token()}"},
                          **({"params": params} if method == "GET" else {"data": params}))
     try:
         body = r.json()
