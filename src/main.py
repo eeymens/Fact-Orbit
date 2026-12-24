@@ -103,12 +103,16 @@ def make(ep):
 
 
 def cmd_render(key=None, lang="en"):
+    from .studio import filmed
     for p in queued(key):
         ep = episode.load(p)
         probs = episode.problems(ep, episode.everything()) if p.parent == config.QUEUE_DIR else []
         if probs:
             raise SystemExit(f"{p.name}: " + "; ".join(probs))
         if lang in ("en", "all"):
+            if filmed.is_filmed(ep) and not filmed.here(ep):
+                print(f"{ep['id']}: its film is not finished yet, nothing to show")      # only a preview: `post` stops instead
+                continue
             make(ep)
         if lang in ("tr", "all") and "tr" in ep:
             make(turkish.episode(ep))

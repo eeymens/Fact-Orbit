@@ -17,10 +17,14 @@ def is_filmed(ep):
     return key(ep) in FILMS
 
 
+def here(ep):
+    return (config.FILM_DIR / f"{key(ep)}.mp4").is_file()
+
+
 def fetch(ep, spans, work):
     """Copies the film into the work folder with a cover and a contact sheet. The old drawn version is never a fallback."""
     src = config.FILM_DIR / f"{key(ep)}.mp4"
-    if not src.is_file():
+    if not here(ep):
         raise SystemExit(f"{ep['id']} is a filmed episode and {src.name} is not here. Take it from the branch film-out.")
     sec = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src],
                                capture_output=True, text=True, check=True).stdout)
