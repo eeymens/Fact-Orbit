@@ -2,7 +2,12 @@
 from . import props3d as P
 from .props3d import *          # noqa: F403
 
-RED, ORANGE, YELLOW, LIME, BLUE = "#ff2412", "#ff6a10", "#ffc81e", "#35e04a", "#2348ff"
+RED, ORANGE, YELLOW, LIME, BLUE = "#ff1c0c", "#ff5a08", "#ffbe14", "#22d83c", "#1c3cff"
+VIEW, GLOW = ("Standard", .25), .55         # pure colours, and light that spills a little
+
+def core(c):
+    """The brighter, paler heart of a coloured flame."""
+    return "#" + "".join(f"{int(int(c[i:i + 2], 16) * .55 + 255 * .45):02x}" for i in (1, 3, 5))
 
 
 def plan(at, s):
@@ -40,9 +45,9 @@ def town(snow=True, seed=5):
 def show_(d):
     night(d)
     town(False)
-    burst((-.9, 3.4, 4.5), .25, d, RED, 1.35, 90, 1, 9)
-    burst((1.05, 3.8, 5.3), 1.35, d, LIME, 1.3, 90, 2, 7)
-    burst((-.1, 3.6, 4.2), 2.5, d, YELLOW, 1.5, 100, 3, 8)
+    burst((-.9, 3.4, 4.5), .25, d, RED, 1.35, 90, 1, 2.2)
+    burst((1.05, 3.8, 5.3), 1.35, d, LIME, 1.3, 90, 2, 2.2)
+    burst((-.1, 3.6, 4.2), 2.5, d, YELLOW, 1.5, 100, 3, 2.2)
     c, aim = camera((.4, -8.8, 1.3), (0, 0, 2.55), 40, 3.2, (0, 1, 2.0))
     move(c, "at", (0, (.9, -9.2, 1.2)), (d, (-.4, -8.4, 1.5)), ease="LINEAR")
     handheld(c, .025, 1)
@@ -57,7 +62,7 @@ def burner(at, c, d, t0, label, name, s=1.0):
     cyl(.13, .16, brass(), (0, 0, .3), parent=g)
     cyl(.24, .1, st, (0, 0, .76), parent=g, r2=.3)
     ball(.2, clay("#e8e4da", .9), (0, 0, .87), (1, 1, .4), g, lump=.3)
-    f, m = flame(1.25, (0, 0, .88), d, c, "#fff6e6", 3.2, t0, g, int(abs(at[0]) * 10))
+    f, m = flame(1.25, (0, 0, .88), d, c, core(c), 1.5, t0, g, int(abs(at[0]) * 10))
     x = at
     lp = lamp((x[0], x[1] - .6, 1.7 * s), (x[0], x[1], 0), .3, 0, c, seen=False)
     power_key(lp, (0, 0), (max(.01, t0), 0), (t0 + .15, 75), (d, 55))
@@ -129,9 +134,9 @@ def heat(d, up):
     hot = light_mat("#ffb14a", 1.2)
     e = ball(.15, hot, parent=g)
     spin(e, .8, d, 2.0, 1.6, ((up, up + .4, 1.25), (up + .75, up + 1.15, 1.75)))
-    glow_key(hot, (0, .8), (up, .8), (up + .4, 4), (d, 8))
+    glow_key(hot, (0, .6), (up, .6), (up + .4, 1.3), (d, 1.8))
     for i, x in enumerate((-.55, 0, .55)):
-        flame(1.0 + .25 * (i == 1), (x, -.35, 0), d, "#ff7a1e", "#ffe9b0", 2.6, .05 + i * .06, None, i)
+        flame(1.0 + .25 * (i == 1), (x, -.35, 0), d, "#ff6a14", "#ffd98a", 1.4, .05 + i * .06, None, i)
     lp = lamp((0, -1, .5), (0, 0, 2), .6, 90, "#ff8a30", seen=False)
     c, aim = camera((.5, -8.6, 2.7), (0, 0, 2.25), 42, 2.8, (0, -.4, 2.5))
     move(c, "at", (0, (1.4, -8.8, 3.0)), (d, (-.4, -7.9, 2.4)), ease="LINEAR")
@@ -143,11 +148,11 @@ def release(d, down, light):
     m = paint("#efe9da", .2)
     for R, ph, w in ((.8, 0, 2.4), (.8, math.pi, 2.4), (1.25, .5, 1.7), (1.25, .5 + math.pi, 1.7)):
         spin(ball(.11, m, parent=g), R, d, w, ph)
-    hot = light_mat("#ffb14a", 7)
+    hot = light_mat("#ffb14a", 1.6)
     e = ball(.15, hot, parent=g)
     spin(e, 1.75, d, 1.6, -2.0, ((down, max(down + .4, light), .8),))
-    glow_key(hot, (0, 7), (down, 7), (light, 1), (d, .8))
-    w = light_mat(LIME, 6)                                                     # the light that leaves
+    glow_key(hot, (0, 1.6), (down, 1.6), (light, .7), (d, .6))
+    w = light_mat(LIME, 2)                                                     # the light that leaves
     for k in range(3):
         a = math.radians((28, 62, 118)[k])
         pts = []
@@ -182,15 +187,15 @@ def precise(d, right, miss):
     cyl(.42, .1, plain("#1f252b", .4), parent=g)
     cyl(.11, .85, st, (0, 0, .1), parent=g)
     cyl(.3, .12, st, (0, 0, .95), parent=g, r2=.38)
-    f, m = flame(1.9, (0, 0, 1.05), d, BLUE, "#a9b8ff", 3.4, -1, g, 4)
+    f, m = flame(1.9, (0, 0, 1.05), d, BLUE, "#8f9cff", 1.5, -1, g, 4)
     lit = m.node_tree.nodes["lit"].inputs[0]
     pale = (.62, .72, .95, 1)
     for t, c in ((0, (*rgb("#ff8a3a"), 1)), (max(.02, right - .5), (*rgb("#ff8a3a"), 1)), (right, (*rgb(BLUE), 1)), (miss + .2, (*rgb(BLUE), 1)), (miss + .9, pale), (d + 1, pale)):
         lit.default_value = c
         lit.keyframe_insert("default_value", frame=t * FPS)
     tube([(-1.5, .15, 1.6)] + [(-1.05 + .17 * math.cos(i * .7), .0 + .17 * math.sin(i * .7), 1.55 + i * .012) for i in range(46)] + [(-1.0, .1, 2.2), (-2.4, .3, 2.6)], .03, cu)
-    gg = group((1.0, -.2, 1.9))
-    cyl(.98, .16, brass(), (0, 0, 0), (90, 0, 0), gg, bevel=.04)
+    gg = group((.92, -.2, 1.9))
+    cyl(.98, .16, brass(), (0, .1, 0), (90, 0, 0), gg, bevel=.04)
     cyl(.86, .02, plain("#f1ead8", .6), (0, -.09, 0), (90, 0, 0), gg, bevel=0)
 
     def arc(a0, a1, c, r0=.6, r1=.78, y=-.115):
@@ -223,8 +228,9 @@ def midnight(d, boom):
     board("DEC 31", (0, -.95, 1.02), w=1.2, h=.4, size=.3, posts=False, high=0)
     move(a, "rot", (0, (0, 342, 0)), (max(.1, boom - .1), (0, 360, 0)), (d + 1, (0, 363, 0)), ease="LINEAR")
     move(b, "rot", (0, (0, 358.5, 0)), (max(.1, boom - .1), (0, 360, 0)), ease="LINEAR")
-    burst((-.1, 3.6, 5.0), max(.4, boom), d, BLUE, 1.9, 150, 4, 10)
-    burst((1.4, 5.2, 4.2), max(.4, boom) + .45, d, BLUE, 1.2, 80, 5, 8)
+    burst((-.1, 3.6, 5.0), max(.4, boom), d, BLUE, 1.9, 150, 4, 2.2)
+    burst((1.4, 5.2, 4.2), max(.4, boom) + .45, d, BLUE, 1.2, 80, 5, 2.2)
+    lamp((-1.5, -5, 3), (0, -.9, 1.8), .5, 70, "#ffe2bd")
     flurry(60, 3, d, .02, (3.5, 3, 6), .5, (0, -1, 2.6), light_mat("#dfe8ff", .8))
     c, aim = camera((.4, -8.8, 1.6), (0, 0, 2.65), 40, 3, (0, -.9, 2.1))
     move(c, "at", (0, (.8, -8.0, 1.8)), (d, (-.3, -9.2, 1.5)), ease="LINEAR")
@@ -238,8 +244,9 @@ def nailed(d, boom):
     p, a, b = figure(.95, (-.05, -2.2, 0), (0, 0, 180), coat="#3f6f8a", hood=False)
     for x, s in ((a, -1), (b, 1)):
         move(x, "rot", (0, (0, s * 28, 0)), (max(.05, boom - .05), (0, s * 28, 0)), (boom + .3, (0, s * 150, 0)), (d + .5, (0, s * 142, 0)), ease="SINE", way="EASE_OUT")
-    burst((-1.0, 3.6, 4.7), .05, d, BLUE, 1.2, 90, 6, 8, rise=False)
-    burst((.35, 3.4, 5.1), max(.3, boom), d, BLUE, 2.0, 170, 7, 10)
+    burst((-1.0, 3.6, 4.7), .05, d, BLUE, 1.2, 90, 6, 2.2, rise=False)
+    burst((.35, 3.4, 5.1), max(.3, boom), d, BLUE, 2.0, 170, 7, 2.2)
+    lamp((-2.5, -6, 3), (0, -2.2, 1), .5, 60, "#ffe2bd")
     flurry(60, 4, d, .02, (3.5, 3, 6), .5, (0, -1, 2.6), light_mat("#dfe8ff", .8))
     c, aim = camera((-.4, -9.4, 1.3), (0, 0, 2.75), 40, 3, (0, -1.6, 1.8))
     move(c, "at", (0, (-.8, -9.6, 1.2)), (d, (.4, -9.0, 1.5)), ease="LINEAR")

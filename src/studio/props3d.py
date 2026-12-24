@@ -651,8 +651,8 @@ def draw(o, t0, t1):
     return o
 
 
-def flame_mat(c, power=6.0, edge=1.7):
-    """Bright inside, soft at the edges."""
+def flame_mat(c, power=6.0, edge=1.7, veil=0.0):
+    """Bright inside, soft at the edges. veil: how much shows through even in the middle."""
     m = bpy.data.materials.new("flame")
     m.use_nodes = True
     t = m.node_tree
@@ -664,7 +664,10 @@ def flame_mat(c, power=6.0, edge=1.7):
     p.operation, p.inputs[1].default_value = "POWER", edge
     w.inputs[0].default_value = .35
     t.links.new(w.outputs["Facing"], p.inputs[0])
-    t.links.new(p.outputs[0], mx.inputs[0])
+    r = t.nodes.new("ShaderNodeMapRange")
+    r.inputs["To Min"].default_value = veil
+    t.links.new(p.outputs[0], r.inputs["Value"])
+    t.links.new(r.outputs[0], mx.inputs[0])
     t.links.new(e.outputs[0], mx.inputs[1])
     t.links.new(tr.outputs[0], mx.inputs[2])
     t.links.new(mx.outputs[0], o.inputs[0])
@@ -673,10 +676,10 @@ def flame_mat(c, power=6.0, edge=1.7):
 
 def flame(h, at, d, c="#ff9a3a", core="#fff2d0", power=5.0, t0=0.0, parent=None, seed=0):
     """A flickering flame that lights at t0. Returns (group, outer material)."""
-    g, r, m = group(at, parent=parent), random.Random(seed), flame_mat(c, power)
-    shape = ((.0001, 1), (.05, .86), (.13, .62), (.2, .36), (.2, .18), (.12, .04), (.0001, 0))
+    g, r, m = group(at, parent=parent), random.Random(seed), flame_mat(c, power, 1.5, .3)
+    shape = [(.0001 + .47 * (i / 28) ** .5 * (1 - i / 28) ** 1.15, i / 28) for i in range(29)][::-1]
     a = lathe([(x * h, z * h) for x, z in shape], m, parent=g, n=40)
-    b = lathe([(x * h * .5, z * h * .5) for x, z in shape], flame_mat(core, power * .9, 1.2), parent=g, n=32)
+    b = lathe([(x * h * .55, z * h * .6 + .02) for x, z in shape], flame_mat(core, power * .8, 1.1, .1), parent=g, n=32)
     for o in (a, b):
         o.visible_shadow = False
     move(g, "scale", (0, (.001,) * 3 if t0 > 0 else (1, 1, 1)), (max(.001, t0), (.001,) * 3 if t0 > 0 else (1, 1, 1)), (t0 + .22, (1, 1, 1.12)), ease="SINE")
@@ -701,7 +704,7 @@ def burst(at, t, d, c, R=1.8, n=110, seed=1, power=14, life=2.4, rise=True, size
     for i in range(n):
         z = 1 - 2 * (i + .5) / n
         an = i * 2.399963 + r.uniform(-.1, .1)
-        q = Vector((math.sqrt(1 - z * z) * math.cos(an), math.sqrt(1 - z * z) * math.sin(an), z)) * R * r.uniform(.88, 1.04)
+        q = Vector((math.sqrt(1 - z * z) * math.cos(an), math.sqrt(1 - z * z) * math.sin(an), z)) * R * r.uniform(.88, 1.04) * (.58 if i % 4 == 0 else 1)
         o = copy(a, at)
         o.rotation_euler = q.to_track_quat("Z", "Y").to_euler()
         for f, k, dr, s in ((0, .02, 0, 1), (.14, .5, 0, 5), (.4, .8, .02, 4.5), (.9, .97, .14, 3), (1.6, 1.05, .42, 1.6), (life, 1.08, .8, .01)):

@@ -1,8 +1,9 @@
-"""Before filming: writes the timing. After filming: puts captions, film grain and sound on the frames.
+"""Before filming: writes the timings. After filming: puts captions, film grain and sound on the frames.
 
-    python -m src.studio.finish plan 021 kilogram     -> work/<id>/timing.json, and the pieces to film
-    python -m src.studio.finish join 021 kilogram FRAMES_DIR
+    python -m src.studio.finish plan .github/film.json    -> work/<episode>.json for each film, and the pieces to film
+    python -m src.studio.finish join 021 kilogram FRAMES_DIR [film.mp4]
 """
+import importlib
 import json
 import subprocess
 import sys
@@ -60,6 +61,18 @@ def caption(c, groups, t):
     c.restore()
 
 
+def glow(rgba, amount):
+    """Bright light spills into the air around it, as in a lens."""
+    from scipy.ndimage import gaussian_filter, zoom
+    x = rgba[..., :3].astype(np.float32) / 255
+    small = x[::6, ::6]
+    top = small * np.clip((small.max(2, keepdims=True) - .72) / .28, 0, 1)
+    soft = sum(gaussian_filter(top, (r, r, 0)) * k for r, k in ((3, .9), (11, 1.4)))
+    soft = np.stack([zoom(soft[..., i], 6, order=1)[:H, :W] for i in range(3)], 2) * amount
+    rgba[..., :3] = ((1 - (1 - x) * (1 - np.clip(soft, 0, 1))) * 255).astype(np.uint8)
+    return rgba
+
+
 def join(key, film, frames, dest=None):
     ep, voice, job = _timing(key, film)
     work = config.WORK_DIR / f"{ep['id']}-film"
@@ -75,11 +88,15 @@ def join(key, film, frames, dest=None):
                           "eq=gamma=1.13:saturation=1.05,vignette=PI/9,noise=alls=4:allf=t,scale=out_color_matrix=bt709:out_range=tv",
                           "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "16M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-color_primaries", "bt709",
                           "-color_trc", "bt709", "-colorspace", "bt709", str(work / "picture.mp4")], stdin=subprocess.PIPE)
+    amount = getattr(importlib.import_module(f"src.studio.{film}"), "GLOW", 0)
     surf = skia.Surface(W, H)
     c = surf.getCanvas()
     for i in range(n):
         im = skia.Image.open(str(files[i]))
         c.drawImageRect(im, skia.Rect.MakeWH(W, H), skia.SamplingOptions(skia.CubicResampler.Mitchell()))
+        if amount:
+            lit = glow(surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType), amount)
+            c.drawImage(skia.Image.fromarray(lit, colorType=skia.kRGBA_8888_ColorType), 0, 0)
         caption(c, groups, i / plan.FPS)
         p.stdin.write(surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType).tobytes())
     p.stdin.close()
@@ -97,10 +114,14 @@ def join(key, film, frames, dest=None):
 
 def main(args):
     if args[0] == "plan":
-        ep, _, job = _timing(args[1], args[2])
+        job = json.loads(Path(args[1]).read_text())
         Path("work").mkdir(exist_ok=True)
-        Path("work/timing.json").write_text(json.dumps(job, default=float))
-        print(json.dumps(plan.chunks(job)))
+        pieces = []
+        for f in job["films"]:
+            _, _, timing = _timing(f["episode"], f["film"])
+            Path(f"work/{f['episode']}.json").write_text(json.dumps(timing, default=float))
+            pieces += [{"episode": f["episode"], **p} for p in plan.chunks(timing) if p["shot"] in f.get("only", p["shot"])]
+        print(json.dumps(pieces))
     else:
         join(*args[1:])
 

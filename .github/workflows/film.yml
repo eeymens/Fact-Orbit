@@ -1,29 +1,36 @@
 name: Film
 
-# Films an episode on miniature sets with Blender, many machines side by side. Posts nothing: it has no YouTube secrets.
+# Films episodes on miniature sets with Blender, many machines side by side. Posts nothing: it has no YouTube secrets.
+# .github/film.json: {"films": [{"episode": "015", "film": "voyager", "only": "ab"}], "size": "864x1536", "samples": 18, "base": null}
+# only: film just these shots again; base: the id of the earlier Film run that holds the other frames.
 on:
   push:
     branches: [studio]
     paths: [".github/film.json"]
 
 permissions:
-  contents: write        # only to leave the finished sample on the branch film-out
+  contents: write        # only to leave the finished films on the branch film-out
+  actions: read
 
 jobs:
   plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     outputs:
       pieces: ${{ steps.plan.outputs.pieces }}
+      films: ${{ steps.plan.outputs.films }}
+      base: ${{ steps.plan.outputs.base }}
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
       - id: plan
         run: |
-          python -m src.studio.finish plan $(jq -r .episode .github/film.json) $(jq -r .film .github/film.json) | tee plan.txt
+          python -m src.studio.finish plan .github/film.json | tee plan.txt
           echo "pieces=$(tail -1 plan.txt)" >> "$GITHUB_OUTPUT"
+          echo "films=$(jq -c .films .github/film.json)" >> "$GITHUB_OUTPUT"
+          echo "base=$(jq -r '.base // ""' .github/film.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v5
-        with: { name: timing, path: work/timing.json, retention-days: 3 }
+        with: { name: timing, path: "work/*.json", retention-days: 3 }
 
   film:
     needs: plan
@@ -42,30 +49,52 @@ jobs:
       - uses: actions/download-artifact@v6
         with: { name: timing, path: work }
       - run: >
-          python -m src.studio.shoot work/timing.json ${{ matrix.piece.shot }} frames/${{ matrix.piece.shot }}
+          python -m src.studio.shoot work/${{ matrix.piece.episode }}.json ${{ matrix.piece.shot }} frames/${{ matrix.piece.episode }}/${{ matrix.piece.shot }}
           --frames ${{ matrix.piece.frames }} --size $(jq -r .size .github/film.json) --samples $(jq -r .samples .github/film.json)
       - id: name
         run: echo "n=$(echo '${{ matrix.piece.frames }}' | tr ':' '-')" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v5
         with:
-          name: frames-${{ matrix.piece.shot }}-${{ steps.name.outputs.n }}
+          name: frames-${{ matrix.piece.episode }}-${{ matrix.piece.shot }}-${{ steps.name.outputs.n }}
           path: frames
-          retention-days: 3
+          retention-days: 4
 
   join:
-    needs: film
+    needs: [plan, film]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        film: ${{ fromJson(needs.plan.outputs.films) }}
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
       - uses: actions/download-artifact@v6
-        with: { pattern: "frames-*", path: frames, merge-multiple: true }
-      - run: python -m src.studio.finish join $(jq -r .episode .github/film.json) $(jq -r .film .github/film.json) frames "$PWD/film.mp4"
+        if: needs.plan.outputs.base != ''
+        with:
+          pattern: "frames-${{ matrix.film.episode }}-*"
+          path: frames
+          merge-multiple: true
+          run-id: ${{ needs.plan.outputs.base }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v6
+        with: { pattern: "frames-${{ matrix.film.episode }}-*", path: frames, merge-multiple: true }
+      - run: python -m src.studio.finish join ${{ matrix.film.episode }} ${{ matrix.film.film }} frames/${{ matrix.film.episode }} "$PWD/${{ matrix.film.episode }}.mp4"
       - uses: actions/upload-artifact@v5
-        with: { name: film, path: film.mp4, retention-days: 14 }
-      - name: Leave it on the branch film-out
+        with: { name: "film-${{ matrix.film.episode }}", path: "${{ matrix.film.episode }}.mp4", retention-days: 14 }
+
+  leave:
+    needs: join
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v6
+        with: { pattern: "film-*", path: /tmp/o, merge-multiple: true }
+      - name: Leave them on the branch film-out
         run: |
-          mkdir /tmp/o && cp film.mp4 /tmp/o && cd /tmp/o && git init -q -b film-out && git add . 
-          git -c user.name=fact-orbit-bot -c user.email=actions@users.noreply.github.com commit -qm "Sample film"
+          cd /tmp/o && git init -q -b film-out && git add .
+          git -c user.name=fact-orbit-bot -c user.email=actions@users.noreply.github.com commit -qm "Finished films"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" film-out

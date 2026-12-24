@@ -24,6 +24,8 @@ def main():
     start, end, cues = plan.cuts(job)[a.shot]
     w, h = map(int, a.size.split("x"))
     sc = kit3d.clear(w, h, a.samples)
+    if hasattr(film, "VIEW"):                                   # another colour response, e.g. for a film about coloured light
+        sc.view_settings.view_transform, sc.view_settings.look, sc.view_settings.exposure = film.VIEW[0], "None", film.VIEW[1]
     film.SETS[a.shot](end - start, **cues)
     n0, n1 = round(start * kit3d.FPS), round(end * kit3d.FPS)
     lo, hi, step = 0, n1 - n0, 1
