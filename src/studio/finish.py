@@ -1,0 +1,109 @@
+"""Before filming: writes the timing. After filming: puts captions, film grain and sound on the frames.
+
+    python -m src.studio.finish plan 021 kilogram     -> work/<id>/timing.json, and the pieces to film
+    python -m src.studio.finish join 021 kilogram FRAMES_DIR
+"""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import skia
+
+from .. import audio, captions, config, episode, render, tts
+from ..kit import H, W, font, out
+from . import foley, plan
+
+FONT, SIZE, Y = "ArchivoBlack-Regular", 82, 1400
+
+
+def _episode(key):
+    for d in (config.QUEUE_DIR, config.DONE_DIR, config.DRAFT_DIR):
+        for p in d.glob(f"{key}*.json"):
+            return episode.load(p)
+    raise SystemExit(f"No episode starts with {key}")
+
+
+def _timing(key, film):
+    ep = _episode(key)
+    voice, spans, words = tts.narrate(ep)
+    return ep, voice, {"film": film, "id": ep["id"], "spans": [list(map(float, s)) for s in spans], "words": words}
+
+
+def caption(c, groups, t):
+    """Plain white words that arrive as they are spoken, like a subtitle someone cut by hand."""
+    g = next((g for g in groups if g["start"] - .02 <= t < g["end"]), None)
+    if g is None:
+        return
+    words = [captions.clean(w["word"]) for w in g["words"]]
+    ft = font(FONT, SIZE)
+    gap = SIZE * .3
+    ws = [ft.measureText(w) for w in words]
+    total = sum(ws) + gap * (len(ws) - 1)
+    k = min(1, 900 / total)
+    x = W / 2 - total * k / 2
+    c.save()
+    c.translate(x, Y)
+    c.scale(k, k)
+    x = 0
+    for w, ww, word in zip(words, ws, g["words"]):
+        a = out(t, word["start"] - .06, word["start"] + .06)
+        if a > 0:
+            dy = 10 * (1 - a)
+            for blur, al in ((16, .75), (4, .55)):
+                p = skia.Paint(AntiAlias=True, Color=skia.Color(0, 0, 0, int(255 * al * a)),
+                               MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur))
+                c.drawString(w, x, dy + 3, ft, p)
+            c.drawString(w, x, dy, ft, skia.Paint(AntiAlias=True, Color=skia.Color(250, 246, 236, int(255 * a))))
+        x += ww + gap
+    c.restore()
+
+
+def join(key, film, frames, dest=None):
+    ep, voice, job = _timing(key, film)
+    work = config.WORK_DIR / f"{ep['id']}-film"
+    work.mkdir(parents=True, exist_ok=True)
+    dur = job["spans"][-1][1]
+    n, groups = round(dur * plan.FPS), captions.group(job["words"])
+    files = {int(p.stem): p for p in Path(frames).rglob("*.jpg")}
+    gone = [i for i in range(n) if i not in files]
+    if gone:
+        raise SystemExit(f"{len(gone)} frames are missing, first {gone[:5]}")
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r",
+                          str(plan.FPS), "-i", "-", "-vf",
+                          "noise=alls=7:allf=t,vignette=PI/5.5,scale=out_color_matrix=bt709:out_range=tv",
+                          "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-color_primaries", "bt709",
+                          "-color_trc", "bt709", "-colorspace", "bt709", str(work / "picture.mp4")], stdin=subprocess.PIPE)
+    surf = skia.Surface(W, H)
+    c = surf.getCanvas()
+    for i in range(n):
+        im = skia.Image.open(str(files[i]))
+        c.drawImageRect(im, skia.Rect.MakeWH(W, H), skia.SamplingOptions(skia.CubicResampler.Mitchell()))
+        caption(c, groups, i / plan.FPS)
+        p.stdin.write(surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType).tobytes())
+    p.stdin.close()
+    if p.wait():
+        raise SystemExit("encoder failed")
+    import soundfile as sf
+    m = ep["music"]
+    track = audio.mix(voice, dur, m["mood"], m["seed"], [])
+    sf.write(work / "mix.wav", foley.lay(np.asarray(track), plan.heard(job), m["seed"]), audio.SR)
+    final = Path(dest) if dest else work / "final.mp4"
+    render._ffmpeg(["-i", work / "picture.mp4", "-i", work / "mix.wav", "-c:v", "copy", "-af", render.MASTER, "-ar", "48000",
+                    "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", final])
+    print(final)
+
+
+def main(args):
+    if args[0] == "plan":
+        ep, _, job = _timing(args[1], args[2])
+        Path("work").mkdir(exist_ok=True)
+        Path("work/timing.json").write_text(json.dumps(job, default=float))
+        print(json.dumps(plan.chunks(job)))
+    else:
+        join(*args[1:])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
