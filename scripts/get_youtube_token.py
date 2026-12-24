@@ -1,4 +1,4 @@
-"""YouTube'u Fact Orbit'e bağlar. Bir kere, kendi bilgisayarında çalıştır:
+"""YouTube'u Desk Lamp Sun kanalına bağlar. Bir kere, kendi bilgisayarında çalıştır:
 
     python get_youtube_token.py
 

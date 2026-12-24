@@ -17,7 +17,7 @@ WORK_DIR = ROOT / "work"
 FONT_DIR = ROOT / "assets" / "fonts"
 MODEL_DIR = Path(env("MODEL_DIR", str(Path.home() / ".cache" / "fact-orbit")))
 
-CHANNEL_NAME = env("CHANNEL_NAME", "Fact Orbit")
+CHANNEL_NAME = env("CHANNEL_NAME", "Desk Lamp Sun")
 
 WIDTH, HEIGHT, FPS = 1080, 1920, 30
 
