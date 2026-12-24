@@ -10,7 +10,7 @@ from .props import at, land, oval
 POOP, DARK, LIGHT = "#7A4B25", "#56321A", "#A06A38"
 
 
-def cube(k, x, y, s, rot=0.0, a=1.0, face=False):
+def cube(k, x, y, s, rot=0.0, a=1.0, face=False, edge=False):
     """An isometric brown cube, s = edge."""
     with at(k, x, y, s / 100, rot):
         k.poly([(0, -100), (88, -54), (0, -8), (-88, -54)], LIGHT, a)
@@ -18,6 +18,8 @@ def cube(k, x, y, s, rot=0.0, a=1.0, face=False):
         k.poly([(88, -54), (0, -8), (0, 92), (88, 46)], DARK, a)
         for px, py in ((-60, 0), (-30, 40), (-52, 28), (40, 30), (62, -6), (24, 50)):
             k.circle(px, py, 6, "#C69355", .7 * a)
+        if edge:                                          # a seam, so a wall still reads as single cubes
+            k.line([(-88, -54), (0, -100), (88, -54), (88, 46), (0, 92), (-88, 46), (-88, -54), (0, -8), (88, -54)], "#3B2110", 9)
         if face:
             for d in (-1, 1):
                 k.circle(-44 + d * 17, 8, 9, "#FFFFFF", a)
@@ -83,8 +85,8 @@ def wom_count(k, t, s):
         num = int(tot * smooth(t, n, s.at("day") + .1))
         for i in range(num):                              # a neat stack of 100
             r, c = divmod(i, 10)
-            x, y = 545 + c * 53, 1150 - r * 31
-            cube(k, x, y, 30 * (1 + .4 * (1 - clamp((num - i) / 4))), rng.uniform(-5, 5))
+            x, y = 543 + c * 53, 1150 - r * 46
+            cube(k, x, y, 30 * (1 + .4 * (1 - clamp((num - i) / 4))), rng.uniform(-7, 7), edge=True)
         k.tag(f"TODAY: {num}", W / 2, 285, 126, k.accent, "#FFFFFF", scale=clamp(z * 1.0, 0, 1), r=24)
 
 
