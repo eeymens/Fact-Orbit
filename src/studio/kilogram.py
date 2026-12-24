@@ -218,7 +218,6 @@ def dial(d, fifty, lighter):
     deg = lambda v: (0, -v * .98, 0)  # noqa: E731
     move(n, "rot", (0, deg(0)), (max(.02, fifty - .25), deg(3)), (fifty + .15, deg(-58)), (fifty + .4, deg(-46)),
          (fifty + .62, deg(-52)), (lighter, deg(-50)), (d + .2, deg(-50.6)), ease="SINE", way="EASE_IN_OUT")
-    cyl(R + .1, .012, glass(strength=.7), (0, -.62, 0), (90, 0, 0), bevel=0, n=128)
     box(30, .1, 20, wood("#160b06", "#4a2715"), (0, .4, -9))
     room(.8)
     lamp((-3.6, -4.2, 4), (0, 0, 0), 1.3, 420, "#ffe5bf").visible_glossy = False

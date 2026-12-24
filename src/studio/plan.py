@@ -50,7 +50,7 @@ def heard(job):
     return _film(job)[1]
 
 
-def chunks(job, size=36):
+def chunks(job, size=20):
     """Pieces small enough for one machine each: [{"shot": "a", "frames": "0:36"}]."""
     out = []
     for n, (a, b, _) in cuts(job).items():
