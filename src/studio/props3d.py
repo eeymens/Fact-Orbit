@@ -528,3 +528,201 @@ def ray(at, rot, w, h, c="#6fe0dc", power=.9):
     q.data.transform(Matrix.Translation((0, 0, -h / 2)))
     q.visible_shadow = False
     return q
+
+
+# ---------- little people, houses, planes ----------
+def figure(s=1.0, at=(0, 0, 0), rot=(0, 0, 0), parent=None, coat="#e0a92c", hood=True, skin="#d9a27a", legs="#2c3b52"):
+    """A peg-doll person looking towards -y. Returns (group, right arm, left arm); arms swing with rot."""
+    g = group(at, rot, parent)
+    g.scale = (s, s, s)
+    c, k, b = clay(coat, .5), clay(skin, .5), clay(legs, .6)
+    lathe([(.0001, 1.32), (.17, 1.3), (.22, 1.2), (.3, .85), (.4, .42), (.38, .4), (.0001, .42)], c, parent=g, n=48)
+    for x in (-1, 1):
+        cyl(.1, .4, b, (x * .15, 0, .06), parent=g)
+        ball(.14, plain("#7c2f22" if hood else "#d8dade", .35), (x * .15, -.05, .08), (.9, 1.35, .7), g)
+    ball(.29, k, (0, 0, 1.55), parent=g)
+    if hood:
+        o = ball(.335, c, (0, .05, 1.58), parent=g)
+        ball(.27, k, (0, -.1, 1.55), (.95, .95, 1), g)
+    for x in (-1, 1):
+        ball(.03, plain("#141414", .2), (x * .1, -.36 if hood else -.28, 1.58), parent=g)
+    arms = []
+    for x in (1, -1):
+        h = group((x * .2, 0, 1.16), (0, x * -28, 0), g)
+        cyl(.085, .5, c, (0, 0, -.5), parent=h, bevel=.03)
+        ball(.09, k, (0, 0, -.55), parent=h)
+        arms.append(h)
+    return g, arms[0], arms[1]
+
+
+def astronaut(s=1.0, at=(0, 0, 0), rot=(0, 0, 0), parent=None):
+    g, r, l = figure(s, at, rot, parent, coat="#e9e8e4", hood=False, skin="#e9e8e4", legs="#e9e8e4")
+    ball(.39, plain("#efeeea", .25), (0, .02, 1.6), parent=g)
+    ball(.31, plain("#c98f2c", .06, 1), (0, -.13, 1.6), (1, .9, .82), g)
+    box(.52, .26, .66, plain("#d9d8d3", .5), (0, .3, .72), parent=g, bevel=.05)
+    box(.22, .06, .15, plain("#3a4b5c", .5), (0, -.31, .95), parent=g, bevel=.02)
+    return g, r, l
+
+
+def cloud(s=1.0, at=(0, 0, 0), seed=0, c="#eef0f2", parent=None):
+    r = random.Random(seed)
+    p = [(0, 0, 0, .5, 1.3, .9, .9)] + [(x * .5 + r.uniform(-.1, .1), r.uniform(-.15, .15), r.uniform(-.08, .16) - abs(x) * .06, .42 - abs(x) * .06 + r.uniform(0, .08), 1, .9, .9) for x in (-2, -1, 1, 2)]
+    m = K.Mat("cotton", c, .95)
+    m.set("Subsurface Weight", .3)
+    m.b.inputs["Subsurface Radius"].default_value = (.1, .1, .1)
+    m.bump(m.noise(5, 4, .75), .55, .06)
+    o = blob(p, m.m, .07, at, parent=parent)
+    o.scale = (s, s, s)
+    return o
+
+
+def house(s=1.0, at=(0, 0, 0), rot=(0, 0, 0), wall="#d8c8a8", roof="#8e3b2c", lit=0.0, snow=False, parent=None, w=1.0, h=.8):
+    g = group(at, rot, parent)
+    g.scale = (s, s, s)
+    box(w, .8, h, clay(wall, .8), parent=g, bevel=.02)
+    r = slab([(-w * .62, 0), (w * .62, 0), (0, w * .52)], .98, clay(roof, .7), (0, 0, h), (90, 0, 0), g)
+    if snow:
+        slab([(-w * .6, .06), (0, w * .58), (w * .6, .06), (w * .66, .1), (0, w * .7), (-w * .66, .1)], 1.02, snow_mat(), (0, 0, h), (90, 0, 0), g)
+    win = light_mat("#ffc56b", lit) if lit else plain("#2a3a48", .2)
+    for x in (-w * .24, w * .24):
+        box(.2, .02, .26, win, (x, -.405, h * .42), parent=g, bevel=0)
+        box(.02, .03, .26, plain("#efe6d2", .7), (x, -.41, h * .42), parent=g, bevel=0)
+    return g
+
+
+def airplane(s=1.0, at=(0, 0, 0), rot=(0, 0, 0), parent=None, trim="#c23b2a"):
+    """A toy airliner flying towards +x."""
+    g = group(at, rot, parent)
+    g.scale = (s, s, s)
+    w, t, k = paint("#eceae4", .25), paint(trim, .3), plain("#1d2a36", .15)
+    f = lathe([(.0001, -1.5), (.1, -1.4), (.26, -.8), (.3, -.3), (.3, .8), (.25, 1.15), (.14, 1.36), (.0001, 1.45)], w, parent=g, n=48)
+    f.rotation_euler = (0, math.pi / 2, 0)
+    for y in (-1, 1):
+        slab([(.35, 0), (-.1, y * 1.6), (-.34, y * 1.6), (-.35, 0)], .05, w, (.15, y * .15, -.06), (y * 5, 0, 0), g, .015)
+        slab([(.2, 0), (-.12, y * .6), (-.26, y * .6), (-.2, 0)], .04, w, (-1.22, 0, .08), parent=g, bevel=.012)
+        cyl(.1, .36, t, (.02, y * .72, -.2), (0, 90, 0), g)
+        for i in range(9):
+            box(.07, .02, .08, k, (-.75 + i * .2, y * .295, .05), parent=g, bevel=0)
+    slab([(.25, 0), (-.2, .62), (-.42, .62), (-.25, 0)], .05, t, (-1.2, 0, .18), (90, 0, 0), g, .015)
+    return g
+
+
+# ---------- sky things ----------
+def moon_mat():
+    m = K.Mat("moon", "#a9a59d", .95)
+    v = m.node("ShaderNodeTexVoronoi")
+    v.feature = "SMOOTH_F1"
+    v.inputs["Scale"].default_value = 3.2
+    v.inputs["Smoothness"].default_value = .25
+    m.link(m.coords(), v.inputs["Vector"])
+    pit = m.ramp(v.outputs[0], (.0, .25), (.2, .3), (.27, 1.0), (.36, .55), (1.0, .55))
+    m.color(m.ramp(m.noise(1.5, 4, .6), (.35, "#6f6d69"), (.55, "#a8a49b"), (.75, "#cfcac0")))
+    m.bump(pit, .75, .06)
+    b2 = m.node("ShaderNodeBump")
+    b2.inputs["Strength"].default_value, b2.inputs["Distance"].default_value = .4, .03
+    m.link(m.noise(7, 4, .7), b2.inputs["Height"])
+    old = m.b.inputs["Normal"].links[0].from_socket
+    m.link(old, b2.inputs["Normal"])
+    m.link(b2.outputs[0], m.b.inputs["Normal"])
+    return m.m
+
+
+def moon(r=1.0, at=(0, 0, 0), parent=None, rot=(0, 0, 0)):
+    return ball(r, moon_mat(), at, parent=parent, rot=rot, lump=.0)
+
+
+def rainbow(R, at=(0, 0, 0), rot=(90, 0, 0), w=.085, parent=None, colors=("#c8261e", "#e3722a", "#efc02e", "#3f9a46", "#2f74c0", "#3e3f9c", "#7b3f98"), glow=0.0):
+    """Painted hoops, red outside. Stands up facing the camera; bury the lower half for the usual bow."""
+    g = group(at, rot, parent)
+    for i, c in enumerate(colors):
+        torus(R - i * w * 1.75, w, light_mat(c, glow) if glow else clay(c, .45), parent=g)
+    return g
+
+
+def draw(o, t0, t1):
+    """A tube is drawn from its first point to its last."""
+    c = o.data
+    for t, v in ((0, 0.0), (t0, 0.0), (t1, 1.0)):
+        c.bevel_factor_end = v
+        c.keyframe_insert("bevel_factor_end", frame=t * FPS)
+    show(o, max(.001, t0))
+    return o
+
+
+def flame_mat(c, power=6.0, edge=1.7):
+    """Bright inside, soft at the edges."""
+    m = bpy.data.materials.new("flame")
+    m.use_nodes = True
+    t = m.node_tree
+    t.nodes.clear()
+    o, mx, tr, e, w, p = (t.nodes.new(k) for k in ("ShaderNodeOutputMaterial", "ShaderNodeMixShader", "ShaderNodeBsdfTransparent",
+                                                   "ShaderNodeEmission", "ShaderNodeLayerWeight", "ShaderNodeMath"))
+    e.name = "lit"
+    e.inputs[0].default_value, e.inputs[1].default_value = (*rgb(c), 1), power
+    p.operation, p.inputs[1].default_value = "POWER", edge
+    w.inputs[0].default_value = .35
+    t.links.new(w.outputs["Facing"], p.inputs[0])
+    t.links.new(p.outputs[0], mx.inputs[0])
+    t.links.new(e.outputs[0], mx.inputs[1])
+    t.links.new(tr.outputs[0], mx.inputs[2])
+    t.links.new(mx.outputs[0], o.inputs[0])
+    return m
+
+
+def flame(h, at, d, c="#ff9a3a", core="#fff2d0", power=5.0, t0=0.0, parent=None, seed=0):
+    """A flickering flame that lights at t0. Returns (group, outer material)."""
+    g, r, m = group(at, parent=parent), random.Random(seed), flame_mat(c, power)
+    shape = ((.0001, 1), (.05, .86), (.13, .62), (.2, .36), (.2, .18), (.12, .04), (.0001, 0))
+    a = lathe([(x * h, z * h) for x, z in shape], m, parent=g, n=40)
+    b = lathe([(x * h * .5, z * h * .5) for x, z in shape], flame_mat(core, power * .9, 1.2), parent=g, n=32)
+    for o in (a, b):
+        o.visible_shadow = False
+    move(g, "scale", (0, (.001,) * 3 if t0 > 0 else (1, 1, 1)), (max(.001, t0), (.001,) * 3 if t0 > 0 else (1, 1, 1)), (t0 + .22, (1, 1, 1.12)), ease="SINE")
+    n = int((d - t0) * 9)
+    for i in range(n):
+        t = t0 + .3 + i / 9
+        key(g, "scale", t, (1 + r.uniform(-.07, .07), 1, 1 + r.uniform(-.12, .1)), "SINE")
+        key(g, "rot", t, (0, r.uniform(-4, 4), 0), "SINE")
+    return g, m
+
+
+def burst(at, t, d, c, R=1.8, n=110, seed=1, power=14, life=2.4, rise=True, size=.03):
+    """A firework: a rising spark, then a sphere of sparks that slows down, sinks and goes out."""
+    m, r = light_mat(c, power), random.Random(seed)
+    a = ball(size, m, (0, 0, -70))
+    p0 = Vector(at)
+    if rise:
+        s = copy(a, (at[0], at[1], at[2] - 4.5), (0, 0, 0), 1.2)
+        s.scale = (1, 1, 6)
+        move(s, "at", (max(0, t - .7), (at[0] - .25, at[1], at[2] - 4.6)), (max(.02, t), at), ease="SINE", way="EASE_OUT")
+        show(s, max(.001, t - .7), max(.04, t))
+    for i in range(n):
+        z = 1 - 2 * (i + .5) / n
+        an = i * 2.399963 + r.uniform(-.1, .1)
+        q = Vector((math.sqrt(1 - z * z) * math.cos(an), math.sqrt(1 - z * z) * math.sin(an), z)) * R * r.uniform(.88, 1.04)
+        o = copy(a, at)
+        o.rotation_euler = q.to_track_quat("Z", "Y").to_euler()
+        for f, k, dr, s in ((0, .02, 0, 1), (.14, .5, 0, 5), (.4, .8, .02, 4.5), (.9, .97, .14, 3), (1.6, 1.05, .42, 1.6), (life, 1.08, .8, .01)):
+            tt = t + f
+            if tt < 0:
+                continue
+            key(o, "at", tt, p0 + q * k + Vector((0, 0, -dr)), "LINEAR")
+            key(o, "scale", tt, (min(1, s), min(1, s), s), "LINEAR")
+        show(o, max(.001, t), min(d + 1, t + life))
+    lp = lamp((at[0], at[1] - 1.5, at[2]), (at[0], at[1] - .5, 0), 1.2, 0, c, seen=False)
+    power_key(lp, *((q, v) for q, v in ((max(0, t - .04), 0), (max(.02, t + .06), 420), (t + .7, 200), (t + life, 0))))
+    return m
+
+
+def ruler(at=(0, 0, 0), cm=5, w=5.4, h=.95, parent=None):
+    """A standing ruler facing the camera, centred on `at`; 1 unit is a centimetre."""
+    r, k = group(at, parent=parent), plain("#17130f", .7)
+    box(w, .12, h, wood("#b98a4e", "#e6c48c", .5), parent=r, bevel=.02)
+    for i in range(cm * 10 + 1):
+        b, x = i % 10 == 0, -cm / 2 + i * .1
+        q = .4 if b else (.28 if i % 5 == 0 else .18)
+        box(.014 if b else .008, .004, q, k, (x, -.063, h - q), parent=r, bevel=0)
+        if b:
+            text(str(i // 10), .27, k, (x + .13, -.063, .32), (90, 0, 0), .002, "SpaceMono-Bold", r)
+    text("cm", .2, k, (cm / 2 - .15, -.063, .15), (90, 0, 0), .002, "SpaceMono-Bold", r)
+    return r

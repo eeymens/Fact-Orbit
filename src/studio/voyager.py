@@ -26,16 +26,16 @@ def sun(x=-5, y=-5, z=6, p=900):
 def hi(d):
     """A HI sign crawls along a wire to the probe."""
     space(d, 1)
-    globe(1.5, (-1.35, 0, .55), lon=20)
+    globe(1.4, (-1.45, .5, .5), lon=20)
     v = voyager(.62, (1.05, .5, 4.35), (62, -24, 20))
     move(v, "rot", (0, (62, -24, 20)), (d, (66, -20, 30)), ease="LINEAR")
-    a, b = Vector((-.75, -.7, 1.85)), Vector((.75, -.1, 4.0))
+    a, b = Vector((-.95, -.5, 1.75)), Vector((.75, -.1, 4.0))
     tube([a, b], .012, steel("#c9ced4", .3), smooth=False)
     g = group(a.lerp(b, .1))
     tube([(0, 0, 0), (0, 0, -.22)], .012, steel(), parent=g, smooth=False)
     torus(.05, .012, steel(), (0, 0, 0), (90, 0, 0), g)
     board("HI!", (0, 0, -.88), w=1.1, h=.66, size=.52, posts=False, high=0, parent=g)
-    move(g, "at", (0, a.lerp(b, .12)), (d, a.lerp(b, .3)), ease="LINEAR")
+    move(g, "at", (0, a.lerp(b, .3) + Vector((0, -.12, 0))), (d, a.lerp(b, .5) + Vector((0, -.12, 0))), ease="LINEAR")
     for i in range(int(d * 2) + 1):
         key(g, "rot", i / 2, (0, 5 if i % 2 else -5, 0), "SINE", "EASE_IN_OUT")
     sun()
@@ -81,7 +81,7 @@ def fast(d, v):
     move(g, "at", (0, (-.5, .8, 3.2)), (d, (.35, .2, 3.45)), ease="SINE", way="EASE_OUT")
     move(g, "rot", (0, (68, -38, 14)), (d, (72, -34, 30)), ease="LINEAR")
     counter((0, -1.6, .35), [(0, 60962), (max(.1, v - .6), 60974), (v + .5, 61000), (d, 61000)], 5, .82, (-8, 0, 0), case=paint("#23303c", .35, True))
-    board("km/h", (0, -1.7, -.12), (-8, 0, 0), 1.3, .4, .29, posts=False, high=0)
+    board("km/h", (0, -2.3, -.32), (-8, 0, 0), 1.3, .4, .29, posts=False, high=0)
     sun(-4, -6, 6, 1000)
     c, aim = camera((.3, -9.6, 2.3), (0, 0, 2.15), 40, 2.6, (0, -1.0, 2.2))
     move(c, "at", (0, (-1.0, -9.9, 2.0)), (d, (.7, -9.2, 2.4)), ease="LINEAR")
@@ -122,9 +122,10 @@ def day(d):
     ground("#8a6a44", "#c9a672", 11, 0, .5, .8)
     sky(15, (-1, "#e8a06a"), (3, "#8a5f86"), (8, "#2c2f63"), (15, "#0d1230"), power=.6)
     antenna(1.25, (-.75, 1.2, 0), (0, 0, -18), tilt=38)
-    p = group((.75, -1.1, 0), (0, 0, -8))
+    p = group((.62, -1.1, 0), (0, 0, -8))
     cyl(.06, 1.6, steel("#6d747c", .4), (0, .1, 0), parent=p, bevel=0)
-    g, a, b = clock(1.02, (0, 0, 2.05), parent=p, marks=24, words=(("24 HOURS", -.42, .26),))
+    g, a, b = clock(1.02, (0, 0, 2.05), parent=p, marks=24)
+    board("24 HOURS", (0, -.12, .5), w=1.5, h=.42, size=.32, posts=False, high=0, parent=p)
     move(a, "rot", (0, (0, 0, 0)), (d, (0, 360 * d * .9, 0)), ease="LINEAR")
     move(b, "rot", (0, (0, 0, 0)), (d - .15, (0, 360, 0)), (d + 1, (0, 360, 0)), ease="LINEAR")
     s = lamp((-6, -4, 3), (0, 0, 1.5), .8, 900, "#ffb878")                       # the light of a whole day goes by
@@ -173,7 +174,7 @@ def finish(d, cross):
 def billions(d, n):
     space(d, 9)
     counter((0, -1, 1.05), [(0, 25), (n - .1, 25), (n + .4, 26), (d, 26)], 2, 1.95, case=paint("#8e2f22", .35, True))
-    board("BILLION KM", (0, -1.4, .18), (-6, 0, 0), 2.6, .62, .43, posts=False, high=0)
+    board("BILLION KM", (0, -2.6, .1), (-6, 0, 0), 2.6, .62, .43, posts=False, high=0)
     v = voyager(.42, (1.1, 2, 5.0), (68, -30, 24))
     move(v, "at", (0, (.6, 2, 4.8)), (d, (1.5, 2, 5.1)), ease="LINEAR")
     globe(.34, (-1.5, 1.5, 4.0), lon=20)
@@ -189,8 +190,8 @@ def envelope(ch, at, rot, c="#efe3c8"):
     box(1.05, .74, .035, p, parent=g, bevel=.006)
     for x in (-1, 1):
         tube([(x * .52, .36, .037), (0, -.02, .042)], .006, k, parent=g, smooth=False)
-    cyl(.17, .025, paint("#a8261c", .35), (0, -.03, .035), parent=g)
-    text(ch, .24, plain("#f7e6c8", .6), (0, -.03, .063), depth=.003, font="Anton-Regular", parent=g)
+    cyl(.24, .025, paint("#a8261c", .35), (0, -.03, .035), parent=g)
+    text(ch, .34, plain("#f7e6c8", .6), (0, -.03, .063), depth=.003, font="Anton-Regular", parent=g)
     return g
 
 
@@ -202,18 +203,18 @@ def week(d, mon, wed):
         box(1.2, .8, 1.35, wood("#a8763f", "#dcb67c", .5), parent=g, bevel=.05)
         box(1.02, .03, .95, paper(), (0, -.41, .2), parent=g, bevel=0)
         text(w, .56, plain(cs[i], .7), (0, -.43, .67), (90, 0, 0), .004, "Anton-Regular", g)
-    q = envelope("?", (-1.38, -1.0, 0), (0, 0, 8))
+    q = envelope("?", (-1.32, -1.1, 0), (0, 0, 8))
     move(q, "at", (0, (-1.6, -5.5, .5)), (max(.02, mon - .4), (-1.6, -5.5, .5)), (mon + .1, (-1.38, -1.0, .01)), ease="CUBIC", way="EASE_OUT")
-    v = voyager(.33, (0, 2.8, 4.0), (70, -20, 20))
+    v = voyager(.33, (0, 2.8, 3.3), (70, -20, 20))
     move(v, "rot", (0, (70, -30, 10)), (d, (70, -10, 40)), ease="LINEAR")
-    tube([(0, 2.8, 4.1), (0, 2.8, 9)], .008, steel("#c9ced4"), smooth=False)
+    tube([(0, 2.8, 3.4), (0, 2.8, 9)], .008, steel("#c9ced4"), smooth=False)
     a = envelope("!", (1.38, -1.0, 6), (0, 0, -9), "#f6e8b4")
     move(a, "at", (0, (.4, 1.6, 7)), (wed - .75, (.4, 1.6, 7)), (wed - .3, (.95, -.4, 2.6)), (wed + .05, (1.38, -1.0, .01)), ease="SINE", way="EASE_IN")
     move(a, "rot", (0, (40, -30, 30)), (wed - .75, (40, -30, 30)), (wed - .3, (-25, 20, 0)), (wed + .05, (0, 0, -9)), ease="SINE", way="EASE_IN_OUT")
     lamp((-4, -4, 6), (0, 0, .6), .9, 560, "#ffd9a8")
     lamp((4, 1, 4), (0, 0, .6), 1.6, 220, "#8fb6d6")
-    c, aim = camera((-.2, -8.6, 4.2), (0, 0, 1.0), 40, 2.8, (0, -.6, .7), up=.02)
-    move(c, "at", (0, (-1.2, -8.4, 3.8)), (d, (1.0, -8.2, 4.2)), ease="SINE", way="EASE_IN_OUT")
+    c, aim = camera((-.2, -8.6, 3.6), (0, 0, .95), 44, 2.8, (0, -.6, .7), up=.1)
+    move(c, "at", (0, (-1.1, -8.4, 3.2)), (d, (.9, -8.2, 3.6)), ease="SINE", way="EASE_IN_OUT")
     handheld(c, .012, 8)
 
 

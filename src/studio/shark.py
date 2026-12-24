@@ -147,19 +147,10 @@ def lens(d, birth, date):
     handheld(c, .012, 7)
 
 
-def ruler(d, g):
+def year(d, g):
     """One year of growing."""
     water(d, seed=9, n=40)
-    w = wood("#b98a4e", "#e6c48c", .5)
-    r = group((0, -.7, .9))
-    box(5.4, .12, .95, w, (0, 0, 0), parent=r, bevel=.02)
-    k = plain("#17130f", .7)
-    for i in range(51):
-        b = i % 10 == 0
-        box(.014 if b else .008, .004, .4 if b else (.28 if i % 5 == 0 else .18), k, (-2.5 + i * .1, -.063, .95 - (.4 if b else (.28 if i % 5 == 0 else .18))), parent=r, bevel=0)
-        if b:
-            text(str(i // 10), .27, k, (-2.5 + i * .1 + .13, -.063, .32), (90, 0, 0), .002, "SpaceMono-Bold", r)
-    text("cm", .2, k, (2.35, -.063, .15), (90, 0, 0), .002, "SpaceMono-Bold", r)
+    P.ruler((0, -.7, .9))
     s = P.shark(15, (-7.45, 1.1, 2.7), (0, 0, 0), d, deg=0, res=.05)
     move(s, "at", (0, (-7.6, 1.0, 3.0)), (g, (-7.6, 1.0, 3.0)), (d, (-6.95, 1.0, 3.0)), ease="SINE", way="EASE_IN_OUT")
     a = group((-.5, -.85, 1.95), parent=None)
@@ -227,4 +218,4 @@ def bottle(d):
     handheld(c, .02, 11)
 
 
-SETS = {"a": older, "b": face, "c": cake, "d": eye, "e": lens, "f": ruler, "g": slow, "h": mother, "i": bottle}
+SETS = {"a": older, "b": face, "c": cake, "d": eye, "e": lens, "f": year, "g": slow, "h": mother, "i": bottle}
