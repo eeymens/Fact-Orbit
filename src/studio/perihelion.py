@@ -61,7 +61,7 @@ def freezing(d, sun):
     handheld(c, .025, 1)
 
 
-SUN = Vector((.42, 0, 0))
+SUN = (.42, 0, 0)
 
 
 def orrery(z=1.5, tilt=0):
@@ -70,8 +70,8 @@ def orrery(z=1.5, tilt=0):
     b = brass()
     tube([(1.95 * math.cos(a), 1.8 * math.sin(a), 0) for a in [i / 40 * math.tau for i in range(40)]], .028, b, parent=g, closed=True)
     s = sunball(.5, SUN, g)
-    cyl(.05, z + .3, b, (SUN.x, 0, -z), parent=g)
-    lamp((SUN.x, .4, z + .05), (0, .4, 5), .4, 160, "#ffb75a", seen=False)
+    cyl(.05, z + .3, b, (SUN[0], 0, -z), parent=g)
+    lamp((SUN[0], .4, z + .05), (0, .4, 5), .4, 160, "#ffb75a", seen=False)
     return g
 
 
@@ -111,7 +111,7 @@ def distance(d, n, near):
     g = orrery(1.9, 0)
     earth_on(g, [(0, -40 if near else 140), (max(.4, n - .5), 0 if near else 180), (d, 0 if near else 180)], d, .3)
     x = 1.95 if near else -1.95
-    p = [(SUN.x + (.5 if near else -.5), .1, 1.9), (x - (.3 if near else -.3), .1, 1.9)]
+    p = [(SUN[0] + (.5 if near else -.5), .1, 1.9), (x - (.3 if near else -.3), .1, 1.9)]
     draw(tube(p, .022, light_mat("#ffe2a0", 1.6), smooth=False), max(.05, n - .5), n)
     b = board(["JANUARY" if near else "JULY", "147 million km" if near else "152 million km"], (0, -1.6, .02), w=2.9, h=1.05, size=.42, posts=False, high=0)
     move(b, "at", (0, (0, -4.6, -1.6)), (max(.02, n - .25), (0, -4.6, -1.6)), (n + .15, (0, -1.6, .02)), ease="CUBIC", way="EASE_OUT")
@@ -203,7 +203,7 @@ def spread(d, thin):
             copy(a, (i * .6, j * .6 - .6, 0))
     sky(9, (-1, "#0c1220"), (5, "#22304c"), (12, "#0c1220"), power=.4)
     world(.14, (.6, .7, 1))
-    P0, piv = 78, Vector((-.75, .3, .05))
+    P0, piv = 78, Vector((-.4, .3, .05))
     g = group(piv, (0, 0, 0))
     h = group((0, 0, 2.45), (180, 0, 0), g)
     st = paint("#c23b2a", .3)

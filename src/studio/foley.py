@@ -137,6 +137,35 @@ def make(kind, rng):
         f = 215 + 18 * np.sin(2 * np.pi * 3.1 * t) + 9 * np.sin(2 * np.pi * 7 * t)
         x = np.cumsum(f) / SR
         return _lowpass(2 * (x % 1) - 1, 2400) * np.sin(np.pi * t / 1.3) ** .8 * .16
+    if kind == "ice":                                           # freezing over: many tiny cracks and a shimmer
+        x = make("crackle", rng) * .5
+        for _ in range(7):
+            i = int(rng.uniform(0, .8) * SR)
+            y = _bell(rng.uniform(2600, 5200), ((1, 1), (2.7, .4)), .4, 12) * rng.uniform(.03, .09)
+            x[i:i + len(y)] += y[:len(x) - i]
+        return x
+    if kind == "flat":
+        t = _t(1.1)
+        return np.sin(2 * np.pi * 880 * t) * np.minimum(1, t * 60) * np.minimum(1, (1.1 - t) * 6) * .1
+    if kind == "heart":
+        t = _t(.55)
+        f = lambda u, g: np.where(u > 0, np.sin(2 * np.pi * (58 * u + 2 * (1 - np.exp(-u * 40)))) * np.exp(-np.clip(u, 0, 9) * 20), 0) * g  # noqa: E731
+        return (f(t, 1) + f(t - .22, .7)) * .95
+    if kind == "sugar":
+        x = np.zeros(int(1.6 * SR))
+        for _ in range(60):
+            i = int(rng.uniform(.05, .92) * 1.5 * SR)
+            y = (_highpass(noise(.03), 1500) * np.exp(-_t(.03) * 170) + np.sin(2 * np.pi * rng.uniform(700, 1500) * _t(.03)) * np.exp(-_t(.03) * 150)) * rng.uniform(.1, .4)
+            x[i:i + len(y)] += y[:len(x) - i]
+        return x * .6
+    if kind == "frogs":
+        x = np.zeros(int(2 * SR))
+        for k in range(5):
+            i, f = int(rng.uniform(0, 1.7) * SR), rng.uniform(520, 760)
+            t = _t(.22)
+            y = np.sin(2 * np.pi * f * t) * (.5 + .5 * np.sin(2 * np.pi * 38 * t)) * np.sin(np.pi * t / .22) * .2
+            x[i:i + len(y)] += y[:len(x) - i]
+        return x
     if kind == "rain":
         t = _t(3)
         return _highpass(noise(3), 1800) * np.sin(np.pi * t / 3) ** .6 * .09

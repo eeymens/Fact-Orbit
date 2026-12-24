@@ -95,6 +95,8 @@ jobs:
         with: { pattern: "film-*", path: /tmp/o, merge-multiple: true }
       - name: Leave them on the branch film-out
         run: |
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git clone -q --depth 1 -b film-out "$url" /tmp/b && cp -n /tmp/b/0*.mp4 /tmp/o/ || true      # keep films of earlier runs
           cd /tmp/o && git init -q -b film-out && git add .
           git -c user.name=fact-orbit-bot -c user.email=actions@users.noreply.github.com commit -qm "Finished films"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" film-out
+          git push -qf "$url" film-out

@@ -245,7 +245,7 @@ def shark(L=5.0, at=(0, 0, 0), rot=(0, 0, 0), d=5, parent=None, res=.05, deg=16,
     return g
 
 
-def frog(s=1.0, at=(0, 0, 0), rot=(0, 0, 0), parent=None, c1="#6b4a2a", c2="#b58a55", eyes=True, frost=0.0, legs=True):
+def frog(s=1.0, at=(0, 0, 0), rot=(0, 0, 0), parent=None, c1="#6b4a2a", c2="#b58a55", eyes=True, frost=0.0, skin=None):
     """A wood frog sitting, looking towards -y. Brown, with the dark mask behind the eyes."""
     g = group(at, rot, parent)
     g.scale = (s, s, s)
@@ -256,19 +256,25 @@ def frog(s=1.0, at=(0, 0, 0), rot=(0, 0, 0), parent=None, c1="#6b4a2a", c2="#b58
     if frost:
         mix = m.node("ShaderNodeMix")
         mix.data_type = "RGBA"
-        m.link(m.ramp(m.noise(3.2, 4, .75), (.62 - frost * .45, 0.0), (.78 - frost * .35, 1.0)), mix.inputs["Factor"])
+        k = m.node("ShaderNodeMath")
+        k.operation, k.name = "MULTIPLY", "frost"
+        k.inputs[1].default_value = 1
+        m.link(m.ramp(m.noise(3.2, 4, .75), (.62 - frost * .45, 0.0), (.78 - frost * .35, 1.0)), k.inputs[0])
+        m.link(k.outputs[0], mix.inputs["Factor"])
         m.link(col, mix.inputs[6])
         mix.inputs[7].default_value = (.72, .82, .92, 1)
         m.color(mix.outputs[2])
     p = [(0, .25, .42, .5, 1, 1.2, .8), (0, -.3, .58, .42, 1.1, 1, .75), (0, -.62, .56, .26, 1.35, 1, .7), (0, .62, .32, .34, 1, 1, .8)]
     for x in (-1, 1):
         p += [(x * .27, -.45, .84, .15)]
-        if legs:
+        if True:
             p += [(x * .56, .45, .3, .27, .75, 1.35, .8), (x * .72, .1, .14, .15, .9, 1.4, .8), (x * .74, .3, .06, .12, 1, 2, .5),
                   (x * .8, -.12, .04, .09, 1.2, 1.7, .5), (x * .42, -.45, .28, .13, .8, .9, 1.6), (x * .5, -.6, .06, .1, 1.1, 1.4, .5)]
             for q in (-1, 0, 1):
                 p += [(x * .5 + q * .09, -.75, .03, .045, .8, 2, .6), (x * .82 + q * .1, -.32, .03, .045, .8, 2.2, .6)]
-    blob(p, m.m, .045, parent=g)
+    body = blob(p, skin or m.m, .045, parent=g)
+    if frost:                                              # the frost node can be keyed: melt(g, ...)
+        body["frost"] = 1
     if eyes:
         for x in (-1, 1):
             ball(.115, plain("#c9962e", .1), (x * .33, -.5, .87), parent=g)
@@ -968,3 +974,134 @@ def sunball(r, at=(0, 0, 0), parent=None, power=1.5):
     e.inputs[1].default_value, e.name = power, "lit"
     t.links.new(e.outputs[0], o.inputs[0])
     return ball(r, m, at, parent=parent)
+
+
+def melt(g, *keys):
+    """Fades a frosted frog's frost: (seconds, 0..1)."""
+    for o in g.children:
+        for sl in o.material_slots:
+            n = sl.material.node_tree.nodes.get("frost")
+            if n:
+                for t, v in keys:
+                    n.inputs[1].default_value = v
+                    n.inputs[1].keyframe_insert("default_value", frame=t * FPS)
+
+
+def hop(o, t0, t1, a, b, h=1.0):
+    """One jump from a to b."""
+    a, b = Vector(a), Vector(b)
+    for i in range(9):
+        k = i / 8
+        p = a.lerp(b, k)
+        p.z += h * 4 * k * (1 - k)
+        key(o, "at", t0 + (t1 - t0) * k, p, "LINEAR")
+
+
+def cut_open(objs, at, size, parent=None):
+    """Takes a box-shaped bite out of solids, for showing what is inside."""
+    c = box(*size, None, at, parent=parent, bevel=0)
+    c.hide_render = True
+    for o in objs:
+        m = o.modifiers.new("cut", "BOOLEAN")
+        m.object, m.operation, m.solver = c, "DIFFERENCE", "EXACT"
+    return c
+
+
+def lava(c1="#ff5a0a", c2="#ffd23a", power=1.4, scale=1.6, speed=.35, d=5):
+    """Molten stuff that crawls."""
+    m = bpy.data.materials.new("lava")
+    m.use_nodes = True
+    t = m.node_tree
+    t.nodes.clear()
+    o, e, n, c, x = (t.nodes.new(k) for k in ("ShaderNodeOutputMaterial", "ShaderNodeEmission", "ShaderNodeTexNoise", "ShaderNodeValToRGB", "ShaderNodeTexCoord"))
+    n.noise_dimensions = "4D"
+    n.inputs["Scale"].default_value, n.inputs["Detail"].default_value, n.inputs["Distortion"].default_value = scale, 4, 1.6
+    for s_, v in ((0, 0), (d, speed * d)):
+        n.inputs["W"].default_value = v
+        n.inputs["W"].keyframe_insert("default_value", frame=s_ * FPS)
+    t.links.new(x.outputs["Object"], n.inputs["Vector"])
+    t.links.new(n.outputs[0], c.inputs[0])
+    q = c.color_ramp.elements
+    q[0].position, q[0].color = .34, (*rgb("#6a1204"), 1)
+    q[1].position, q[1].color = .68, (*rgb(c2), 1)
+    q.new(.5).color = (*rgb(c1), 1)
+    t.links.new(c.outputs[0], e.inputs[0])
+    e.inputs[1].default_value, e.name = power, "lit"
+    t.links.new(e.outputs[0], o.inputs[0])
+    return m
+
+
+def compass(s=1.0, at=(0, 0, 0), rot=(0, 0, 0), parent=None):
+    """A brass compass lying flat. Returns (group, needle); turn the needle with rot (0, 0, deg)."""
+    g = group(at, rot, parent)
+    g.scale = (s, s, s)
+    b, k = brass(), plain("#1c1c1c", .7)
+    lathe([(.0001, 0), (1.1, 0), (1.18, .08), (1.18, .34), (1.1, .42), (1.0, .36)], b, parent=g)
+    cyl(1.02, .02, paper("#f3ead2"), (0, 0, .16), parent=g, bevel=0)
+    for i in range(36):
+        q = group((0, 0, .182), (0, 0, i * 10), g)
+        box(.02 if i % 9 else .035, .1 if i % 9 else .16, .002, k, (0, .9, 0), parent=q, bevel=0)
+    for i, ch in enumerate("NESW"):
+        a = math.radians(90 - i * 90)
+        text(ch, .26, plain("#a8261c", .7) if i == 0 else k, (.66 * math.cos(a), .66 * math.sin(a), .182), depth=.002, font="DMSerifDisplay-Regular", parent=g)
+    for i in range(8):
+        slab([(0, .42 if i % 2 == 0 else .26), (.06, .06), (-.06, .06)], .002, plain("#c9983f" if i % 2 else "#7a4a1c", .6), (0, 0, .181), (0, 0, i * 45), g)
+    n = group((0, 0, .27), parent=g)
+    slab([(0, .84), (.09, 0), (-.09, 0)], .02, paint("#c4281c", .25), parent=n)
+    slab([(0, -.84), (.09, 0), (-.09, 0)], .02, steel("#c9d0d6", .2), parent=n)
+    cyl(.07, .05, b, (0, 0, -.01), parent=n)
+    tube([(0, 1.2, .2), (0, 1.34, .2)], .1, b, parent=g, smooth=False)
+    torus(.16, .03, b, (0, 1.52, .2), parent=g)
+    return g, n
+
+
+def chain(pts, n=4):
+    """Fills the gaps of a limb: [(x, y, z, r)] or [(x, y, z, r, sx, sy, sz)] become many overlapping balls for `blob`."""
+    out = []
+    for a, b in zip(pts, pts[1:]):
+        a, b = (*a, 1, 1, 1)[:7], (*b, 1, 1, 1)[:7]
+        out += [tuple(u + (v - u) * i / n for u, v in zip(a, b)) for i in range(n)]
+    return out + [(*pts[-1], 1, 1, 1)[:7]]
+
+
+def polar_map(at=(0, 0, 0), size=7.0, k=2.6, center=(0, 0), land="#c9a86a", sea="#7fa6a8"):
+    """The Arctic seen from above the pole, land raised like thick paper. k: units for 45 degrees of latitude; Greenwich points down."""
+    n = 520
+    v = [(-size / 2 + size * i / n, -size / 2 + size * j / n, 0) for j in range(n + 1) for i in range(n + 1)]
+    f = [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(n) for i in range(n)]
+    me = bpy.data.meshes.new("map")
+    me.from_pydata(v, [], f)
+    uv = me.uv_layers.new()
+    w = [0.0] * (2 * len(me.loops))
+    for i, l_ in enumerate(me.loops):
+        x, y, _ = v[l_.vertex_index]
+        w[2 * i], w[2 * i + 1] = ((x / k + center[0]) + 2) / 4, ((y / k + center[1]) + 2) / 4
+    uv.data.foreach_set("uv", w)
+    o = bpy.data.objects.new("map", me)
+    bpy.context.collection.objects.link(o)
+    im = bpy.data.images.load(str(K.ASSETS / "arctic.png"), check_existing=True)
+    im.colorspace_settings.name = "Non-Color"
+    m = K.Mat("map", sea, .9)
+    t, c, mix = m.node("ShaderNodeTexImage"), m.node("ShaderNodeTexCoord"), m.node("ShaderNodeMix")
+    t.image = im
+    mix.data_type = "RGBA"
+    m.link(c.outputs["UV"], t.inputs[0])
+    m.link(t.outputs[0], mix.inputs["Factor"])
+    fibre = m.noise(5, 5, .7)
+    for s_, q in ((6, sea), (7, land)):
+        dark = "#" + "".join(f"{int(int(q[i:i + 2], 16) * .84):02x}" for i in (1, 3, 5))
+        m.link(m.ramp(fibre, (.35, dark), (.65, q)), mix.inputs[s_])
+    m.color(mix.outputs[2]).bump(m.noise(40, 3, .7), .15, .01)
+    at = (at[0], at[1], at[2] + .036)
+    K._done(o, m.m, at)
+    d, x = o.modifiers.new("d", "DISPLACE"), bpy.data.textures.new("arctic", "IMAGE")
+    x.image = im
+    d.texture, d.texture_coords, d.strength, d.mid_level = x, "UV", .075, 0
+    box(size + .02, size + .02, .03, paper(sea), (at[0], at[1], at[2] - .032), bevel=0)
+    ink = plain("#3a5a5e", .9)
+    c0 = Vector((at[0] - center[0] * k, at[1] - center[1] * k, at[2] + .012))
+    for r in (.222, .444, .667, .889):
+        p = [(c0.x + r * k * math.cos(a), c0.y + r * k * math.sin(a), c0.z) for a in [i / 60 * math.tau for i in range(60)]]
+        if all(abs(q[0] - at[0]) < size / 2 and abs(q[1] - at[1]) < size / 2 for q in p):
+            tube(p, .007, ink, closed=True)
+    return o
