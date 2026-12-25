@@ -1,7 +1,7 @@
 name: Instagram
 
 # Publishes one Reel a run, always a video that is already public on YouTube. Separate from Post Short, so a problem
-# here never stops YouTube. Off until the owner approves: INSTAGRAM_ENABLED is "no" below.
+# here never stops YouTube. On since the owner approved the first seven on 25 December 2026; only releases/ can go out.
 # Every scheduled run checks the key, also while posting is off. A 60-day key is renewed weekly, Unified Login's has no end date.
 # "Run workflow" makes a trial by default: Instagram checks the video, nothing is published.
 on:
@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  INSTAGRAM_ENABLED: "no"
+  INSTAGRAM_ENABLED: "yes"
   IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
   GITHUB_TOKEN: ${{ github.token }}
 
