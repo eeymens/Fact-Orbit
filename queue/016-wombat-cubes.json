@@ -110,7 +110,7 @@
     "animals",
     "weird nature"
   ],
-  "approved": true,
+  "approved": false,
   "tr": {
     "title": "Küp şeklinde kaka yapan tek hayvan",
     "description": "Küp şeklinde kaka yaptığı bilinen tek hayvan vombat. Bağırsağının sert ve esnek kısımları farklı hızda kasılıp köşeleri oluşturuyor.",
@@ -139,9 +139,5 @@
       "narwhal?": "narval?",
       "flamingo?": "flamingo?"
     }
-  },
-  "youtube_id": "zJVyEOw3Slw",
-  "posted_at": "2026-12-24T10:01:42.868009+00:00",
-  "privacy": "public",
-  "publish_at": "2026-12-29T23:00:00+00:00"
+  }
 }

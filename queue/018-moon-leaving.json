@@ -103,7 +103,7 @@
     "apollo",
     "laser"
   ],
-  "approved": true,
+  "approved": false,
   "tr": {
     "title": "Ay bizi terk ediyor",
     "description": "Ay her yıl 3,8 cm uzaklaşıyor. Bunu Apollo astronotlarının bıraktığı yansıtıcılara gönderilen lazerlerden biliyoruz. 57 yılda yaklaşık 2 metre eder.",
@@ -136,9 +136,5 @@
       "eclipses": "tutulmalar",
       "the dark side": "karanlık yüzü"
     }
-  },
-  "youtube_id": "b-zqXZ6dc_c",
-  "posted_at": "2026-12-24T10:04:25.160312+00:00",
-  "privacy": "public",
-  "publish_at": "2026-12-30T23:00:00+00:00"
+  }
 }

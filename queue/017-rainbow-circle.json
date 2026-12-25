@@ -111,7 +111,7 @@
     "light",
     "weather"
   ],
-  "approved": true,
+  "approved": false,
   "tr": {
     "title": "Gökkuşağının sadece yarısını gördün",
     "description": "Gökkuşağı aslında tam bir çemberdir. Yerden bakınca alt kısmını ufuk gizler. Uçaktan bakınca bazen tamamı görünür.",
@@ -140,9 +140,5 @@
       "mirrors": "aynalar",
       "static shock": "statik elektrik"
     }
-  },
-  "youtube_id": "YMyRawGj6C4",
-  "posted_at": "2026-12-24T10:03:04.939108+00:00",
-  "privacy": "public",
-  "publish_at": "2026-12-30T18:00:00+00:00"
+  }
 }

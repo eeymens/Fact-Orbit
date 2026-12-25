@@ -103,7 +103,7 @@
     "nasa",
     "light day"
   ],
-  "approved": true,
+  "approved": false,
   "tr": {
     "title": "Ona selam göndermek tam bir gün sürüyor",
     "description": "Voyager 1 artık bizden bir ışık günü uzakta: yaklaşık 26 milyar km. Giden mesaj 24 saat sürüyor, cevap da öyle.",
@@ -138,9 +138,5 @@
       "Juno": "Juno",
       "Hubble": "Hubble"
     }
-  },
-  "youtube_id": "fkH6CORoUi4",
-  "posted_at": "2026-12-24T10:00:15.159528+00:00",
-  "privacy": "public",
-  "publish_at": "2026-12-29T18:00:00+00:00"
+  }
 }
