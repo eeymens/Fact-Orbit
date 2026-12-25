@@ -104,7 +104,7 @@
     "seasons",
     "perihelion"
   ],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Güneş'e en yakın olduğumuz an kışın",
     "description": "Dünya Güneş'e en çok ocak başında yaklaşır: yaklaşık 147 milyon km. Mevsimleri uzaklık değil, Dünya'nın 23,5 derecelik eğikliği yapar.",
@@ -118,6 +118,25 @@
       "{Avustralya'da|australia} ise tam tersi. Güneş'e en {yakın|closest} an ve {plaj|beach} mevsimi.",
       "Dünya'yla ilgili sırada neyi anlatalım? Yorumlara sor."
     ],
-    "labels": {"JANUARY": "OCAK", "JULY": "TEMMUZ", "{} MILLION km": "{} MİLYON km", "CLOSEST": "EN YAKIN", "DISTANCE": "UZAKLIK", "TILT": "EĞİKLİK", "NORTH": "KUZEY", "SOUTH": "GÜNEY", "{}°": "{}°", "SPREAD THIN": "YAYILMIŞ", "AUSTRALIA": "AVUSTRALYA", "WHY?!": "NEDEN?!", "shape exaggerated": "şekil abartılı", "NEXT VIDEO?": "SIRADA NE VAR?", "COMMENT IT": "YORUMA YAZ", "tides?": "gelgit?", "deserts?": "çöller?", "earthquakes?": "depremler?"}
+    "labels": {
+      "JANUARY": "OCAK",
+      "JULY": "TEMMUZ",
+      "{} MILLION km": "{} MİLYON km",
+      "CLOSEST": "EN YAKIN",
+      "DISTANCE": "UZAKLIK",
+      "TILT": "EĞİKLİK",
+      "NORTH": "KUZEY",
+      "SOUTH": "GÜNEY",
+      "{}°": "{}°",
+      "SPREAD THIN": "YAYILMIŞ",
+      "AUSTRALIA": "AVUSTRALYA",
+      "WHY?!": "NEDEN?!",
+      "shape exaggerated": "şekil abartılı",
+      "NEXT VIDEO?": "SIRADA NE VAR?",
+      "COMMENT IT": "YORUMA YAZ",
+      "tides?": "gelgit?",
+      "deserts?": "çöller?",
+      "earthquakes?": "depremler?"
+    }
   }
 }

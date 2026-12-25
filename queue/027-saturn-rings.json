@@ -111,7 +111,7 @@
     "rings",
     "nasa"
   ],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Satürn halkalarını kaybediyor",
     "description": "Satürn'ün halkaları buz yağmuru olarak gezegene düşüyor: yarım saatte bir olimpik havuz. 300 milyon yıl içinde, belki daha erken yok olabilirler.",
@@ -125,6 +125,23 @@
       "Üstelik halkalar {yeni|new} olabilir. İlk {dinozorlar|dinosaurs} ortaya çıktığında Satürn'ün {belki|might} de {halkası|any} yoktu.",
       "Uzaydan sırada hangi hikâyeyi istersin? Yorumlara yaz."
     ],
-    "labels": {"WATER ICE": "SU BUZU", "DUST": "TOZ", "BOULDER": "KAYA", "RING RAIN": "HALKA YAĞMURU", "{} MIN": "{} DK", "1 OLYMPIC POOL": "1 OLİMPİK HAVUZ", "{} MILLION YEARS": "{} MİLYON YIL", "OR < 100?": "YA DA < 100?", "{} MILLION YEARS AGO": "{} MİLYON YIL ÖNCE", "NO RINGS?": "HALKA YOK MU?", "GOING...": "GİDİYOR...", "NEXT VIDEO:": "SIRADAKİ VİDEO:", "YOU DECIDE": "SEN SEÇ", "Jupiter's storm": "Jüpiter'in fırtınası", "Pluto's heart": "Plüton'un kalbi", "dark matter": "karanlık madde"}
+    "labels": {
+      "WATER ICE": "SU BUZU",
+      "DUST": "TOZ",
+      "BOULDER": "KAYA",
+      "RING RAIN": "HALKA YAĞMURU",
+      "{} MIN": "{} DK",
+      "1 OLYMPIC POOL": "1 OLİMPİK HAVUZ",
+      "{} MILLION YEARS": "{} MİLYON YIL",
+      "OR < 100?": "YA DA < 100?",
+      "{} MILLION YEARS AGO": "{} MİLYON YIL ÖNCE",
+      "NO RINGS?": "HALKA YOK MU?",
+      "GOING...": "GİDİYOR...",
+      "NEXT VIDEO:": "SIRADAKİ VİDEO:",
+      "YOU DECIDE": "SEN SEÇ",
+      "Jupiter's storm": "Jüpiter'in fırtınası",
+      "Pluto's heart": "Plüton'un kalbi",
+      "dark matter": "karanlık madde"
+    }
   }
 }

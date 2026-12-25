@@ -117,7 +117,7 @@
     "animals",
     "alaska"
   ],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Bu kurbağa donuyor, sonra zıplayıp gidiyor",
     "description": "Alaska'daki orman kurbağaları kalpleri durmuş halde sekiz aya kadar donuk kalabiliyor. Karaciğerin ürettiği şeker hücrelerini koruyor, baharda çözülüp gidiyorlar.",
@@ -131,6 +131,24 @@
       "Buzda geçen sekiz {ayın|eight} ardından ilk durağı? Bir {gölet|pond}, kendine {eş|date} aramaya.",
       "Sırada hangi hayvanın süper gücünü anlatalım? Yorumlara yaz."
     ],
-    "labels": {"FROZEN": "DONMUŞ", "MONTH {}": "{}. AY", "CELL": "HÜCRE", "SUGAR": "ŞEKER", "ICE": "BUZ", "HEART": "KALP", "BRAIN": "BEYİN", "LEGS": "BACAKLAR", "ON": "AÇIK", "OFF": "KAPALI", "HI :)": "SELAM :)", "ALASKA": "ALASKA", "WHAT'S NEXT?": "SIRADA NE OLSUN?", "YOU?": "SENCE?", "sticky geckos": "yapışkan geko", "bat sonar": "yarasa sonarı", "electric eels": "elektrikli yılan balığı"}
+    "labels": {
+      "FROZEN": "DONMUŞ",
+      "MONTH {}": "{}. AY",
+      "CELL": "HÜCRE",
+      "SUGAR": "ŞEKER",
+      "ICE": "BUZ",
+      "HEART": "KALP",
+      "BRAIN": "BEYİN",
+      "LEGS": "BACAKLAR",
+      "ON": "AÇIK",
+      "OFF": "KAPALI",
+      "HI :)": "SELAM :)",
+      "ALASKA": "ALASKA",
+      "WHAT'S NEXT?": "SIRADA NE OLSUN?",
+      "YOU?": "SENCE?",
+      "sticky geckos": "yapışkan geko",
+      "bat sonar": "yarasa sonarı",
+      "electric eels": "elektrikli yılan balığı"
+    }
   }
 }

@@ -111,7 +111,7 @@
     "magnetic north",
     "earth"
   ],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Kuzey yer değiştirdi",
     "description": "Manyetik kuzey kutbu Kanada'nın kuzeyinden Sibirya'ya doğru kaydı, bir ara yılda 50 km'den hızlı gitti. Telefon pusulaları bu yüzden en az beş yılda bir yeni harita alıyor.",
@@ -125,6 +125,23 @@
       "Şimdi {Sibirya'ya|siberia} gidiyor. O yüzden {telefonunun|phone} kuzeyi bulduğu harita en az {beş|five} yılda bir yeniden {çiziliyor|redrawn}.",
       "Sırada hangi görünmez kuvveti gösterelim? Yorumlara yaz, çizelim."
     ],
-    "labels": {"N": "K", "S": "G", "NORTH?": "KUZEY?", "CANADA": "KANADA", "SIBERIA": "SİBİRYA", "GREENLAND": "GRÖNLAND", "{} km A YEAR": "YILDA {} km", "LIQUID IRON": "SIVI DEMİR", "NEW MAP": "YENİ HARİTA", "MAGNETIC NORTH": "MANYETİK KUZEY", "CRUST": "KABUK", "NEXT VIDEO?": "SIRADA NE VAR?", "COMMENT IT": "YORUMA YAZ", "gravity?": "yer çekimi?", "static?": "statik elektrik?", "radio waves?": "radyo dalgaları?"}
+    "labels": {
+      "N": "K",
+      "S": "G",
+      "NORTH?": "KUZEY?",
+      "CANADA": "KANADA",
+      "SIBERIA": "SİBİRYA",
+      "GREENLAND": "GRÖNLAND",
+      "{} km A YEAR": "YILDA {} km",
+      "LIQUID IRON": "SIVI DEMİR",
+      "NEW MAP": "YENİ HARİTA",
+      "MAGNETIC NORTH": "MANYETİK KUZEY",
+      "CRUST": "KABUK",
+      "NEXT VIDEO?": "SIRADA NE VAR?",
+      "COMMENT IT": "YORUMA YAZ",
+      "gravity?": "yer çekimi?",
+      "static?": "statik elektrik?",
+      "radio waves?": "radyo dalgaları?"
+    }
   }
 }
