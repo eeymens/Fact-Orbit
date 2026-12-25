@@ -41,6 +41,7 @@ UPLOAD_ENABLED = env("UPLOAD_ENABLED") == "yes"
 # Instagram: a lock and a key of its own
 INSTAGRAM_ENABLED = env("INSTAGRAM_ENABLED") == "yes"
 IG_ACCESS_TOKEN = env("IG_ACCESS_TOKEN")
+IG_ACCOUNT = "desk.lampsun"                              # the only account this repo may post to
 IG_KEY_FILE = ROOT / "state" / "instagram-key.json"     # the renewed key, encrypted with the secret above
 
 # Two public slots a day, UTC: 21:00 and 02:00 in Türkiye, 1 pm and 6 pm in New York (winter time).

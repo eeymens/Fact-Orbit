@@ -29,7 +29,7 @@ def meta(monkeypatch, tmp_path):
 
     def request(method, url, headers, **k):
         m.used.append(headers["Authorization"])
-        return reply(200, {"user_id": "1", "username": "x"}) if m.alive else reply(400, {"error": {"code": 190, "message": "expired"}})
+        return reply(200, {"user_id": "1", "username": config.IG_ACCOUNT}) if m.alive else reply(400, {"error": {"code": 190, "message": "expired"}})
     monkeypatch.setattr(instagram.requests, "get", get)
     monkeypatch.setattr(instagram.requests, "request", request)
     return m
@@ -73,7 +73,7 @@ def test_first_day_is_not_an_error(meta):
 
 def test_dead_key_is_said_at_once(meta):
     meta.answers, meta.alive = [None], False
-    with pytest.raises(SystemExit, match="60 gün"):
+    with pytest.raises(SystemExit, match="geçersiz"):
         instagram.renew(NOW)
     assert not config.IG_KEY_FILE.exists()
 
@@ -91,6 +91,53 @@ def test_failed_renewal_turns_red_only_near_the_end(meta):
 def test_no_secret_is_quiet(meta, monkeypatch):
     monkeypatch.setattr(config, "IG_ACCESS_TOKEN", "")
     assert "henüz yok" in instagram.renew(NOW) and meta.asked == []
+
+
+@pytest.fixture
+def unified(monkeypatch, tmp_path):
+    """Meta's new kind of key: another host, a list of accounts, usually no end date."""
+    monkeypatch.setattr(config, "IG_KEY_FILE", tmp_path / "key.json")
+    monkeypatch.setattr(config, "IG_ACCESS_TOKEN", "EAsecret")
+    u = type("U", (), {"names": ["deadgodsclub", config.IG_ACCOUNT], "info": {"token_type": "bearer"}, "down": None})()
+
+    def reply(body):
+        return type("R", (), {"status_code": 200, "json": lambda s: body})()
+
+    def request(method, url, headers, **k):
+        assert url.startswith("https://graph.facebook.com/v") and headers["Authorization"] == "Bearer EAsecret"
+        return reply({"id": "app"} if url.endswith("/app") else {"data": [{"id": n + "-id", "username": n} for n in u.names]})
+
+    def get(url, params, timeout):
+        assert url == "https://graph.facebook.com/oauth/access_token_info"
+        if u.down:
+            raise u.down
+        return reply(u.info)
+    monkeypatch.setattr(instagram.requests, "request", request)
+    monkeypatch.setattr(instagram.requests, "get", get)
+    return u
+
+
+def test_unified_key_finds_the_channels_own_account(unified):
+    assert instagram.account() == (config.IG_ACCOUNT + "-id", config.IG_ACCOUNT)
+    unified.names = ["deadgodsclub"]
+    with pytest.raises(SystemExit, match="deadgodsclub"):
+        instagram.account()
+
+
+def test_unified_key_needs_no_renewal(unified):
+    assert "Bitiş tarihi yok" in instagram.renew(NOW) and not config.IG_KEY_FILE.exists()
+    unified.info = {"expires_in": 40 * 86400}
+    assert "40 gün" in instagram.renew(NOW)
+
+
+def test_unified_key_near_its_end_turns_red_and_stays_secret(unified):
+    unified.info = {"expires_in": 5 * 86400}
+    with pytest.raises(SystemExit, match="5 gün"):
+        instagram.renew(NOW)
+    unified.down = instagram.requests.ConnectionError("https://x?access_token=EAsecret")
+    with pytest.raises(SystemExit) as e:
+        instagram.renew(NOW)
+    assert "EAsecret" not in str(e.value)
 
 
 def test_tiktok_names_are_captions_and_valid_files():

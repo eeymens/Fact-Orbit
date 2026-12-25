@@ -2,7 +2,7 @@ name: Instagram
 
 # Publishes one Reel a run, always a video that is already public on YouTube. Separate from Post Short, so a problem
 # here never stops YouTube. Off until the owner approves: INSTAGRAM_ENABLED is "no" below.
-# The key lives 60 days: every scheduled run looks whether a week has passed and renews it, also while posting is off.
+# Every scheduled run checks the key, also while posting is off. A 60-day key is renewed weekly, Unified Login's has no end date.
 # "Run workflow" makes a trial by default: Instagram checks the video, nothing is published.
 on:
   schedule:

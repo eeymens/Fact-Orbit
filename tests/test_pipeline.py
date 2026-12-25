@@ -411,7 +411,7 @@ class Meta:
         elif "uploads.github.com" in url:
             status, body = 201, {"browser_download_url": "https://github.com/x/video.mp4"}
         elif path == "me":
-            body = {"user_id": "42", "username": "factorbit"}
+            body = {"user_id": "42", "username": config.IG_ACCOUNT}
         elif path == "42/media" and method == "GET":
             body = {"data": [{"id": "old", "caption": c} for c in self.feed]}
         elif path == "42/media":

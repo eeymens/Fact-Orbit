@@ -120,20 +120,20 @@ Takılırsan:
 Aynı videolar Reel olarak da çıkabilir. Hat hazır ama **kapalı**: `.github/workflows/instagram.yml` içindeki `INSTAGRAM_ENABLED` ilk paylaşım onaylanınca `yes` olur. YouTube akışından ayrı çalışır, biri hata verirse diğeri etkilenmez.
 
 - Sadece YouTube'da **yayınlanmış** videoyu paylaşır, çalışma başına bir tane, en eskiden başlayarak.
-- Meta'nın resmi yolunu kullanır (Instagram API with Instagram Login). Kendi hesabın için uygulama incelemesi gerekmiyor.
+- Meta'nın resmi yolunu kullanır (Instagram API). Kendi hesabın için uygulama incelemesi gerekmiyor.
 - Açıklamada kaynak kurumların adı ve sesin yapay olduğu yazar, videoya Instagram'ın yapay zekâ etiketi konur.
 - Meta videoyu bir internet adresinden aldığı için dosya birkaç dakika geçici bir GitHub sürümünde durur, sonra silinir.
 
 ### Instagram'ı bağlamak
 1. Desk Lamp Sun'ın Instagram hesabı **herkese açık** ve **profesyonel** (Creator) olsun: Ayarlar → Hesap türü ve araçlar → Profesyonel hesaba geç.
 2. Bir Facebook hesabıyla [Meta for Developers](https://developers.facebook.com/apps)'a kaydol, **Create App** de. Instagram kullanım alanını seç, soru gelirse uygulama türü **Business**.
-3. Uygulamada **Instagram → API setup with Instagram login** sayfasını aç, **Add all required permissions**'a bas. **Permissions and features** listesinden `instagram_business_content_publish` iznini de ekle, paylaşım izni bu.
+3. Uygulamanın Dashboard'unda Instagram kullanım alanını (**Customize**) aç, **API setup** ile başlayan sekmeye gir. Hesabını Instagram Tester olarak ekle, daveti Instagram'da kabul et. `instagram_content_publish` paylaşım izni, açık kalsın.
 4. **Generate access tokens** altında Desk Lamp Sun hesabını ekle, giriş yap, izin ver ve çıkan anahtarı kopyala.
 5. [Secrets sayfasında](https://github.com/eeymens/Fact-Orbit/settings/secrets/actions) `IG_ACCESS_TOKEN` adıyla kaydet. Kimseye, Claude'a da gönderme.
 
 **Denemek:** [Instagram](https://github.com/eeymens/Fact-Orbit/actions/workflows/instagram.yml) → **Run workflow** (kutu işaretli kalsın). Instagram videoyu alıp kontrol eder, **hiçbir şey paylaşılmaz**.
 
-**Anahtar 60 gün sürer ama kendini yeniler.** Çalışma haftada bir Meta'dan tazesini alır (`instagram-renew`), `state/instagram-key.json` içine şifreli yazar. Dosyayı sadece `IG_ACCESS_TOKEN`'ı bilen açabilir. Yenileme uzun süre başarısız olursa, bitmesine 21 gün kala çalışma kırmızı olur, 4. ve 5. adımı tekrarlarsın. Yeni secret girince eski dosya kendiliğinden devre dışı kalır.
+**Anahtarla uğraşman gerekmez.** Meta'nın yeni uygulamalarında (Unified Login) anahtarın bitiş tarihi yok, çalışma günde birkaç kez sadece sağlam mı ve `desk.lampsun` hesabına mı ait diye bakar. Eski tür anahtar 60 gün sürer ama kendini yeniler: çalışma haftada bir Meta'dan tazesini alır (`instagram-renew`), `state/instagram-key.json` içine şifreli yazar. Dosyayı sadece `IG_ACCESS_TOKEN`'ı bilen açabilir. Yenileme uzun süre başarısız olursa, bitmesine 21 gün kala çalışma kırmızı olur, 4. ve 5. adımı tekrarlarsın. Yeni secret girince eski dosya kendiliğinden devre dışı kalır.
 
 ## TikTok
 **Neden kendiliğinden çıkmıyor?** TikTok'un paylaşım API'si, denetimden geçmemiş uygulamanın videolarını [sadece sana görünür](https://developers.tiktok.com/docs/en/content-sharing-guidelines) yapıyor, kendi hesabına yükleyen kişisel araçları da denetime kabul etmiyor. Onaylı aracılardan [Buffer](https://buffer.com/legal), Postiz ve Upload-Post şartlarında 18 yaş istiyor, Metricool reşit olmayı istiyor, [Zernio](https://zernio.com/privacy-policy) da 18 yaş altına yönelik olmadığını yazıyor. Şifreyle giren botlar hesabı kapattırabildiği için kullanılmaz.

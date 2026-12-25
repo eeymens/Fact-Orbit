@@ -1,4 +1,7 @@
-"""Publishes a Reel with Meta's own API (Instagram API with Instagram Login), for the owner's own account.
+"""Publishes a Reel with Meta's own API, for the owner's own account.
+
+Meta hands out two kinds of key. Its new apps use Unified Login: the key starts with EA, works on graph.facebook.com and has no
+end date. Older apps use Instagram Login: that key works on graph.instagram.com and lives 60 days. Both are understood here.
 
 A video goes to Instagram only after it is public on YouTube. Meta fetches the file from a public address, so it sits
 in a temporary GitHub release for those minutes. Nothing here can touch the YouTube run.
@@ -17,11 +20,12 @@ import requests
 
 from . import config
 
-API = "https://graph.instagram.com/v27.0"
-RENEW = "https://graph.instagram.com/refresh_access_token"
+UNIFIED, DIRECT = "https://graph.facebook.com", "https://graph.instagram.com"
+VERSION = "v27.0"
+RENEW = f"{DIRECT}/refresh_access_token"
 LIFE, EVERY, ALARM = timedelta(days=60), timedelta(days=7), timedelta(days=21)     # a key's life, renewal rhythm, days left that turn a failed renewal red
 HELP = {
-    190: "Instagram anahtarının süresi dolmuş ya da geçersiz (60 gün sürer). README'deki 'Instagram'ı bağlamak' bölümünün 4. ve 5. adımıyla yenisini üret.",
+    190: "Instagram anahtarının süresi dolmuş ya da geçersiz. README'deki 'Instagram'ı bağlamak' bölümünün 4. ve 5. adımıyla yenisini üret.",
     10: "Uygulamanın paylaşım izni yok. README'deki 'Instagram'ı bağlamak' adımlarını kontrol et.",
     200: "Uygulamanın paylaşım izni yok. README'deki 'Instagram'ı bağlamak' adımlarını kontrol et.",
     9: "Instagram bugünkü paylaşım sınırına ulaştı, sonraki çalışmada yeniden denenir.",
@@ -92,10 +96,36 @@ def token():
     return t["key"]
 
 
+def unified(key):
+    return key.startswith("EA")
+
+
+def _days_left():
+    """Days until a Unified Login key ends, None when it has no end date."""
+    try:
+        app = call("GET", "app", fields="id")["id"]
+        r = requests.get(f"{UNIFIED}/oauth/access_token_info", params={"client_id": app, "access_token": token()}, timeout=60)
+        status, body = r.status_code, r.json()
+    except (requests.RequestException, ValueError) as e:       # its text may hold the address, and the address holds the key
+        status, body = type(e).__name__, {}
+    if status != 200:
+        raise SystemExit(f"HATA: Instagram anahtarının bitiş günü öğrenilemedi. (Meta: {status})")
+    return body["expires_in"] / 86400 if body.get("expires_in") else None
+
+
 def renew(now):
-    """Keeps the 60-day key alive: once a week Meta swaps it for a fresh one. Returns a line for the log."""
+    """Keeps the key alive: a 60-day key is swapped for a fresh one every week, one without an end is only checked."""
     if not config.IG_ACCESS_TOKEN:
         return "Instagram anahtarı henüz yok."
+    if unified(token()):
+        _, name = account()
+        left = _days_left()
+        if left is None:
+            return f"Instagram anahtarı çalışıyor ({name}). Bitiş tarihi yok, yenilemek gerekmiyor."
+        if left > ALARM.days:
+            return f"Instagram anahtarı çalışıyor ({name}), {left:.0f} gün daha geçerli."
+        raise SystemExit(f"HATA: Instagram anahtarının bitmesine {left:.0f} gün kaldı ve bu tür anahtar kendini yenileyemiyor. README'deki "
+                         "'Instagram'ı bağlamak' bölümünün 4. ve 5. adımıyla yenisini üret.")
     t = _stored()
     if t and now - t["got"] < EVERY:
         return f"Instagram anahtarı taze, {t['until']:%d.%m.%Y} gününe kadar geçerli."
@@ -122,7 +152,8 @@ def renew(now):
 
 def call(method, path, **params):
     """One request. The token travels in a header, so it can never end up in a logged address."""
-    r = requests.request(method, f"{API}/{path}", timeout=60, headers={"Authorization": f"Bearer {token()}"},
+    key = token()
+    r = requests.request(method, f"{UNIFIED if unified(key) else DIRECT}/{VERSION}/{path}", timeout=60, headers={"Authorization": f"Bearer {key}"},
                          **({"params": params} if method == "GET" else {"data": params}))
     try:
         body = r.json()
@@ -179,8 +210,16 @@ def prepare(me, url, ep, thumb):
 
 
 def account():
-    a = call("GET", "me", fields="user_id,username,account_type")
-    return a["user_id"], a["username"]
+    """(id, name) of the channel's own account. Another channel's key stops here."""
+    if unified(token()):
+        found = [(a["id"], a["username"]) for a in call("GET", "me/assigned_instagram_accounts", fields="id,username").get("data", [])]
+    else:
+        a = call("GET", "me", fields="user_id,username,account_type")
+        found = [(a["user_id"], a["username"])]
+    for me, name in found:
+        if name == config.IG_ACCOUNT:
+            return me, name
+    raise SystemExit(f"HATA: Bu Instagram anahtarı {config.IG_ACCOUNT} hesabının değil. Anahtarın hesabı: {', '.join(n for _, n in found) or 'yok'}.")
 
 
 def already_up(me, ep):
