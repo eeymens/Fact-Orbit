@@ -3,6 +3,7 @@ from . import props3d as P
 from .props3d import *          # noqa: F403
 
 GREEN = "#36ff6a"
+CAPTION = {"f": 1590, "i": 1520, "j": 1570}        # shots with a sign or counter where the words usually stand
 
 
 def plan(at, s):

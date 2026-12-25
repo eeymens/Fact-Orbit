@@ -1,1 +1,84 @@
-{"films": [{"episode": "021", "film": "kilogram"}, {"episode": "026", "film": "frog"}, {"episode": "027", "film": "saturn"}, {"episode": "028", "film": "north"}], "size": "864x1536", "samples": 18, "base": null}
+{
+ "films": [
+  {
+   "episode": "015",
+   "film": "voyager",
+   "only": "",
+   "base": 51666348483
+  },
+  {
+   "episode": "016",
+   "film": "wombat",
+   "only": "",
+   "base": 51666348483
+  },
+  {
+   "episode": "017",
+   "film": "rainbow",
+   "only": "",
+   "base": 51666348483
+  },
+  {
+   "episode": "018",
+   "film": "moon",
+   "only": "",
+   "base": 51666348483
+  },
+  {
+   "episode": "019",
+   "film": "fireworks",
+   "only": "",
+   "base": 51666348483
+  },
+  {
+   "episode": "020",
+   "film": "shark",
+   "only": "d",
+   "base": 51670123039
+  },
+  {
+   "episode": "022",
+   "film": "pando",
+   "only": "",
+   "base": 51670123039
+  },
+  {
+   "episode": "023",
+   "film": "honey",
+   "only": "",
+   "base": 51670123039
+  },
+  {
+   "episode": "024",
+   "film": "perihelion",
+   "only": "",
+   "base": 51670123039
+  },
+  {
+   "episode": "025",
+   "film": "snowflake",
+   "only": "",
+   "base": 51670123039
+  },
+  {
+   "episode": "026",
+   "film": "frog",
+   "only": "",
+   "base": 51670159717
+  },
+  {
+   "episode": "027",
+   "film": "saturn",
+   "only": "b",
+   "base": 51670159717
+  },
+  {
+   "episode": "028",
+   "film": "north",
+   "only": "d",
+   "base": 51670159717
+  }
+ ],
+ "size": "864x1536",
+ "samples": 18
+}

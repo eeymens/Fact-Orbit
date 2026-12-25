@@ -1,4 +1,5 @@
 """The filmed episodes: every shot follows the last one, every cue falls inside its shot, every sound exists. No Blender needed."""
+import importlib
 import json
 import subprocess
 
@@ -19,10 +20,12 @@ def test_film_plan(key):
     assert job["film"] == FILMS[key]
     end = 0
     for name, (a, b, cues) in plan.cuts(job).items():
-        assert abs(a - end) < .06 and b - a > .8, name
+        assert round(a * plan.FPS) == round(end * plan.FPS) and b - a > .8, name       # not one frame may be missing
         assert all(-.01 <= t <= b - a for t in cues.values()), name
         end = b
     assert abs(end - job["spans"][-1][1]) < .01
+    special = getattr(importlib.import_module(f"src.studio.{job['film']}"), "CAPTION", {})
+    assert set(special) <= set(plan.cuts(job)) and all(1000 < y < 1650 for y in special.values())
     rng = np.random.default_rng(1)
     assert all(np.isfinite(foley.make(kind, rng)).all() for kind in {k for _, k, _ in plan.heard(job)})
 

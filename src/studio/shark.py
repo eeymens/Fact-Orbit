@@ -13,7 +13,7 @@ def plan(at, s):
     b150, aunt = at("150", 4), at("so", 4)
     cuts = {"a": (0, s[0][1], dict(usa=at("united", 0))), "b": (s[1][0], at("the", 1, 1) - .05, {}),
             "c": (at("the", 1, 1) - .05, s[1][1], dict(n392=old, least=tested)),
-            "d": (c1, prot - .1, dict(eye=eye)), "e": (prot - .1, s[2][1], dict(birth=at("birth", 2), date=date)),
+            "d": (s[2][0], prot - .1, dict(eye=eye)), "e": (prot - .1, s[2][1], dict(birth=at("birth", 2), date=date)),
             "f": (s[3][0], swims, dict(g=grow_)), "g": (swims, s[3][1], dict(v=at("3", 3))),
             "h": (s[4][0], s[4][1], dict(n=b150, aunt=aunt)), "i": (s[5][0], s[5][1], {})}
     heard = [(0, "deep", .8), (s[1][0], "deep", .5), (old - .1, "swish", .5), (old + .1, "ding", .4), (c1, "deep", .5), (eye, "glass", .4),

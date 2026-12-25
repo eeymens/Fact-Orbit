@@ -8,6 +8,7 @@ VIEW, GLOW = ("Standard", .25), .55         # pure colours, and light that spill
 def core(c):
     """The brighter, paler heart of a coloured flame."""
     return "#" + "".join(f"{int(int(c[i:i + 2], 16) * .55 + 255 * .45):02x}" for i in (1, 3, 5))
+CAPTION = {"b": 1500, "e": 1195, "g": 1500, "i": 1520}        # shots with a sign or counter where the words usually stand
 
 
 def plan(at, s):

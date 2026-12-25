@@ -2,6 +2,8 @@
 from . import props3d as P
 from .props3d import *          # noqa: F403
 
+CAPTION = {"f": 1340, "g": 1270, "j": 1560}        # shots with a sign or counter where the words usually stand
+
 
 def plan(at, s):
     dust, pool, maybe, dino = at("some", 1) - .05, at("it", 2) - .05, at("maybe", 3) - .05, at("when", 4) - .05
@@ -63,7 +65,7 @@ def chunks(d, near):
     P.saturn_model(4.2, rings=False, at=(3.4, 15, 6.6))
     sun(1100)
     c, aim = camera((0, -3, 6), (0, 0, 2.5), 34, 2.4, None)
-    move(c, "at", (0, (0, -9.5, 7.2)), (near, (.1, -7.2, 3.2)), (d, (.2, -6.4, 2.7)), ease="SINE", way="EASE_IN_OUT")
+    move(c, "at", (0, (0, -10.5, 3.3)), (near, (.1, -7.2, 3.2)), (d, (.2, -6.4, 2.7)), ease="SINE", way="EASE_IN_OUT")
     handheld(c, .02, 2)
 
 

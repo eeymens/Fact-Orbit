@@ -2,6 +2,7 @@
 from .props3d import *          # noqa: F403
 
 BOW = ("#c8261e", "#e3722a", "#efc02e", "#3f9a46", "#2f74c0", "#3e3f9c", "#7b3f98")
+CAPTION = {"e": 1250, "i": 1560}        # shots with a sign or counter where the words usually stand
 
 
 def plan(at, s):
