@@ -117,7 +117,7 @@
     "trees",
     "utah"
   ],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Bu ormanın tamamı tek bir ağaç",
     "description": "Utah'taki Pando orman gibi görünür ama tek bir titrek kavaktır: tek kök sisteminde yaklaşık 47.000 klon gövde, toplam 6 milyon kilo civarı.",
@@ -131,6 +131,22 @@
       "Adı Latince '{yayılırım|spread}' demek. Ama {geyikler|deer} yavru {gövdeleri|baby} {yiyip|eating} duruyor. Bu yüzden 60 {futbol|soccer} sahası büyüklüğünde bir ağaca {çit|fences} çekiliyor.",
       "Doğanın hangi deviyle tanışalım? Yorumlara adını yaz."
     ],
-    "labels": {"TREES: {}": "AĞAÇ: {}", "{} TRUNKS": "{} GÖVDE", "1 ROOT SYSTEM": "1 KÖK SİSTEMİ", "SAME GENES": "AYNI GENLER", "CLONE": "KLON", "{} MILLION kg": "{} MİLYON kg", "PANDO": "PANDO", "\"I SPREAD\"": "\"YAYILIRIM\"", "YUM": "NAM NAM", "KEEP OUT": "GİRME", "WHAT'S NEXT?": "SIRADA NE OLSUN?", "YOU?": "SENCE?", "blue whale": "mavi balina", "sequoias": "sekoyalar", "giant fungus": "dev mantar"}
+    "labels": {
+      "TREES: {}": "AĞAÇ: {}",
+      "{} TRUNKS": "{} GÖVDE",
+      "1 ROOT SYSTEM": "1 KÖK SİSTEMİ",
+      "SAME GENES": "AYNI GENLER",
+      "CLONE": "KLON",
+      "{} MILLION kg": "{} MİLYON kg",
+      "PANDO": "PANDO",
+      "\"I SPREAD\"": "\"YAYILIRIM\"",
+      "YUM": "NAM NAM",
+      "KEEP OUT": "GİRME",
+      "WHAT'S NEXT?": "SIRADA NE OLSUN?",
+      "YOU?": "SENCE?",
+      "blue whale": "mavi balina",
+      "sequoias": "sekoyalar",
+      "giant fungus": "dev mantar"
+    }
   }
 }

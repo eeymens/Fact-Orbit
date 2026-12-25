@@ -103,7 +103,7 @@
     "nasa",
     "light day"
   ],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Ona selam göndermek tam bir gün sürüyor",
     "description": "Voyager 1 artık bizden bir ışık günü uzakta: yaklaşık 26 milyar km. Giden mesaj 24 saat sürüyor, cevap da öyle.",

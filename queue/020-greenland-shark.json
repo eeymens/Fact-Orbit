@@ -118,7 +118,7 @@
     "ocean",
     "longevity"
   ],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Bu köpek balığı ABD'den yaşlı olabilir",
     "description": "Grönland köpek balıkları en az 272 yıl yaşayabiliyor. ABD ise 250 yaşında. Yaşları gözlerindeki proteinlerden anlaşılıyor.",
@@ -132,6 +132,22 @@
       "Dişiler ancak 150 yaş civarında {yavrular|babies}. Yani {teyzen|aunt} sorarsa daha {vaktin|time} var.",
       "Derin denizden sırada kiminle tanışalım? Seçimini yorumlara yaz."
     ],
-    "labels": {"USA: {}": "ABD: {}", "SHARK: {}+": "KÖPEK BALIĞI: {}+", "YEARS OLD": "YAŞINDA", "AT LEAST {}": "EN AZ {}", "BORN HERE": "BURADA DOĞDU", "UNDER 1 cm A YEAR": "YILDA 1 cm'DEN AZ", "UNDER 3 km/h": "3 km/sa ALTI", "{}?!": "{} Mİ?!", "EYE": "GÖZ", "NO RUSH": "ACELEYE GEREK YOK", "NEXT VIDEO?": "SIRADA NE VAR?", "COMMENT IT": "YORUMA YAZ", "giant squid?": "dev kalamar?", "anglerfish?": "fener balığı?", "blobfish?": "damla balığı?"}
+    "labels": {
+      "USA: {}": "ABD: {}",
+      "SHARK: {}+": "KÖPEK BALIĞI: {}+",
+      "YEARS OLD": "YAŞINDA",
+      "AT LEAST {}": "EN AZ {}",
+      "BORN HERE": "BURADA DOĞDU",
+      "UNDER 1 cm A YEAR": "YILDA 1 cm'DEN AZ",
+      "UNDER 3 km/h": "3 km/sa ALTI",
+      "{}?!": "{} Mİ?!",
+      "EYE": "GÖZ",
+      "NO RUSH": "ACELEYE GEREK YOK",
+      "NEXT VIDEO?": "SIRADA NE VAR?",
+      "COMMENT IT": "YORUMA YAZ",
+      "giant squid?": "dev kalamar?",
+      "anglerfish?": "fener balığı?",
+      "blobfish?": "damla balığı?"
+    }
   }
 }

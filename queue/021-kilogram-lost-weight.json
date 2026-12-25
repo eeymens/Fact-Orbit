@@ -110,7 +110,7 @@
     "measurement",
     "physics"
   ],
-  "approved": false,
+  "approved": true,
   "tr": {
     "title": "Kilogramın kendisi zayıfladı",
     "description": "2019'a kadar kilogramı Paris yakınındaki metal bir silindir tanımlıyordu. Kopyalarından yaklaşık 50 mikrogram farklı çıkınca yerini bir doğa sabiti aldı.",
@@ -124,6 +124,22 @@
       "Sonunda 2019'da {emekli|retired} oldu. Artık bu işi bir doğa {sabiti|constant} yapıyor. Onu da kimse {yere|floor} {düşüremez|drop}.",
       "Sırada neyi ölçelim? Fikrini yorumlara yaz."
     ],
-    "labels": {"1 kg": "1 kg", "THE BOSS": "PATRON", "PARIS": "PARİS", "COPY": "KOPYA", "ORIGINAL": "ORİJİNAL", "-{} µg": "-{} µg", "NEVER WRONG": "ASLA YANILMAZ", "+HEAVIER": "+AĞIRLAŞTI", "RETIRED {}": "EMEKLİ {}", "NEW BOSS": "YENİ PATRON", "PICK THE NEXT ONE": "SIRADAKİNİ SEÇ", "COMMENTS": "YORUMLARA YAZ", "a second": "bir saniye", "a meter": "bir metre", "the wind": "rüzgâr"}
+    "labels": {
+      "1 kg": "1 kg",
+      "THE BOSS": "PATRON",
+      "PARIS": "PARİS",
+      "COPY": "KOPYA",
+      "ORIGINAL": "ORİJİNAL",
+      "-{} µg": "-{} µg",
+      "NEVER WRONG": "ASLA YANILMAZ",
+      "+HEAVIER": "+AĞIRLAŞTI",
+      "RETIRED {}": "EMEKLİ {}",
+      "NEW BOSS": "YENİ PATRON",
+      "PICK THE NEXT ONE": "SIRADAKİNİ SEÇ",
+      "COMMENTS": "YORUMLARA YAZ",
+      "a second": "bir saniye",
+      "a meter": "bir metre",
+      "the wind": "rüzgâr"
+    }
   }
 }
