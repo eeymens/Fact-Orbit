@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 import pytest
 import skia
 
-from src import captions, config, dub, episode, instagram, main, render, scenes, tts, tts_tr, turkish, verify, writer, youtube
+from src import release, captions, config, dub, episode, instagram, main, render, scenes, tts, tts_tr, turkish, verify, writer, youtube
 
 
 def queue():
@@ -429,16 +429,18 @@ class Meta:
 
 @pytest.fixture
 def reel(desk, clip, monkeypatch, ep):
-    """The desk after YouTube: one public episode in done/, one that waits for its slot."""
+    """The desk after YouTube: one public video in releases/, one that waits for its slot."""
     root = desk[0]
+    (root / "releases").mkdir()
+    monkeypatch.setattr(release, "DIR", root / "releases")
     for f in (root / "queue").iterdir():
         f.unlink()
     for n, at in ((1, "2026-12-01T18:00:00+00:00"), (2, "2099-01-01T18:00:00+00:00")):
         e = {**ep, "id": f"{n:03d}-x", "number": n, "youtube_id": "y", "publish_at": at}
         e.pop("instagram_id", None)
-        (root / "done" / f"{n:03d}-x.json").write_text(json.dumps(e))
+        (root / "releases" / f"{n:03d}-x.json").write_text(json.dumps(e))
     clip.with_name("timing.json").write_text(json.dumps({"spans": [[0, 4.2], [4.2, 9]]}))
-    monkeypatch.setattr(main, "make", lambda e: (clip, e))
+    monkeypatch.setattr(release, "film", lambda e: (clip, e))
     monkeypatch.setattr(instagram, "suited", lambda v: v)
     monkeypatch.setattr(instagram.time, "sleep", lambda s: None)
     monkeypatch.setattr(config, "INSTAGRAM_ENABLED", True)
@@ -461,7 +463,7 @@ def test_reel_is_published_once_and_only_after_youtube(reel):
     main.cmd_ig()
     sent = m.did("42/media")[0]["data"]
     assert sent["media_type"] == "REELS" and sent["is_ai_generated"] == "true" and sent["thumb_offset"] == 4150
-    assert len(m.did("media_publish")) == 1 and json.loads((root / "done" / "001-x.json").read_text())["instagram_id"] == "reel"
+    assert len(m.did("media_publish")) == 1 and json.loads((root / "releases" / "001-x.json").read_text())["instagram_id"] == "reel"
     assert [u for k, u, _ in m.log if k == "DELETE"]                          # the temporary file is gone
     assert not any("sekret" in u or "sekret" in str(k.get("params")) for _, u, k in m.log)
     main.cmd_ig()                                                             # the second one is not public yet
@@ -472,7 +474,7 @@ def test_reel_that_is_already_up_is_only_noted(reel, ep):
     root, server = reel
     m = server(feed=[ep["title"] + "\n\ntext"])
     main.cmd_ig()
-    assert not m.did("media_publish") and json.loads((root / "done" / "001-x.json").read_text())["instagram_id"] == "old"
+    assert not m.did("media_publish") and json.loads((root / "releases" / "001-x.json").read_text())["instagram_id"] == "old"
 
 
 def test_instagram_trial_publishes_nothing(reel, monkeypatch):
@@ -481,7 +483,7 @@ def test_instagram_trial_publishes_nothing(reel, monkeypatch):
     m = server()
     assert main.cmd_ig_try() == 0
     assert m.did("42/media") and not m.did("media_publish")
-    assert "instagram_id" not in json.loads((root / "done" / "001-x.json").read_text())
+    assert "instagram_id" not in json.loads((root / "releases" / "001-x.json").read_text())
 
 
 @pytest.mark.parametrize("trouble,words", [({"states": ["ERROR"]}, "işleyemedi"), ({"publish": 400}, "geçersiz")])
@@ -490,7 +492,7 @@ def test_instagram_trouble_leaves_the_episode_for_later(reel, trouble, words):
     m = server(**trouble)
     with pytest.raises(SystemExit, match=words):
         main.cmd_ig()
-    assert "instagram_id" not in json.loads((root / "done" / "001-x.json").read_text())
+    assert "instagram_id" not in json.loads((root / "releases" / "001-x.json").read_text())
     assert [u for k, u, _ in m.log if k == "DELETE"]
 
 

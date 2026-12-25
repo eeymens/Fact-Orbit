@@ -131,14 +131,14 @@ def connect():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
-def upload(yt, video: Path, ep: dict, publish_at=None, cover: Path | None = None, trial=False) -> str:
+def upload(yt, video: Path, ep: dict, publish_at=None, cover: Path | None = None, trial=False, body=None) -> str:
     if not trial:
         guard(ep)
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
     media = MediaFileUpload(str(video), mimetype="video/mp4", resumable=True, chunksize=8 * 1024 * 1024)
-    req = yt.videos().insert(part="snippet,status", body=metadata(ep, publish_at, trial), media_body=media)
+    req = yt.videos().insert(part="snippet,status", body=body or metadata(ep, publish_at, trial), media_body=media)
     resp = None
     try:
         while resp is None:
