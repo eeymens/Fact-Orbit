@@ -10,7 +10,7 @@ Yeni bölümler düz çizim yerine Blender'da kurulan küçük setlerde çekilir
 3. Önce hazır parçalara bak: [STUDYO-LISTE.md](STUDYO-LISTE.md). Yeni bir eşya başka bölümde de işe yarayacaksa `props3d.py` içine koy.
 4. Zaman dosyasını `tests/timings/NNN.json` olarak ekle (`python -m src.studio.finish plan .github/film.json` bunu `work/` içine yazar), testleri çalıştır.
 5. `.github/film.json` içine bölümü yazıp `studio` dalına gönder. GitHub kareleri 20 makinede çeker, videoyu `film-out` dalına `NNN.mp4` olarak bırakır. Bir çalışmada en çok 256 parça olur, bu da yaklaşık 5 bölüm eder.
-6. Tek çekimi yenilemek için: `{"episode": "NNN", "film": "…", "only": "ce"}` ve `"base": önceki çalışmanın numarası`.
+6. Tek çekimi yenilemek için: `{"episode": "NNN", "film": "…", "only": "ce"}` ve aynı satıra `"base": önceki çalışmanın numarası`. Yalnız altyazı ya da ses değişecekse `"only": ""` yeter, hiçbir şey çekilmez. Bir tabela altyazıyla çakışırsa filmin dosyasındaki `CAPTION` o çekimde yazının yüksekliğini değiştirir.
 
 ## Kare kuralları
 - Kare 9:16. 40 mm mercekle, 9 birim uzaktan bakınca genişlik yaklaşık 4,5 birim: önemli şey x = -2 ile 2 arasında kalsın.

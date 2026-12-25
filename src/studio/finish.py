@@ -32,6 +32,14 @@ def _timing(key, film):
     return ep, voice, {"film": film, "id": ep["id"], "spans": [list(map(float, s)) for s in spans], "words": words}
 
 
+def place(groups, cuts, special):
+    """Each group stands where its shot leaves room, and never jumps at a cut: the shot its middle falls in decides."""
+    for g in groups:
+        mid = (g["start"] + g["end"]) / 2
+        g["y"] = next((special.get(n, Y) for n, (a, b, _) in cuts.items() if a <= mid < b), Y)
+    return groups
+
+
 def caption(c, groups, t):
     """Plain white words that arrive as they are spoken, like a subtitle someone cut by hand."""
     g = next((g for g in groups if g["start"] - .02 <= t < g["end"]), None)
@@ -45,7 +53,7 @@ def caption(c, groups, t):
     k = min(1, 900 / total)
     x = W / 2 - total * k / 2
     c.save()
-    c.translate(x, Y)
+    c.translate(x, g.get("y", Y))
     c.scale(k, k)
     x = 0
     for w, ww, word in zip(words, ws, g["words"]):
@@ -79,6 +87,8 @@ def join(key, film, frames, dest=None):
     work.mkdir(parents=True, exist_ok=True)
     dur = job["spans"][-1][1]
     n, groups = round(dur * plan.FPS), captions.group(job["words"])
+    mod = importlib.import_module(f"src.studio.{film}")
+    place(groups, plan.cuts(job), getattr(mod, "CAPTION", {}))
     files = {int(p.stem): p for p in Path(frames).rglob("*.jpg")}
     gone = [i for i in range(n) if i not in files]
     if gone:
@@ -88,7 +98,7 @@ def join(key, film, frames, dest=None):
                           "eq=gamma=1.13:saturation=1.05,vignette=PI/9,noise=alls=4:allf=t,scale=out_color_matrix=bt709:out_range=tv",
                           "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "16M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-color_primaries", "bt709",
                           "-color_trc", "bt709", "-colorspace", "bt709", str(work / "picture.mp4")], stdin=subprocess.PIPE)
-    amount = getattr(importlib.import_module(f"src.studio.{film}"), "GLOW", 0)
+    amount = getattr(mod, "GLOW", 0)
     surf = skia.Surface(W, H)
     c = surf.getCanvas()
     for i in range(n):

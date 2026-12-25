@@ -3,6 +3,8 @@ import math
 
 from .props3d import *          # noqa: F403
 
+CAPTION = {"c": 1505, "f": 1560, "i": 1540}        # shots with a sign or counter where the words usually stand
+
 
 def plan(at, s):
     fly, light, hours = at("it", 1) - .05, s[2][0], at("and", 2) - .05

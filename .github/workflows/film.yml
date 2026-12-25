@@ -1,8 +1,8 @@
 name: Film
 
 # Films episodes on miniature sets with Blender, many machines side by side. Posts nothing: it has no YouTube secrets.
-# .github/film.json: {"films": [{"episode": "015", "film": "voyager", "only": "ab"}], "size": "864x1536", "samples": 18, "base": null}
-# only: film just these shots again; base: the id of the earlier Film run that holds the other frames.
+# .github/film.json: {"films": [{"episode": "015", "film": "voyager", "only": "ab", "base": 123}], "size": "864x1536", "samples": 18}
+# only: film just these shots again ("" films none and only joins); base: the id of the earlier Film run that holds the other frames.
 on:
   push:
     branches: [studio]
@@ -19,7 +19,6 @@ jobs:
     outputs:
       pieces: ${{ steps.plan.outputs.pieces }}
       films: ${{ steps.plan.outputs.films }}
-      base: ${{ steps.plan.outputs.base }}
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
@@ -28,12 +27,12 @@ jobs:
           python -m src.studio.finish plan .github/film.json | tee plan.txt
           echo "pieces=$(tail -1 plan.txt)" >> "$GITHUB_OUTPUT"
           echo "films=$(jq -c .films .github/film.json)" >> "$GITHUB_OUTPUT"
-          echo "base=$(jq -r '.base // ""' .github/film.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v5
         with: { name: timing, path: "work/*.json", retention-days: 3 }
 
   film:
     needs: plan
+    if: ${{ needs.plan.outputs.pieces != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -72,12 +71,12 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/setup
       - uses: actions/download-artifact@v6
-        if: needs.plan.outputs.base != ''
+        if: matrix.film.base
         with:
           pattern: "frames-${{ matrix.film.episode }}-*"
           path: frames
           merge-multiple: true
-          run-id: ${{ needs.plan.outputs.base }}
+          run-id: ${{ matrix.film.base }}
           github-token: ${{ github.token }}
       - uses: actions/download-artifact@v6
         with: { pattern: "frames-${{ matrix.film.episode }}-*", path: frames, merge-multiple: true }

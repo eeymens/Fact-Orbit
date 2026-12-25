@@ -6,6 +6,7 @@ try:
     import bmesh
 except ImportError:                 # planning needs no Blender
     bmesh = None
+CAPTION = {"d": 1575, "i": 1560}        # shots with a sign or counter where the words usually stand
 
 
 def plan(at, s):
@@ -144,7 +145,7 @@ def speed(d, slow, fast):
         for q in fc.keyframe_points:
             q.interpolation = "LINEAR"
     counter((-.45, -1.95, .05), [(0, 8), (max(.1, slow - .1), 15), (then, 15), (fast + .2, 50), (d, 50)], 2, 1.0, (-34, 0, 0), case=paint("#2f5a5f", .4, True))
-    board("km a year", (.95, -2.15, .12), (-34, 0, -4), 1.3, .42, .28, high=0, posts=False)
+    board("km a year", (-.4, -2.95, .1), (-34, 0, -2), 1.5, .42, .28, high=0, posts=False)
     c, aim = camera((-.2, -7.4, 5.6), (0, -.1, .25), 40, 3, (0, -.6, .3), up=.05)
     move(c, "at", (0, (-.9, -7.6, 5.4)), (d, (.6, -7.0, 5.6)), ease="LINEAR")
     handheld(c, .012, 4)

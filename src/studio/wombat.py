@@ -2,6 +2,8 @@
 from . import props3d as P
 from .props3d import *          # noqa: F403
 
+CAPTION = {"c": 1520, "e": 1290, "f": 1510, "i": 1560}        # shots with a sign or counter where the words usually stand
+
 
 def plan(at, s):
     can, sq, rock = at("it", 1) - .05, at("they", 2) - .05, at("on", 4) - .05
