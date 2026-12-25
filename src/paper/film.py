@@ -60,7 +60,7 @@ def sound(ep,d):
     from ..studio import foley
     v,_=sf.read(d/'voice.wav',dtype='float32'); h=ep.SOUND()+[(sp(j)-.2,'paper',1.) for j in ep.WIPE]
     sf.write(d/'mix0.wav',foley.lay(audio.mix(v,clock.dur,ep.EP['mood'],ep.EP['seed'],[]),h,7),audio.SR)
-    subprocess.run(['ffmpeg','-v','error','-y','-i',d/'mix0.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000',d/'mix.wav'],check=True)
+    subprocess.run(['ffmpeg','-v','error','-y','-i',d/'mix0.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.79:level=false','-ar','48000',d/'mix.wav'],check=True)
 def _one(k): ep,gr=_g; return frame(ep,gr,min((k+.5)/FPS,clock.dur-.01),k).tobytes()
 def main(n,what,*a):
     global _g
