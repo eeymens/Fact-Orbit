@@ -1,0 +1,28 @@
+name: Film done
+
+# When a Film run ends, says so on the open pull request labelled "films", so whoever waits for it can go on.
+on:
+  workflow_run:
+    workflows: [Film]
+    types: [completed]
+
+permissions:
+  pull-requests: write
+  issues: write
+  actions: read
+
+jobs:
+  tell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: ${{ github.event.workflow_run.id }}
+      RESULT: ${{ github.event.workflow_run.conclusion }}
+      REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          pr=$(gh api "repos/$REPO/issues?labels=films&state=open" --jq '[.[]|select(.pull_request)][0].number // empty')
+          [ -z "$pr" ] && exit 0
+          films=$(gh api "repos/$REPO/contents/?ref=film-out" --jq '[.[].name]|join(", ")' || echo "none yet")
+          gh api "repos/$REPO/issues/$pr/comments" -f body="Film run $RUN ended: $RESULT. On film-out: $films"

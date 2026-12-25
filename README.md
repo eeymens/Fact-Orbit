@@ -143,6 +143,9 @@ Aynı videolar Reel olarak da çıkabilir. Hat hazır ama **kapalı**: `.github/
 2. Bilgisayarda [TikTok Studio](https://www.tiktok.com/tiktokstudio) → dosyaların hepsini seç. Açıklama dosya adından gelir, gelmezse `plan.txt`'den yapıştır.
 3. Her videoda **Schedule** ile plandaki saati seç, **AI-generated content** seçeneğini aç.
 
+## Stüdyo
+15. bölümden beri videolar minyatür setlerde çekiliyor. Nasıl çalıştığı [docs/STUDYO.md](docs/STUDYO.md), hazır parçaların listesi [docs/STUDYO-LISTE.md](docs/STUDYO-LISTE.md) içinde.
+
 ## Geliştirme
 ```
 pip install -r requirements.txt pytest     # Linux'ta ayrıca: ffmpeg libegl1 libgl1

@@ -81,14 +81,21 @@ def cmd_stamp(key="all"):
 
 def make(ep):
     from . import pictures, render, tts
+    from .studio import filmed
     work = config.WORK_DIR / ep["id"]
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
-    ep = pictures.prepare(ep)
+    film = filmed.is_filmed(ep) and ep.get("lang", "en") == "en"
+    if not film:
+        ep = pictures.prepare(ep)
     voice, spans, words = tts.narrate(ep)
     print(f"{ep['id']}: {spans[-1][1]:.1f}s, {len(words)} words, {len(spans)} scenes")
     if spans[-1][1] > 59:
         raise SystemExit("Over 59 seconds")
+    if film:
+        video = filmed.fetch(ep, spans, work)
+        print(f"  {video} (filmed)")
+        return video, ep
     video = render.render(ep, voice, spans, words, work)
     render.sheet(ep, spans, words, work / "sheet.jpg")
     render.cover(ep, spans, words, work / "cover.jpg")
@@ -98,12 +105,16 @@ def make(ep):
 
 
 def cmd_render(key=None, lang="en"):
+    from .studio import filmed
     for p in queued(key):
         ep = episode.load(p)
         probs = episode.problems(ep, episode.everything()) if p.parent == config.QUEUE_DIR else []
         if probs:
             raise SystemExit(f"{p.name}: " + "; ".join(probs))
         if lang in ("en", "all"):
+            if filmed.is_filmed(ep) and not filmed.here(ep):
+                print(f"{ep['id']}: its film is not finished yet, nothing to show")      # only a preview: `post` stops instead
+                continue
             make(ep)
         if lang in ("tr", "all") and "tr" in ep:
             make(turkish.episode(ep))
