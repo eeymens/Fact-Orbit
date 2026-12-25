@@ -50,6 +50,8 @@ def due(episodes, now):
 
 def caption(ep):
     """Links do not work in captions, so sources are named and the links stay on YouTube."""
+    if ep.get("caption"):                     # a release brings the exact text its owner approved
+        return ep["caption"]
     who = ", ".join(dict.fromkeys(c["publisher"] for c in ep["claims"]))
     tags = list(dict.fromkeys(ep["tags"] + config.THEME_TAGS[ep["theme"]] + ["science"]))[:5]         # Instagram's limit
     credits = "".join(f"\n{c}" for c in ep.get("credits", []))

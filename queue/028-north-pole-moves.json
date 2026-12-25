@@ -111,7 +111,7 @@
     "magnetic north",
     "earth"
   ],
-  "approved": true,
+  "approved": false,
   "tr": {
     "title": "Kuzey yer değiştirdi",
     "description": "Manyetik kuzey kutbu Kanada'nın kuzeyinden Sibirya'ya doğru kaydı, bir ara yılda 50 km'den hızlı gitti. Telefon pusulaları bu yüzden en az beş yılda bir yeni harita alıyor.",

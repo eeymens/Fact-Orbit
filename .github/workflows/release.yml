@@ -1,0 +1,62 @@
+name: Release cut-paper videos
+
+# Uploads the approved videos in releases/ ahead of time; YouTube opens each one at its own hour.
+# Ends quietly when nothing is approved.
+on:
+  schedule:
+    - cron: "23 9 * * *"
+    - cron: "23 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-short
+  cancel-in-progress: false
+
+env:
+  UPLOAD_ENABLED: ${{ vars.UPLOAD_ENABLED || 'yes' }}
+  YT_PRIVACY: public
+  YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+  YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+  YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+
+jobs:
+  ready:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.ask.outputs.go }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - id: ask
+        run: python3 -m src.main release-ready
+
+  release:
+    needs: ready
+    if: needs.ready.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: ./.github/actions/setup
+      - name: Fetch the films
+        run: |
+          mkdir -p films
+          git fetch -q --depth 1 origin paper-films && git archive FETCH_HEAD | tar -x -C films
+      - run: python -m src.main release
+      - name: Note it in releases/
+        if: always()                    # also when a later one failed, or it would go up twice
+        run: |
+          git config user.name "fact-orbit-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A releases
+          git diff --cached --quiet && exit 0
+          git commit -m "Scheduled: $(git diff --cached --name-only | xargs -n1 basename | tr '\n' ' ')"
+          for n in 1 2 3 4 5; do git push && exit 0; sleep $((n * 5)); git pull --rebase; done
+          exit 1

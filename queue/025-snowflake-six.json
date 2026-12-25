@@ -104,7 +104,7 @@
     "winter",
     "ice"
   ],
-  "approved": true,
+  "approved": false,
   "tr": {
     "title": "Kar tanesi neden hep altı köşeli?",
     "description": "Su molekülleri donarken altıgen halkalar kurar, bu yüzden kar tanesi altı kollu büyür. Her biri havada kendi yolunu izlediği için ikisi asla tam aynı olmaz.",

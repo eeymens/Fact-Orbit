@@ -216,7 +216,8 @@ def _tell(go, line):
 
 def _next_reel():
     from . import instagram
-    return instagram.due([episode.load(p) for p in config.DONE_DIR.glob("*.json")], datetime.now(timezone.utc))
+    from . import release
+    return instagram.due([r for _, r in release.every()], datetime.now(timezone.utc))        # the first, drawn series never goes there
 
 
 def cmd_ig_ready(_=None):
@@ -247,31 +248,40 @@ def cmd_tt_pack(folder=None, first=None):
 
 def cmd_ig_try(_=None):
     """Signs in, hands over the video and lets Instagram check it. The last step, publishing, is not in this command."""
-    from . import instagram
+    from . import instagram, release
     if not config.IG_ACCESS_TOKEN:
         raise SystemExit("Eksik secret: IG_ACCESS_TOKEN. README'deki 'Instagram'ı bağlamak' bölümüne bak.")
     ep = _next_reel()
     if not ep:
         raise SystemExit("YouTube'da yayınlanmış, Instagram'a gitmemiş video yok.")
     instagram.account()                    # before minutes are spent on a render
-    name, _ = instagram.send(*make(ep), trial=True)
+    name, _ = instagram.send(*release.film(ep), trial=True)
     return _tell(True, f"Instagram bağlantısı çalışıyor: @{name} hesabı {ep['id']} videosunu kabul etti. Hiçbir şey paylaşılmadı.")
 
 
 def cmd_ig(_=None):
-    from . import instagram
+    from . import instagram, release
     instagram.guard()
     ep = _next_reel()
     if not ep:
         print("Every public video is on Instagram.")
         return 0
     instagram.account()
-    name, media = instagram.send(*make(ep))
+    name, media = instagram.send(*release.film(ep))
     ep.update(instagram_id=media, instagram_at=datetime.now(timezone.utc).isoformat())
-    path = next(p for p in config.DONE_DIR.glob("*.json") if episode.load(p)["id"] == ep["id"])
-    path.write_text(json.dumps(ep, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    release.save(ep)
     print(f"Published on Instagram @{name}: {ep['id']} ({media})")
     return 0
+
+
+def cmd_release_ready(_=None):
+    from . import release
+    return _tell(*release.ready(datetime.now(timezone.utc)))
+
+
+def cmd_release(_=None):
+    from . import release
+    return release.run(datetime.now(timezone.utc))
 
 
 def cmd_draft(key=None):
@@ -282,7 +292,7 @@ def cmd_draft(key=None):
 def main(argv):
     cmd = {"check": cmd_check, "verify": cmd_verify, "stamp": cmd_stamp, "render": cmd_render, "dub": cmd_dub, "draft": cmd_draft, "ready": cmd_ready, "post": cmd_post,
            "try-upload": cmd_try, "instagram": cmd_ig, "try-instagram": cmd_ig_try, "instagram-ready": cmd_ig_ready,
-           "instagram-renew": cmd_ig_renew, "tiktok-pack": cmd_tt_pack}
+           "instagram-renew": cmd_ig_renew, "release-ready": cmd_release_ready, "release": cmd_release, "tiktok-pack": cmd_tt_pack}
     if not argv or argv[0] not in cmd:
         print(__doc__)
         return 2
