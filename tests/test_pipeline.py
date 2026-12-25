@@ -411,7 +411,7 @@ class Meta:
         elif "uploads.github.com" in url:
             status, body = 201, {"browser_download_url": "https://github.com/x/video.mp4"}
         elif path == "me":
-            body = {"user_id": "42", "username": "factorbit"}
+            body = {"user_id": "42", "username": config.IG_ACCOUNT}
         elif path == "42/media" and method == "GET":
             body = {"data": [{"id": "old", "caption": c} for c in self.feed]}
         elif path == "42/media":
@@ -484,7 +484,7 @@ def test_instagram_trial_publishes_nothing(reel, monkeypatch):
     assert "instagram_id" not in json.loads((root / "done" / "001-x.json").read_text())
 
 
-@pytest.mark.parametrize("trouble,words", [({"states": ["ERROR"]}, "işleyemedi"), ({"publish": 400}, "60 gün")])
+@pytest.mark.parametrize("trouble,words", [({"states": ["ERROR"]}, "işleyemedi"), ({"publish": 400}, "geçersiz")])
 def test_instagram_trouble_leaves_the_episode_for_later(reel, trouble, words):
     root, server = reel
     m = server(**trouble)
