@@ -2,6 +2,7 @@ name: Instagram
 
 # Publishes one Reel a run, always a video that is already public on YouTube. Separate from Post Short, so a problem
 # here never stops YouTube. Off until the owner approves: INSTAGRAM_ENABLED is "no" below.
+# The key lives 60 days: every scheduled run looks whether a week has passed and renews it, also while posting is off.
 # "Run workflow" makes a trial by default: Instagram checks the video, nothing is published.
 on:
   schedule:
@@ -37,6 +38,27 @@ jobs:
       - uses: ./.github/actions/setup
       - run: python -m src.main try-instagram
 
+  renew:
+    if: github.event_name == 'schedule' || !inputs.trial
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - run: pip install -q requests cryptography
+      - name: Keep the key alive
+        run: |
+          python3 -m src.main instagram-renew
+          [ -e state ] || exit 0
+          git config user.name "fact-orbit-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state
+          git diff --cached --quiet && exit 0
+          git commit -m "Instagram key renewed (encrypted)"
+          for n in 1 2 3 4 5; do git push && exit 0; sleep $((n * 5)); git pull --rebase; done
+          exit 1
+
   ready:
     if: github.event_name == 'schedule' || !inputs.trial
     runs-on: ubuntu-latest
@@ -45,13 +67,15 @@ jobs:
       go: ${{ steps.ask.outputs.go }}
     steps:
       - uses: actions/checkout@v5
-      - run: pip install -q requests
+        with:
+          ref: ${{ github.ref_name }}
+      - run: pip install -q requests cryptography
       - id: ask
         run: python3 -m src.main instagram-ready
 
   publish:
-    needs: ready
-    if: needs.ready.outputs.go == 'true'
+    needs: [renew, ready]
+    if: ${{ !cancelled() && needs.ready.outputs.go == 'true' }}     # a failed renewal turns the run red, the old key still posts
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
