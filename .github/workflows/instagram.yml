@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir -p films
           git fetch -q --depth 1 origin film-out && git archive FETCH_HEAD | tar -x -C films || echo "No films yet"
-      - run: python -m src.main try-instagram
+      - run: python scripts/probe_instagram_key.py
 
   renew:
     if: github.event_name == 'schedule' || !inputs.trial
