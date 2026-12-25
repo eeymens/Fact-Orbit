@@ -484,7 +484,7 @@ def test_instagram_trial_publishes_nothing(reel, monkeypatch):
     assert "instagram_id" not in json.loads((root / "done" / "001-x.json").read_text())
 
 
-@pytest.mark.parametrize("trouble,words", [({"states": ["ERROR"]}, "işleyemedi"), ({"publish": 400}, "60 gün")])
+@pytest.mark.parametrize("trouble,words", [({"states": ["ERROR"]}, "işleyemedi"), ({"publish": 400}, "geçersiz")])
 def test_instagram_trouble_leaves_the_episode_for_later(reel, trouble, words):
     root, server = reel
     m = server(**trouble)
