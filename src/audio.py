@@ -165,7 +165,7 @@ def mix(voice24, duration, mood, seed, hits):
     v = v / (np.abs(v).max() + 1e-9) * .82
     env = _lowpass(np.abs(v), 4)
     duck = 1 - .62 * np.clip(env / (np.percentile(env, 85) + 1e-9), 0, 1)
-    bed = music(duration, mood, seed)[:n] * .30 * duck[:, None]
+    bed = music(duration, mood, seed)[:n] * .225 * duck[:, None]
     fx = np.zeros((n, 2))
     for i, (at, kind, gain) in enumerate(hits):
         k = int(max(0, at) * SR)
