@@ -4,6 +4,8 @@ import math
 from .props3d import *          # noqa: F403
 from . import props3d as P
 
+CAPTION = {"a": 1575, "e": 1640, "h": 990, "i": 1545}        # shots with a sign or counter where the words usually stand
+
 
 def plan(at, s):
     a1, b1, c1 = at("the", 0) - .05, at("the", 1, 0), at("how", 2)
@@ -134,11 +136,11 @@ def lens(d, birth, date):
         tube([(x * 2.9, .4, .1), (x * 1.42, .1, 1.75)], .035, st, smooth=False)
     cyl(.9, .06, st, (0, 0, 0))
     cyl(.05, .32, st, (0, 0, .05))
-    tg = group((1.35, -1.35, 0), (-12, 0, -10))
+    tg = group((.62, -1.45, 0), (-12, 0, -10))
     box(1.75, .03, .82, paper(), parent=tg, bevel=0)
     text("CARBON", .27, plain("#8e1f16", .8), (0, -.02, .57), (90, 0, 0), .002, "SpaceMono-Bold", tg)
     text("DATED", .27, plain("#8e1f16", .8), (0, -.02, .26), (90, 0, 0), .002, "SpaceMono-Bold", tg)
-    move(tg, "at", (0, (1.35, -1.35, -1.2)), (max(.02, date - .3), (1.35, -1.35, -1.2)), (date + .05, (1.35, -1.35, .02)), ease="CUBIC", way="EASE_OUT")
+    move(tg, "at", (0, (.62, -1.45, -1.2)), (max(.02, date - .3), (.62, -1.45, -1.2)), (date + .05, (.62, -1.45, .02)), ease="CUBIC", way="EASE_OUT")
     room(.7)
     lamp((-3.5, -5, 5), (0, 0, 1.6), 1.2, 420, "#ffe8c8")
     lamp((4.5, 1, 3), (0, 0, 1.6), 1.6, 260, "#7fd0d6")

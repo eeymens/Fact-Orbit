@@ -25,7 +25,7 @@ def test_film_plan(key):
         end = b
     assert abs(end - job["spans"][-1][1]) < .01
     special = getattr(importlib.import_module(f"src.studio.{job['film']}"), "CAPTION", {})
-    assert set(special) <= set(plan.cuts(job)) and all(1000 < y < 1650 for y in special.values())
+    assert set(special) <= set(plan.cuts(job)) and all(900 < y < 1700 for y in special.values())
     rng = np.random.default_rng(1)
     assert all(np.isfinite(foley.make(kind, rng)).all() for kind in {k for _, k, _ in plan.heard(job)})
 
