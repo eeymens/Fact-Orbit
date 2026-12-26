@@ -48,6 +48,17 @@ def due(episodes, now):
     return min(ok, key=lambda e: e["publish_at"], default=None)
 
 
+def seconds_to_wait(episodes, now, most=5 * 3600):
+    """GitHub starts scheduled runs hours late, so the run starts early and sleeps until 45 minutes after the next video goes public.
+    0 when a video is already due, when none is near, or when it is too far for this run."""
+    if due(episodes, now - timedelta(minutes=45)):
+        return 0
+    left = [(datetime.fromisoformat(e["publish_at"]) + timedelta(minutes=45) - now).total_seconds() for e in episodes
+            if e.get("youtube_id") and not e.get("instagram_id") and e.get("publish_at")]
+    left = [s for s in left if 0 < s <= most]
+    return int(min(left, default=0)) + 5 if left else 0
+
+
 def caption(ep):
     """Links do not work in captions, so sources are named and the links stay on YouTube."""
     if ep.get("caption"):                     # a release brings the exact text its owner approved

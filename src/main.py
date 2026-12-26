@@ -220,6 +220,21 @@ def _next_reel():
     return instagram.due([r for _, r in release.every()], datetime.now(timezone.utc))        # the first, drawn series never goes there
 
 
+def cmd_ig_wait(_=None):
+    import time
+
+    from . import instagram, release
+    try:
+        instagram.guard()
+    except PermissionError as e:
+        print(f"Nothing to wait for: {e}.")
+        return 0
+    s = instagram.seconds_to_wait([r for _, r in release.every()], datetime.now(timezone.utc))
+    print(f"Waiting {s // 60} minutes for the next video." if s else "Nothing to wait for.", flush=True)
+    time.sleep(s)
+    return 0
+
+
 def cmd_ig_ready(_=None):
     from . import instagram
     try:
@@ -291,7 +306,7 @@ def cmd_draft(key=None):
 
 def main(argv):
     cmd = {"check": cmd_check, "verify": cmd_verify, "stamp": cmd_stamp, "render": cmd_render, "dub": cmd_dub, "draft": cmd_draft, "ready": cmd_ready, "post": cmd_post,
-           "try-upload": cmd_try, "instagram": cmd_ig, "try-instagram": cmd_ig_try, "instagram-ready": cmd_ig_ready,
+           "try-upload": cmd_try, "instagram": cmd_ig, "try-instagram": cmd_ig_try, "instagram-ready": cmd_ig_ready, "instagram-wait": cmd_ig_wait,
            "instagram-renew": cmd_ig_renew, "release-ready": cmd_release_ready, "release": cmd_release, "tiktok-pack": cmd_tt_pack}
     if not argv or argv[0] not in cmd:
         print(__doc__)
