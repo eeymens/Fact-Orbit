@@ -2,7 +2,8 @@
 
 An episode module has EP (voice, speed, mood, seed), SAY [(sentence, pause)], CAP (what is
 on screen, the spoken words split by |; * big, - said but not shown), SHOTS, DARK (shots on
-light paper, so dark letters), WIPE {shot: page colour} and SOUND().
+light paper, so dark letters), WIPE {shot: page colour} and SOUND(). Optional: OVER(c,t,k) draws
+above the letters, VOICE(v,rate) changes the narration.
 """
 import importlib, json, subprocess, sys
 from multiprocessing import Pool
@@ -52,13 +53,14 @@ def frame(ep,gr,t,k):
             m=txt.split(' ')[0].replace(',','')
             if big and m.isdigit() and int(m)>=1000 and ',' in txt: txt=txt.replace(txt.split(' ')[0],f"{int(int(m)*sm(t,a,a+.42)):,}")
             caption(c,txt,big,pop((t-a+.05)/.14),k,i in ep.DARK)
+    if hasattr(ep,'OVER'): c.save(); ep.OVER(c,t,k); c.restore()
     a=s.toarray(colorType=skia.kRGBA_8888_ColorType)[...,:3].astype(np.float32); f=1+np.random.default_rng(k).normal(0,.006); g=np.random.default_rng(k+7).normal(0,3.2,(H//2,W//2)).repeat(2,0).repeat(2,1).astype(np.float32)
     return np.clip(a*LAMP*f*np.array([1.02,1.,.95],np.float32)+g[...,None],0,255).astype(np.uint8)
 def sound(ep,d):
     import soundfile as sf
     from .. import audio
     from ..studio import foley
-    v,_=sf.read(d/'voice.wav',dtype='float32'); h=ep.SOUND()+[(sp(j)-.2,'paper',1.) for j in ep.WIPE]
+    v,_=sf.read(d/'voice.wav',dtype='float32'); v=ep.VOICE(v,_) if hasattr(ep,'VOICE') else v; h=ep.SOUND()+[(sp(j)-.2,'paper',1.) for j in ep.WIPE]
     sf.write(d/'mix0.wav',foley.lay(audio.mix(v,clock.dur,ep.EP['mood'],ep.EP['seed'],[]),h,7),audio.SR)
     subprocess.run(['ffmpeg','-v','error','-y','-i',d/'mix0.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.79:level=false','-ar','48000',d/'mix.wav'],check=True)
 def _one(k): ep,gr=_g; return frame(ep,gr,min((k+.5)/FPS,clock.dur-.01),k).tobytes()
