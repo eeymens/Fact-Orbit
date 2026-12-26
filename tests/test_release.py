@@ -4,7 +4,8 @@ import pytest
 
 from src import config, instagram, release, youtube
 
-ALL = [r for _, r in release.every()]
+PAST = ("youtube_id", "instagram_id", "instagram_at")                          # the real ones go up one by one, the rules must not notice
+ALL = [{k: v for k, v in r.items() if k not in PAST} for _, r in release.every()]
 
 
 def test_every_release_is_complete_and_has_its_own_day():
@@ -20,7 +21,7 @@ def test_every_release_is_complete_and_has_its_own_day():
 
 
 def test_only_approved_ones_in_time_are_uploaded(monkeypatch):
-    a, b, c, d = [{k: v for k, v in r.items() if k != "youtube_id"} for r in ALL[:4]]     # the real ones may already be up
+    a, b, c, d = [dict(r) for r in ALL[:4]]
     now = datetime.fromisoformat(a["publish_at"]) + timedelta(hours=1)
     a["approved"] = b["approved"] = d["approved"] = True
     c["approved"] = False
@@ -52,3 +53,17 @@ def test_a_run_that_starts_early_waits_for_the_days_video():
     assert wait(minutes=-50) == 0                                        # due now
     assert wait(hours=9) == 0                                            # too far for this run
     assert instagram.seconds_to_wait([{**r, "instagram_id": "y"}], at - timedelta(hours=1)) == 0
+
+
+def test_numbers_reads_and_never_posts(monkeypatch):
+    seen = []
+
+    def call(method, path, **_):
+        seen.append(method)
+        if path.endswith("/insights"):
+            raise SystemExit("no permission")
+        return {"data": [{"id": "1", "caption": "Title\nmore", "permalink": "p", "timestamp": "t", "like_count": 2, "comments_count": 0}]}
+    monkeypatch.setattr(instagram, "account", lambda: ("me", "desk.lampsun"))
+    monkeypatch.setattr(instagram, "call", call)
+    name, rows = instagram.numbers()
+    assert (rows[0]["title"], rows[0]["like_count"], rows[0]["views"]) == ("Title", 2, None) and set(seen) == {"GET"}

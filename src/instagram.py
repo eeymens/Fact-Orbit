@@ -243,6 +243,20 @@ def already_up(me, ep):
     return None
 
 
+def numbers():
+    """The newest Reels with their public link, time and counts. Reads only."""
+    me, name = account()
+    keep = ("permalink", "timestamp", "like_count", "comments_count")
+    rows = [{**{k: m.get(k) for k in keep}, "title": (m.get("caption") or "").split("\n")[0], "id": m["id"]}
+            for m in call("GET", f"{me}/media", fields="id,caption," + ",".join(keep), limit=25).get("data", [])]
+    for r in rows:
+        try:                                  # views need one more permission, the rest works without it
+            r["views"] = call("GET", f"{r['id']}/insights", metric="views")["data"][0]["values"][0]["value"]
+        except (SystemExit, LookupError):
+            r["views"] = None
+    return name, rows
+
+
 def cover_time(video):
     """The hook at its fullest, the same moment as the YouTube cover."""
     a, b = json.loads(Path(video).with_name("timing.json").read_text())["spans"][0]
