@@ -52,3 +52,17 @@ def test_a_run_that_starts_early_waits_for_the_days_video():
     assert wait(minutes=-50) == 0                                        # due now
     assert wait(hours=9) == 0                                            # too far for this run
     assert instagram.seconds_to_wait([{**r, "instagram_id": "y"}], at - timedelta(hours=1)) == 0
+
+
+def test_numbers_reads_and_never_posts(monkeypatch):
+    seen = []
+
+    def call(method, path, **_):
+        seen.append(method)
+        if path.endswith("/insights"):
+            raise SystemExit("no permission")
+        return {"data": [{"id": "1", "caption": "Title\nmore", "permalink": "p", "timestamp": "t", "like_count": 2, "comments_count": 0}]}
+    monkeypatch.setattr(instagram, "account", lambda: ("me", "desk.lampsun"))
+    monkeypatch.setattr(instagram, "call", call)
+    name, rows = instagram.numbers()
+    assert (rows[0]["title"], rows[0]["like_count"], rows[0]["views"]) == ("Title", 2, None) and set(seen) == {"GET"}

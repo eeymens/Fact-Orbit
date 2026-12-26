@@ -274,6 +274,15 @@ def cmd_ig_try(_=None):
     return _tell(True, f"Instagram bağlantısı çalışıyor: @{name} hesabı {ep['id']} videosunu kabul etti. Hiçbir şey paylaşılmadı.")
 
 
+def cmd_ig_numbers(_=None):
+    from . import instagram
+    name, rows = instagram.numbers()
+    print(f"@{name}: {len(rows)} paylaşım")
+    for r in rows:
+        print(f"{r['timestamp']} | {r['title']} | {r['permalink']} | izlenme {r['views']} | beğeni {r['like_count']} | yorum {r['comments_count']}")
+    return 0
+
+
 def cmd_ig(_=None):
     from . import instagram, release
     instagram.guard()
@@ -306,7 +315,7 @@ def cmd_draft(key=None):
 
 def main(argv):
     cmd = {"check": cmd_check, "verify": cmd_verify, "stamp": cmd_stamp, "render": cmd_render, "dub": cmd_dub, "draft": cmd_draft, "ready": cmd_ready, "post": cmd_post,
-           "try-upload": cmd_try, "instagram": cmd_ig, "try-instagram": cmd_ig_try, "instagram-ready": cmd_ig_ready, "instagram-wait": cmd_ig_wait,
+           "try-upload": cmd_try, "instagram": cmd_ig, "try-instagram": cmd_ig_try, "instagram-ready": cmd_ig_ready, "instagram-wait": cmd_ig_wait, "instagram-numbers": cmd_ig_numbers,
            "instagram-renew": cmd_ig_renew, "release-ready": cmd_release_ready, "release": cmd_release, "tiktok-pack": cmd_tt_pack}
     if not argv or argv[0] not in cmd:
         print(__doc__)
