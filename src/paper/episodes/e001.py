@@ -48,8 +48,8 @@ def plain(c,t,k,day,n,sign=False,num=None):
     for i,(x,w) in enumerate(((170,'W'),(910,'E'))):
         g=pop((t-at('west')+.1)/.3) if sign and i==0 else 1. if not sign or i==1 else 0; M=mat(x,1640,1.+.12*(sign and i==0 and g>0),.0); put(c,np.array([(-13,0),(13,0),(12,-230),(-12,-230)],float),M,'#5E3A2A',1.4,i+20,50); put(c,np.array([(-96,-350),(92,-356),(98,-190),(-92,-186)],float),M,'#FFD23F' if i==0 and sign else '#F3E2C6',1.8,i+22,50); c.save(); c.concat(M); text(c,w,0,-212,150,'#6B2417',k,i+3); c.restore()
 def again(c,t,k):
-    s=at('sunrise')-.2; n=at('117')-.1; u=t-sp(3); day=clamp((t-sp(3)+.1)/(n+.3-sp(3)))*1.35; d=day if day<=1 else day-1.08; plain(c,t,k,lerp(.30,1.05,clamp(day)) if day<1 else max(0.,(day-1)*.9),0)
-    v=int(117*clamp((t-s)/(n+.5-s))); g=pop((t-s)/.3)
+    s=at('sunrise')-.2; n=at('117')-.1; p=lerp(.15,1,clamp((t-sp(3))/(n+.25-sp(3))))+.10*sm(t,n+.25,sp(4)); plain(c,t,k,p*2 if p<.5 else 1.2 if p<1 else (p-1)*2+.03,0)   # p: one sunrise to the next
+    v=min(117,int(117*p)); g=pop((t-s)/.3)
     if t>s: M=mat(540,1010,g,-.04); put(c,np.array([(-190,-150),(186,-156),(194,146),(-186,150)],float),M,'#FFF6E4',2.4,30,60); put(c,np.array([(-190,-150),(186,-156),(188,-88),(-188,-84)],float),M,'#D9483B',.5,31,60); c.save(); c.concat(M); text(c,'EARTH DAY',0,-104,46,'#FFF6E4',k,3); text(c,str(max(1,v)),0,92,164,'#3A2A3A',k,v+3); c.restore()
 def cal(c,t,k):
     s=at('shorter')-.1; q=at('calendar')-.2; two=at('squares')-.35; backdrop(c,'#F2D9A0'); put(c,ell(540,1180,640,640),I,'#F7E4B6',1.1,3,80)
