@@ -31,7 +31,10 @@ def aus(cx,cy,w):
     f=lambda a: np.stack([cx+(a[:,0]-133.6)*w/40, cy-(a[:,1]+25)*w/40*1.12],1)
     return f(AUS),f(TAS)
 # ---- cubes: when each lands, where, and its size
-CUBES=[(.30,252,0),(1.52,84,0),(2.32,160,1)]
+CUBES=[(9,252,0),(9,84,0),(9,160,1)]
+def aim():
+    """the first cube lands on the word it belongs to"""
+    CUBES[:]=[(at('cubes')+.12,252,0),(at('word')+.02,84,0),(at('poops',1)+.10,160,1)]
 def cube_at(t,i,ground,size,x0,y0):
     """None before it leaves; else centre x, bottom y, turn, squash"""
     land,x,row=CUBES[i]; go=land-.34
@@ -55,8 +58,8 @@ def cube(c,x,yb,a,sq,s,seed,k):
         px,py,an=r.uniform(-s*.4,s*.4),r.uniform(-s*.9,-s*.1),r.uniform(0,3); q=np.array([(0,0),(16,2),(17,6),(1,5)])*r.uniform(.7,1.3)
         P=path(xf(q,1,rot=an,to=(px,py))); P.transform(M); piece(c,P,'#A9824F',.18,edge=False)
 def shotA(c,t,k):
-    j=np.random.default_rng(900+k); ph=t*.9
-    z=1.0+.05*sm(t,0,sp(1)); c.save(); c.translate(W/2,1000); c.scale(z,z); c.translate(-W/2,-1000)
+    aim(); j=np.random.default_rng(900+k); ph=t*.9
+    z=1.0+.05*sm(t,0,sp(2)); c.save(); c.translate(W/2,1000); c.scale(z,z); c.translate(-W/2,-1000)
     c.drawImage(tex('#F0B45C'),0,0); c.drawImageRect(tex('#F0B45C'),skia.Rect.MakeXYWH(-60,-60,W+120,H+120),skia.SamplingOptions())
     put(c,ell(770,560,330,330),skia.Matrix(),'#E8703A',1.6,4,60)
     for i,(x,y,w) in enumerate(((150,300,300),(820,200,240))):
@@ -99,7 +102,7 @@ def shotA(c,t,k):
     for i,(x,s2) in enumerate(((70,150),(955,190),(610,120))): grass(c,x,G+165+i*14,s2,i+50,k,['#E6B04A','#C98A2E','#F0C76A'])
     c.restore()
 def shotB(c,t,k):
-    u=t-sp(1); j=np.random.default_rng(300+k); z=1.10-.07*sm(u,0,.5)+.02*u
+    u=t-sp(2); j=np.random.default_rng(300+k); z=1.10-.07*sm(u,0,.5)+.02*u
     c.save(); c.translate(W/2,960); c.scale(z,z); c.translate(-W/2,-960)
     c.drawImageRect(tex('#2F7F86'),skia.Rect.MakeXYWH(-90,-90,W+180,H+180),skia.SamplingOptions())
     grow=1.; A,B=aus(540,900,1180); 
@@ -173,7 +176,7 @@ def outfront(c,k):
     for i,(x,s2) in enumerate(((70,150),(955,190),(610,120))): grass(c,x,1495+i*14,s2,i+50,k,['#E6B04A','#C98A2E','#F0C76A'])
 def count(c,t,k):
     """a hundred of them, and somebody behind the wall"""
-    u=t-sp(2); full=at('day',0)-sp(2); cam(c,1.0+.05*sm(u,0,2.5),540,980)
+    u=t-sp(3); full=at('day',0)-sp(3); cam(c,1.0+.05*sm(u,0,2.5),540,980)
     sky(c,'#2F7F86'); put(c,ell(540,1000,560,560),I,'#3E979A',1.2,9,70)
     rise=pop((u-1.45)/.35)*450 if u>1.45 else 0
     if rise>0:                                          # the wombat looks over the top
@@ -197,7 +200,7 @@ def count(c,t,k):
         c.save(); c.translate(X+jit.normal(0,.35),y); c.rotate(a); c.drawImage(sprite(v),-105,-180); c.restore()
 def inside(c,t,k):
     """a flap in the coat opens on a coil of gut"""
-    u=t-sp(3); o=sm(u,.35,.85); z=1.10+.24*sm(u,.1,1.5); cam(c,z,540+35*sm(u,0,1),1050)
+    u=t-sp(4); o=sm(u,.35,.85); z=1.10+.24*sm(u,.1,1.5); cam(c,z,540+35*sm(u,0,1),1050)
     c.drawImageRect(tex('#3D3557'),skia.Rect.MakeXYWH(-160,-160,W+320,H+320),skia.SamplingOptions()); put(c,ell(520,1040,600,600),I,'#4B4270',1.2,9,70); put(c,ell(500,1050,430,430),I,'#5B5085',1.2,10,60)
     ground(c,k,1360,[(0,'#2C2743',7),(190,'#231E37',6)],35)
     cx,cy,rx,ry=430,300,190,150
@@ -230,13 +233,13 @@ def inside(c,t,k):
     wombat(c,540,1390,1.02,k,nod=-.06*sm(u,.4,.7),look=look,shut=.95<u<1.05,front=door,ear=.1*math.sin(u*9)*(u<.6),look_y=8 if u>.4 else 2)
 def ring(t):
     """shape of what is in the pipe: 0 round, 1 square; and how hard each wall presses"""
-    a,b=sp(4),sp(6); sq=at('squeeze'); co=at('corners',1)
+    a,b=sp(5),sp(7); sq=at('squeeze'); co=at('corners',1)
     beats=[a+.5,a+1.15,a+1.9,a+2.6,sq,sq+.5,sq+1.0,sq+1.5,co]
     fast=sum(math.exp(-((t-x-.05)/.07)**2)+.55*math.exp(-max(0,t-x-.05)*7)*(t>x+.05) for x in beats); slow=sum(math.exp(-((t-x-.24)/.15)**2) for x in beats)
     return sm(t,sq,sq+1.2)*.26+.74*pop((t-co)/.25)*(t>co),min(1,fast),min(1,slow)
 def gut(c,t,k):
     """looking down the pipe"""
-    u=t-sp(4); m,fa,sl=ring(t); j=np.random.default_rng(k); co=at('corners',1); z=.98+.05*sm(u,0,2.8)-.04*sm(t,sp(5)-.05,sp(5)+.35)+.17*sm(t,co-.05,co+.2)
+    u=t-sp(5); m,fa,sl=ring(t); j=np.random.default_rng(k); co=at('corners',1); z=.98+.05*sm(u,0,2.8)-.04*sm(t,sp(6)-.05,sp(6)+.35)+.17*sm(t,co-.05,co+.2)
     c.translate(0,60); cam(c,z,540,960,rot=-1.5+1.2*math.sin(u*.6)); sky(c,'#7A2436')
     for i,(r,col) in enumerate(((820,'#8E2F42'),(690,'#A33C4C'))): put(c,polar(540,1090,lambda a:r+26*math.sin(a*9+i+t*1.2)),I,col,1.3,i,50)
     p=2+m*7
@@ -263,8 +266,8 @@ def gut(c,t,k):
         a,d=r.uniform(0,math.tau),r.uniform(.1,.85); X=540+math.cos(a)*d*R(a,225); Y=1090+math.sin(a)*d*R(a,225); put(c,xf(np.array([(0,0),(26,3),(27,9),(1,8)]),r.uniform(.7,1.4),rot=r.uniform(0,3),to=(X,Y)),I,['#A9824F','#8A623C'][i%2],.25,i,30)
     # what presses: arrows cut from cream paper
     ar=np.array([(-60,-22),(4,-22),(4,-52),(66,0),(4,52),(4,22),(-60,22)],float)
-    if sp(5)-.1<t<co+.06:
-        g=pop((t-sp(5)+.1)/.25)*sm(co+.1-t,0,.2)
+    if sp(6)-.1<t<co+.06:
+        g=pop((t-sp(6)+.1)/.25)*sm(co+.1-t,0,.2)
         for a in (0,math.pi): put(c,xf(ar,g*1.05,rot=a+math.pi,to=(540+math.cos(a)*(455-70*fa),1090)),I,'#FFD23F',1.6,int(a)+3,30)
         for a in (math.pi/2,-math.pi/2): put(c,xf(ar,g*1.05,rot=a+math.pi,to=(540,1090+math.sin(a)*(455-70*sl))),I,'#FFF6E4',1.6,int(a)+6,30)
     if hot:
@@ -275,14 +278,14 @@ def gut(c,t,k):
     # tags on strings
     def tag(txt,w0,x,y,col,ink,pt,rot):
         g=pop((t-w0+.05)/.22)
-        if t<w0-.05 or t>sp(5)-.1: return
+        if t<w0-.05 or t>sp(6)-.1: return
         s=np.array([(x,y),pt],float); d=s[1]-s[0]; n=np.array([-d[1],d[0]])/np.hypot(*d)*2.5; put(c,np.vstack([s+n,(s-n)[::-1]]),I,'#FFF6E4',.6,3,60)
         c.save(); c.translate(x,y); c.rotate(rot+math.sin(t*5)*1.2); c.scale(g,g); f=skia.Font(skia.Typeface.MakeFromFile(F+'LilitaOne-Regular.ttf'),84); wd=f.measureText(txt)/2+46
         put(c,np.array([(-wd,-62),(wd-26,-66),(wd,-34),(wd-2,60),(-wd+4,64)],float),I,col,1.8,len(txt),60); letters(c,txt,-6,30,84,[ink],len(txt),k); c.restore()
     tag('STIFF',at('stiff'),250,700,'#FFD23F','#6B2417',(262,950),-5); tag('STRETCHY',at('stretchy'),715,1500,'#FFF6E4','#B3404D',(600,1385),3)
 def long(c,t,k):
     """all of it, unrolled"""
-    u=t-sp(6); z=1.9-.92*sm(u,.0,1.0)-.02*u; cam(c,z,lerp(300,540,sm(u,0,1.)),lerp(760,960,sm(u,0,1.)))
+    u=t-sp(7); z=1.9-.92*sm(u,.0,1.0)-.02*u; cam(c,z,lerp(300,540,sm(u,0,1.)),lerp(760,960,sm(u,0,1.)))
     c.drawImageRect(tex('#F3C9A5'),skia.Rect.MakeXYWH(-200,-200,W+400,H+400),skia.SamplingOptions())
     ys=[610,820,1030,1240,1450]; pts=[]
     for i,y in enumerate(ys):
@@ -318,7 +321,7 @@ def rock(c):
     for q,col,sd in (([(60,1424),(230,1376),(556,1390),(600,1500),(330,1560),(110,1530)],'#8A7BA3',4),([(556,1390),(758,1424),(900,1506),(780,1600),(600,1500)],'#7A6C94',5),([(110,1530),(330,1560),(300,2400),(-100,2400),(-50,1570)],'#5E5178',6),([(330,1560),(600,1500),(780,1600),(720,2400),(300,2400)],'#6A5C84',7)): put(c,np.array(q,float),I,col,.5,sd,80)
 def turf(c,t,k):
     """its rock, its cubes"""
-    u=t-sp(7); cam(c,1.0+.06*u/2.2,540,1200); dusk(c,k,t); 
+    u=t-sp(8); cam(c,1.0+.06*u/2.2,540,1200); dusk(c,k,t); 
     w=sm(u,0,1.15); x=lerp(-420,450,w); put_c=at('territory')-.15
     ph=x/42. if w<1 else None; e=math.exp(-((t-put_c+.3)/.13)**2)
     rock(c)
@@ -329,7 +332,7 @@ def turf(c,t,k):
                 qx=np.linspace(0,1,14); g=sm(kk,.05+i*.08,.5+i*.08); yy=1290-qx*170*g; xx=108+i*46+16*np.sin(qx*8+t*7+i); Q=np.vstack([np.stack([xx-7*(1-qx)-1,yy],1),np.stack([xx+7*(1-qx)+1,yy],1)[::-1]]); put(c,Q,I,'#B9D36B',.8,i,18)
     wombat(c,x+100,1404+10*w,.66,k,sd=3,e=e,walk=ph,nod=-.05-.1*e,look=6 if t<put_c else -8,shut=e>.6,ear=.12*math.sin(t*8)*(ph is None),fur=NIGHT,hfur=NIGHT)
 def roll(c,t,k):
-    u=t-sp(8); cam(c,1.42-.05*u/3,650,1300); dusk(c,k,t,990,1070,125); rock(c)
+    u=t-sp(9); cam(c,1.42-.05*u/3,650,1300); dusk(c,k,t,990,1070,125); rock(c)
     tb=at('ball'); tr=at('rolls'); tc=at('cube',0)
     # the cube drops first and does nothing at all
     if t>tc-.3:
@@ -357,7 +360,7 @@ def snail(c,M):
     for x in (146,176): put(c,np.array([(x-4,-44),(x+4,-44),(x+16,-104),(x+8,-106)],float),M,'#C9B45A',.6,2,40); put(c,ell(x+12,-108,11,11),M,'#1B110E',.4,3,7)
     for r_,col in ((112,'#B5523C'),(84,'#E79B63'),(56,'#B5523C'),(28,'#E79B63')): put(c,ell(-30+(112-r_)*.12,-20+(112-r_)*.2,r_,r_*.95),M,col,1.,int(r_),24)
 def ask(c,t,k):
-    u=t-sp(9); left=clock.dur-t; cam(c,1.0+.0*u,540,960); outback(c,t-sp(9),k); 
+    u=t-sp(10); left=clock.dur-t; cam(c,1.0+.0*u,540,960); outback(c,t-sp(10),k); 
     b=[1.0,1.12,1.0]; ups=[(at('strange')-.05,165,1200,flamingo,-4),(at('animal',1)-.05,500,810,narwhal,3),(at('next')-.05,690,1320,snail,5)]
     G=1330
     wombat(c,128*1+500*.93,G,.93,k,nod=.03*math.sin(t*5)-.10*sm(u,.3,.7)*(left>.35),look=9 if u>.4 and left>.35 else 5,look_y=-7 if u>.4 and left>.35 else 2,shut=1.9<u<2.0,ear=.10*math.sin(t*9))
@@ -367,16 +370,34 @@ def ask(c,t,k):
         yy=lerp(2250,y,h); a=ro+3.5*math.sin(t*6+i*2); M=skia.Matrix(); M.preTranslate(x,2000); M.preRotate(a*.5); M.preTranslate(0,yy-2000)
         put(c,np.array([(-9,40),(9,40),(11,1100),(-11,1100)],float),M,'#C99A5B',1.2,i,200); M.preScale(1.12,1.12); f(c,M)
     outfront(c,k)
-SHOTS=[shotA,shotB,count,inside,gut,gut,long,turf,roll,ask]
+SHOTS=[shotA,shotA,shotB,count,inside,gut,gut,long,turf,roll,ask]
 EP={'voice':'af_bella','speed':1.08,'mood':'playful','seed':201}
-SAY=[("One animal on Earth makes poop shaped like cubes.",.15),("It's the wombat, from Australia.",.2),("It can drop up to 100 cubes a day.",.25),("So where do the corners come from?",.25),("Some parts of its gut are stiff. Others are stretchy.",.1),("They squeeze at different speeds, and that makes the corners.",.35),("It takes about 40,000 squeezes, along 10 meters of gut.",.3),("Why bother? Maybe to mark its territory.",.2),("On a rock, a cube stays put. A ball rolls away.",.45),("Which strange animal is next? Tell me in the comments.",.45)]
-CAP="One animal|on Earth|makes poop|shaped like|*cubes|It's the|*wombat|from|*Australia|It can drop|up to|*100 cubes|a day|So where do|*the corners|come from?|Some parts|of its gut|-are stiff|Others are|-stretchy|They squeeze|*at different speeds|and that|makes the|*corners|It takes about|*40,000|*squeezes|along|*10 meters|of gut|*Why bother?|Maybe to|mark its|*territory|On a rock|a cube|*stays put|A ball|*rolls away|Which|*strange animal|is next?|Tell me|in the|*comments"
-DARK={0,6,9}
-WIPE={3:'#5B5085',6:'#E79B63',7:'#38447A',9:'#C9562E'}
+SAY=[("This animal poops cubes.",.22),("Relax. The word is poops.",.3),("It's the wombat, from Australia.",.2),("It can drop up to 100 cubes a day.",.25),("So where do the corners come from?",.25),("Some parts of its gut are stiff. Others are stretchy.",.1),("They squeeze at different speeds, and that makes the corners.",.35),("It takes about 40,000 squeezes, along 10 meters of gut.",.3),("Why bother? Maybe to mark its territory.",.2),("On a rock, a cube stays put. A ball rolls away.",.45),("Which strange animal is next? Tell me in the comments.",.45)]
+CAP="This animal|-poops|*cubes|Relax.=Relax|-The word is|*poops|It's the|*wombat|from|*Australia|It can drop|up to|*100 cubes|a day|So where do|*the corners|come from?|Some parts|of its gut|-are stiff|Others are|-stretchy|They squeeze|*at different speeds|and that|makes the|*corners|It takes about|*40,000|*squeezes|along|*10 meters|of gut|*Why bother?|Maybe to|mark its|*territory|On a rock|a cube|*stays put|A ball|*rolls away|Which|*strange animal|is next?|Tell me|in the|*comments"
+def word(n):
+    w=[w for w in clock.words if w['word'].lower().strip('.')=='poops'][n]; return w['start'],w['end']
+def bar(c,t,t0,k,seed):
+    """a strip of black paper slapped over a word nobody may read"""
+    g=pop((t-t0)/.12); j=np.random.default_rng(seed*50+k); q=np.array([(-390,-98),(384,-106),(396,92),(-380,104)],float); M=mat(540+j.normal(0,.8),372,1.25-.25*g,math.radians(-2.5)); put(c,q,M,'#1D1A20',3.2,seed,120)
+    for x in (-352,352): put(c,np.array([(x-58,-30),(x+52,-34),(x+58,26),(x-50,32)],float),M,'#EFE0B8',.4,seed+int(x>0)+1,40)          # tape
+def OVER(c,t,k):
+    """drawn on top of the letters"""
+    a,b=word(0); r,_=word(1)
+    if a-.04<=t<at('cubes')-.03: bar(c,t,a-.04,k,3)
+    t0=at('the')-.05
+    if t0<=t<r+.5:
+        u=sm(t,r-.02,r+.34); c.save(); c.translate(1250*u,-120*math.sin(u*3.1)+260*u); c.rotate(-24*u,540,372); bar(c,t,t0,k,4); c.restore()
+def VOICE(v,sr):
+    """the beep: a soft 1 kHz tone in place of the word"""
+    a,b=word(0); i,j=int((a-.02)*sr),int((b+.01)*sr); n=j-i; e=np.minimum(1,np.minimum(np.arange(n),np.arange(n)[::-1])/(sr*.008)); lv=float(np.sqrt(np.mean(v[np.abs(v)>.02]**2)))
+    v=v.copy(); v[i:j]=(np.sin(2*np.pi*1000*np.arange(n)/sr)*e*lv*.85).astype(v.dtype); return v
+DARK={0,1,7,10}
+WIPE={4:'#5B5085',7:'#E79B63',8:'#38447A',10:'#C9562E'}
 def SOUND():
+    aim()
     co=at('corners',1); sq=at('squeeze'); m10=at('10'); tc=at('cube',0); tr=at('rolls'); tb=at('ball')
-    h=[(l-.01,'thud',.9) for l,_,_ in CUBES]+[(sp(1)-.03,'paper',.8),(sp(2)-.03,'swish',.5)]
-    h+=[(sp(2)+.12+1.35*(n/100)**.8,'thud',.16) for n in range(0,100,5)]+[(sp(2)+1.5,'pop',.5),(sp(3)+.42,'paper',.9),(sp(3)+.7,'squish',.5)]
-    h+=[(sp(4)+a,'squish',.35) for a in (.5,1.15,1.9)]+[(at('stiff')-.05,'pop',.6),(at('stretchy')-.05,'pop',.6)]+[(sq+a,'squish',.5) for a in (0,.5,1.)]+[(co,'stamp',.8),(co+.03,'ding',.25)]
+    h=[(l-.01,'thud',.9) for l,_,_ in CUBES]+[(at('the')-.05,'paper',.6),(word(1)[0]-.02,'swish',.8)]+[(sp(2)-.03,'paper',.8),(sp(3)-.03,'swish',.5)]
+    h+=[(sp(3)+.12+1.35*(n/100)**.8,'thud',.16) for n in range(0,100,5)]+[(sp(3)+1.5,'pop',.5),(sp(4)+.42,'paper',.9),(sp(4)+.7,'squish',.5)]
+    h+=[(sp(5)+a,'squish',.35) for a in (.5,1.15,1.9)]+[(at('stiff')-.05,'pop',.6),(at('stretchy')-.05,'pop',.6)]+[(sq+a,'squish',.5) for a in (0,.5,1.)]+[(co,'stamp',.8),(co+.03,'ding',.25)]
     h+=[(at('40,000'),'ratchet',.35),(m10-.1,'ratchet',.4),(m10+.55,'tick',.6),(at('territory')-.14,'thud',.9),(tc,'thud',1.),(tb,'thud',.6),(tr,'roll',.55)]
     return h+[(at(w,n)-.05,'pop',.55) for w,n in (('strange',0),('animal',1),('next',0))]+[(clock.dur-.4,'swish',.4)]
