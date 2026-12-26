@@ -20,7 +20,7 @@ def test_every_release_is_complete_and_has_its_own_day():
 
 
 def test_only_approved_ones_in_time_are_uploaded(monkeypatch):
-    a, b, c, d = [dict(r) for r in ALL[:4]]
+    a, b, c, d = [{k: v for k, v in r.items() if k != "youtube_id"} for r in ALL[:4]]     # the real ones may already be up
     now = datetime.fromisoformat(a["publish_at"]) + timedelta(hours=1)
     a["approved"] = b["approved"] = d["approved"] = True
     c["approved"] = False
@@ -41,3 +41,14 @@ def test_instagram_takes_only_public_releases(monkeypatch):
     assert instagram.due([r], at + timedelta(minutes=1)) == r
     assert instagram.due([r], at - timedelta(minutes=1)) is None
     assert instagram.due([{**r, "instagram_id": "y"}], datetime.now(timezone.utc) + timedelta(days=99)) is None
+
+
+def test_a_run_that_starts_early_waits_for_the_days_video():
+    r = {**ALL[0], "youtube_id": "x"}
+    at = datetime.fromisoformat(r["publish_at"])
+    wait = lambda **ago: instagram.seconds_to_wait([r], at - timedelta(**ago))
+    assert wait(hours=1) == 105 * 60 + 5
+    assert wait(minutes=-10) == 35 * 60 + 5                              # public, but not yet 45 minutes
+    assert wait(minutes=-50) == 0                                        # due now
+    assert wait(hours=9) == 0                                            # too far for this run
+    assert instagram.seconds_to_wait([{**r, "instagram_id": "y"}], at - timedelta(hours=1)) == 0

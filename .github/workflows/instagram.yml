@@ -6,7 +6,10 @@ name: Instagram
 # "Run workflow" makes a trial by default: Instagram checks the video, nothing is published.
 on:
   schedule:
+    # GitHub starts these two to eight hours late. An early one waits in "ready" until 45 minutes after the day's video.
     - cron: "41 6 * * *"
+    - cron: "11 11 * * *"
+    - cron: "11 14 * * *"
     - cron: "41 18 * * *"
     - cron: "41 23 * * *"
   workflow_dispatch:
@@ -66,7 +69,7 @@ jobs:
   ready:
     if: github.event_name == 'schedule' || !inputs.trial
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 330
     outputs:
       go: ${{ steps.ask.outputs.go }}
     steps:
@@ -74,6 +77,9 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
       - run: pip install -q requests cryptography
+      - if: github.event_name == 'schedule'
+        run: python3 -m src.main instagram-wait
+      - run: git pull -q                    # the wait can be long, so read releases/ again
       - id: ask
         run: python3 -m src.main instagram-ready
 
