@@ -4,7 +4,8 @@ import pytest
 
 from src import config, instagram, release, youtube
 
-ALL = [r for _, r in release.every()]
+PAST = ("youtube_id", "instagram_id", "instagram_at")                          # the real ones go up one by one, the rules must not notice
+ALL = [{k: v for k, v in r.items() if k not in PAST} for _, r in release.every()]
 
 
 def test_every_release_is_complete_and_has_its_own_day():
@@ -20,7 +21,7 @@ def test_every_release_is_complete_and_has_its_own_day():
 
 
 def test_only_approved_ones_in_time_are_uploaded(monkeypatch):
-    a, b, c, d = [{k: v for k, v in r.items() if k != "youtube_id"} for r in ALL[:4]]     # the real ones may already be up
+    a, b, c, d = [dict(r) for r in ALL[:4]]
     now = datetime.fromisoformat(a["publish_at"]) + timedelta(hours=1)
     a["approved"] = b["approved"] = d["approved"] = True
     c["approved"] = False
