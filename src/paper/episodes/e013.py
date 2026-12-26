@@ -67,7 +67,7 @@ def balloon(c,x,y,s,col,t,k,sd=0,fc=True,look=(0,0),mouth='smile'):
 def party(c,t,k):
     s=at('star')-.35; f=at('full')-.1; backdrop(c,'#8FCBE8'); put(c,ell(540,1180,640,640),I,'#A5D6EC',1.1,3,80); [balloon(c,x,y+16*math.sin(t*2+i),.62,col,t,k,20+i*8,True,(.3 if x<540 else -.3,0)) for i,(x,y,col) in enumerate(((190,1130,'#57B85A'),(890,1100,'#F2A93A')))]; Y=1130+14*math.sin(t*2.2); balloon(c,540,Y,1.15,'#D9483B',t,k,60,t<f,(0,-.2),'grin')
     if t>f: [he(c,540+92*math.cos(i*math.tau/5+t*1.4)*(i>0),Y-20+100*math.sin(i*math.tau/5+t*1.4)*(i>0),52*pop((t-f-i*.05)/.2)+.1,k,(0,0),'grin',90+i*8) for i in range(5) if t>f+i*.05]
-    if t>s: g=sm(t,s,s+.4); sun(c,870,lerp(300,700,g),120,t,k,(-.6,.5),rays=14,mouth='grin')
+    if t>s: g=sm(t,s,s+.4); sun(c,lerp(1300,870,g),700,120,t,k,(-.6,.5),rays=14,mouth='grin')
 def ask(c,t,k):
     u=t-sp(6); up=sm(clock.dur-t,0,.3); backdrop(c,'#3F2A6B'); put(c,ell(540,1180,620,620),I,'#4F3A7B',1.1,3,80); he(c,540,1300,220,k,(.5*math.sin(u*3),-.4),'smile',60,1.2<u<1.3)
     for i,(w,x,y,lab,col,ink) in enumerate((('Which',220,900,'Au','#F2A93A','#6B2417'),('element',860,900,'O','#E8503F','#FFF6E4'),('next',860,1660,'Ne','#57B85A','#FFF6E4'))):
