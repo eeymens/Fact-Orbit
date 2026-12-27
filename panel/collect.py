@@ -42,14 +42,20 @@ def num(s):
     return int(s) if s.isdigit() else None
 
 
+HEAD = {"Accept-Language": "en-US,en;q=0.9", "User-Agent": "Mozilla/5.0"}
+COOKIE = {"CONSENT": "YES+1", "SOCS": "CAI"}
+SUBS = re.compile(r'"((?:\d[\d.,]*[KMB]?|No)) subscribers?"')
+
+
 def from_page(vid):
     """The public watch page, the way a visitor sees it."""
-    r = requests.get(f"https://www.youtube.com/watch?v={vid}", timeout=30,
-                     headers={"Accept-Language": "en-US,en;q=0.9", "User-Agent": "Mozilla/5.0"}, cookies={"CONSENT": "YES+1", "SOCS": "CAI"})
+    r = requests.get(f"https://www.youtube.com/watch?v={vid}", timeout=30, headers=HEAD, cookies=COOKIE)
     h = r.text
     m = re.search(r'"viewCount":"(\d+)"', h)
     likes = re.search(r"along with ([\d,]+) other (?:people|person)", h)
-    subs = re.search(r'"subscriberCountText":\{[^{}]*?"simpleText":"([^"]+)"', h) or re.search(r'"subscriberCountText":\{.*?"label":"([^"]+)"', h)
+    subs = SUBS.search(h)
+    if not subs and (ch := re.search(r'"channelId":"(UC[\w-]{22})"', h)):
+        subs = SUBS.search(requests.get(f"https://www.youtube.com/channel/{ch.group(1)}", timeout=30, headers=HEAD, cookies=COOKIE).text)
     return {"views": int(m.group(1)) if m else None, "likes": num(likes.group(1)) if likes else None}, (subs.group(1) if subs else None)
 
 
