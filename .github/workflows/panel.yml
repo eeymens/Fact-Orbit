@@ -1,0 +1,47 @@
+name: Panel numbers
+
+# Reads the channel's numbers for the private Sunday panel and leaves them as panel.json on the branch panel-data.
+# Reads only: it uploads, publishes and schedules nothing, and never touches main. No AI model runs here.
+on:
+  schedule:
+    - cron: "41 5,11,17,20 * * *"     # 08:41, 14:41, 20:41, 23:41 Türkiye; GitHub may start it late
+  workflow_dispatch:
+  push:
+    branches: [panel]
+    paths: ["panel/**", ".github/workflows/panel.yml"]
+
+permissions:
+  contents: write        # only for the branch panel-data
+
+concurrency:
+  group: panel-numbers
+  cancel-in-progress: false
+
+jobs:
+  numbers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: pip install -q requests cryptography "google-api-python-client>=2.100" "google-auth>=2.20"
+      - name: Read the numbers
+        run: |
+          git fetch -q --depth 1 origin panel-data && git show FETCH_HEAD:panel.json > /tmp/prev.json || echo "{}" > /tmp/prev.json
+          python -m panel.collect /tmp/panel.json /tmp/prev.json
+      - name: Leave them on panel-data
+        run: |
+          git config user.name "panel-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan panel-tmp
+          git rm -rqf --cached .
+          cp /tmp/panel.json panel.json
+          git add panel.json
+          git commit -qm "Panel numbers $(date -u +%FT%RZ)"
+          git push -qf origin HEAD:refs/heads/panel-data
