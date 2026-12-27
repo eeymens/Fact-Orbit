@@ -135,9 +135,11 @@ def history(prev, yt, ig):
 def keep_last(prev, yt):
     """A page that came back without a number keeps the last one read, marked as older."""
     try:
-        old = {v["id"]: v for v in json.loads(Path(prev).read_text(encoding="utf-8"))["youtube"]["videos"]}
+        last = json.loads(Path(prev).read_text(encoding="utf-8"))["youtube"]
+        old = {v["id"]: v for v in last["videos"]}
     except (TypeError, ValueError, KeyError, OSError):
         return
+    yt["subscribers_text"] = yt["subscribers_text"] or last.get("subscribers_text")
     for v in yt["videos"]:
         for k in ("views", "likes"):
             if v.get(k) is None and old.get(v["id"], {}).get(k) is not None:
