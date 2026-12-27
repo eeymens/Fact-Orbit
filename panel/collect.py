@@ -51,12 +51,15 @@ def from_page(vid):
     """The public watch page, the way a visitor sees it."""
     r = requests.get(f"https://www.youtube.com/watch?v={vid}", timeout=30, headers=HEAD, cookies=COOKIE)
     h = r.text
-    m = re.search(r'"viewCount":"(\d+)"', h)
+    m = re.search(r'"viewCount":"(\d+)"', h) or re.search(r'"(\d[\d,]*) views"', h)
+    if not m:                                        # the Shorts page is built a little differently
+        h += requests.get(f"https://www.youtube.com/shorts/{vid}", timeout=30, headers=HEAD, cookies=COOKIE).text
+        m = re.search(r'"viewCount":"(\d+)"', h) or re.search(r'"(\d[\d,]*) views"', h)
     likes = re.search(r"along with ([\d,]+) other (?:people|person)", h)
     subs = SUBS.search(h)
     if not subs and (ch := re.search(r'"channelId":"(UC[\w-]{22})"', h)):
         subs = SUBS.search(requests.get(f"https://www.youtube.com/channel/{ch.group(1)}", timeout=30, headers=HEAD, cookies=COOKIE).text)
-    return {"views": int(m.group(1)) if m else None, "likes": num(likes.group(1)) if likes else None}, (subs.group(1) if subs else None)
+    return {"views": num(m.group(1)) if m else None, "likes": num(likes.group(1)) if likes else None}, (subs.group(1) if subs else None)
 
 
 def youtube(rows):
@@ -129,9 +132,23 @@ def history(prev, yt, ig):
     return (old + [point])[-120:]
 
 
+def keep_last(prev, yt):
+    """A page that came back without a number keeps the last one read, marked as older."""
+    try:
+        old = {v["id"]: v for v in json.loads(Path(prev).read_text(encoding="utf-8"))["youtube"]["videos"]}
+    except (TypeError, ValueError, KeyError, OSError):
+        return
+    for v in yt["videos"]:
+        for k in ("views", "likes"):
+            if v.get(k) is None and old.get(v["id"], {}).get(k) is not None:
+                v[k], v["older"] = old[v["id"]][k], True
+    yt["ok"] = yt["ok"] or any(v.get("views") is not None for v in yt["videos"])
+
+
 def main(out, prev=None):
     rows = plan()
     yt, ig = youtube(rows), instagram()
+    keep_last(prev, yt)
     data = {"channel": config.CHANNEL_NAME, "read_at": NOW.isoformat(timespec="seconds"), "youtube": yt, "instagram": ig,
             "plan": rows, "history": history(prev, yt, ig)}
     Path(out).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
