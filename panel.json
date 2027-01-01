@@ -1,0 +1,466 @@
+{
+ "channel": "Desk Lamp Sun",
+ "read_at": "2027-01-01T22:53:21+00:00",
+ "youtube": {
+  "ok": true,
+  "source": "page",
+  "subscribers": null,
+  "subscribers_text": "3",
+  "videos": [
+   {
+    "id": "FuB46PlQeZc",
+    "title": "One of its three hearts quits when it swims",
+    "publish_at": "2026-12-26T18:00:00+00:00",
+    "views": 1173,
+    "likes": 10
+   },
+   {
+    "id": "LTVbnqHMZGM",
+    "title": "A banana is a berry. A strawberry is not.",
+    "publish_at": "2026-12-28T18:00:00+00:00",
+    "views": 15,
+    "likes": 1
+   },
+   {
+    "id": "A-zMGPQDClc",
+    "title": "The only animal that poops cubes",
+    "publish_at": "2026-12-31T18:00:00+00:00",
+    "views": 0,
+    "likes": null
+   },
+   {
+    "id": "IURBX7cFEbI",
+    "title": "Every firework color comes from a metal",
+    "publish_at": "2027-01-01T18:00:00+00:00",
+    "views": 2,
+    "likes": null
+   },
+   {
+    "id": "8coOd6gq2m4",
+    "title": "Why every snowflake has six arms",
+    "publish_at": "2026-12-27T18:00:00+00:00",
+    "views": 11,
+    "likes": 2
+   },
+   {
+    "id": "Gg1dvWYyBhw",
+    "title": "This frog freezes solid, then hops away",
+    "publish_at": "2026-12-29T18:00:00+00:00",
+    "views": 0,
+    "likes": null
+   },
+   {
+    "id": "2Tdy1FVPGko",
+    "title": "Saturn is losing its rings",
+    "publish_at": "2026-12-30T18:00:00+00:00",
+    "views": 3,
+    "likes": 1
+   }
+  ],
+  "note": "API okumaya izin vermedi, herkese açık sayfa okundu: <HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/videos?part=statistics&id=FuB46PlQeZc%2CLTVbnqHMZGM%2CA-zMGPQDClc%2CIURBX7cFEbI%2C8coOd"
+ },
+ "instagram": {
+  "ok": true,
+  "account": "desk.lampsun",
+  "followers": 0,
+  "posts": [
+   {
+    "title": "Every firework color comes from a metal",
+    "likes": 1,
+    "comments": 0,
+    "views": null,
+    "at": "2027-01-01T18:52:13+0000",
+    "link": "https://www.instagram.com/reel/DhqfOVRnJB1/"
+   },
+   {
+    "title": "The only animal that poops cubes",
+    "likes": 0,
+    "comments": 0,
+    "views": null,
+    "at": "2026-12-31T18:48:21+0000",
+    "link": "https://www.instagram.com/reel/Dhn55lPhkry/"
+   },
+   {
+    "title": "Saturn is losing its rings",
+    "likes": 1,
+    "comments": 0,
+    "views": null,
+    "at": "2026-12-30T18:47:51+0000",
+    "link": "https://www.instagram.com/reel/DhlVJc_whH4/"
+   },
+   {
+    "title": "This frog freezes solid, then hops away",
+    "likes": 3,
+    "comments": 0,
+    "views": null,
+    "at": "2026-12-29T18:48:11+0000",
+    "link": "https://www.instagram.com/reel/DhiwUskRsRR/"
+   },
+   {
+    "title": "A banana is a berry. A strawberry is not.",
+    "likes": 0,
+    "comments": 0,
+    "views": null,
+    "at": "2026-12-28T18:47:58+0000",
+    "link": "https://www.instagram.com/reel/DhgLk0iSy98/"
+   },
+   {
+    "title": "Why every snowflake has six arms",
+    "likes": 2,
+    "comments": 0,
+    "views": null,
+    "at": "2026-12-27T18:48:33+0000",
+    "link": "https://www.instagram.com/reel/Dhdm1KxntsM/"
+   },
+   {
+    "title": "One of its three hearts quits when it swims",
+    "likes": 1,
+    "comments": 0,
+    "views": null,
+    "at": "2026-12-26T18:48:39+0000",
+    "link": "https://www.instagram.com/reel/DhbCA8-Tjpm/"
+   }
+  ],
+  "note": "İzlenme bu anahtarla okunamıyor (istatistik izni yok)."
+ },
+ "plan": [
+  {
+   "n": "001",
+   "title": "On Venus, the year ends before one spin",
+   "publish_at": "2027-01-04T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "002",
+   "title": "Lightning is not hot. The air is.",
+   "publish_at": "2027-01-12T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "003",
+   "title": "One of its three hearts quits when it swims",
+   "publish_at": "2026-12-26T18:00:00+00:00",
+   "approved": true,
+   "youtube_id": "FuB46PlQeZc",
+   "instagram_id": "18602724124068627"
+  },
+  {
+   "n": "004",
+   "title": "On Mars, the sunset is blue",
+   "publish_at": "2027-01-17T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "005",
+   "title": "A cloud can weigh 500 tons, and it floats",
+   "publish_at": "2027-01-08T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "006",
+   "title": "This animal went to space with no suit",
+   "publish_at": "2027-01-07T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "007",
+   "title": "One teaspoon weighs as much as Everest",
+   "publish_at": "2027-01-15T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "008",
+   "title": "Diamonds are not forever. They burn.",
+   "publish_at": "2027-01-09T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "009",
+   "title": "Without Einstein, your map would be wrong",
+   "publish_at": "2027-01-21T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "010",
+   "title": "A banana is a berry. A strawberry is not.",
+   "publish_at": "2026-12-28T18:00:00+00:00",
+   "approved": true,
+   "youtube_id": "LTVbnqHMZGM",
+   "instagram_id": "18133566830476588"
+  },
+  {
+   "n": "011",
+   "title": "Nobody has ever climbed this volcano",
+   "publish_at": "2027-01-20T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "012",
+   "title": "Two meters of you, hidden in one cell",
+   "publish_at": "2027-01-13T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "013",
+   "title": "Found on the Sun before we found it on Earth",
+   "publish_at": "2027-01-18T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "014",
+   "title": "This light is older than writing",
+   "publish_at": "2027-01-22T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "015",
+   "title": "Text this spacecraft, wait two days",
+   "publish_at": "2027-01-10T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "016",
+   "title": "The only animal that poops cubes",
+   "publish_at": "2026-12-31T18:00:00+00:00",
+   "approved": true,
+   "youtube_id": "A-zMGPQDClc",
+   "instagram_id": "18138192862750433"
+  },
+  {
+   "n": "017",
+   "title": "You've probably never seen a whole rainbow",
+   "publish_at": "2027-01-14T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "018",
+   "title": "The Moon is leaving us, very slowly",
+   "publish_at": "2027-01-19T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "019",
+   "title": "Every firework color comes from a metal",
+   "publish_at": "2027-01-01T18:00:00+00:00",
+   "approved": true,
+   "youtube_id": "IURBX7cFEbI",
+   "instagram_id": "18354791527250552"
+  },
+  {
+   "n": "020",
+   "title": "This shark was alive before the United States",
+   "publish_at": "2027-01-02T18:00:00+00:00",
+   "approved": true,
+   "youtube_id": "EJ7KWQ3dDFs",
+   "instagram_id": null
+  },
+  {
+   "n": "021",
+   "title": "The kilogram lost weight. Seriously.",
+   "publish_at": "2027-01-16T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "022",
+   "title": "This whole forest is one tree",
+   "publish_at": "2027-01-11T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "023",
+   "title": "Why honey can last for thousands of years",
+   "publish_at": "2027-01-05T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  },
+  {
+   "n": "024",
+   "title": "We're closest to the Sun in January. Why is it so cold?",
+   "publish_at": "2027-01-03T18:00:00+00:00",
+   "approved": true,
+   "youtube_id": "uId_VQeZ_Mk",
+   "instagram_id": null
+  },
+  {
+   "n": "025",
+   "title": "Why every snowflake has six arms",
+   "publish_at": "2026-12-27T18:00:00+00:00",
+   "approved": true,
+   "youtube_id": "8coOd6gq2m4",
+   "instagram_id": "18120828749136864"
+  },
+  {
+   "n": "026",
+   "title": "This frog freezes solid, then hops away",
+   "publish_at": "2026-12-29T18:00:00+00:00",
+   "approved": true,
+   "youtube_id": "Gg1dvWYyBhw",
+   "instagram_id": "18359890828270194"
+  },
+  {
+   "n": "027",
+   "title": "Saturn is losing its rings",
+   "publish_at": "2026-12-30T18:00:00+00:00",
+   "approved": true,
+   "youtube_id": "2Tdy1FVPGko",
+   "instagram_id": "17920671510561103"
+  },
+  {
+   "n": "028",
+   "title": "North is running away. To Siberia.",
+   "publish_at": "2027-01-06T18:00:00+00:00",
+   "approved": false,
+   "youtube_id": null,
+   "instagram_id": null
+  }
+ ],
+ "history": [
+  {
+   "t": "2026-12-27T07:08+00:00",
+   "yt_views": 1163,
+   "subs": null,
+   "ig_followers": 0,
+   "ig_likes": 1
+  },
+  {
+   "t": "2026-12-27T07:10+00:00",
+   "yt_views": null,
+   "subs": null,
+   "ig_followers": 0,
+   "ig_likes": 1
+  },
+  {
+   "t": "2026-12-27T07:11+00:00",
+   "yt_views": 1163,
+   "subs": null,
+   "ig_followers": 0,
+   "ig_likes": 1
+  },
+  {
+   "t": "2026-12-27T07:16+00:00",
+   "yt_views": 1163,
+   "subs": null,
+   "ig_followers": 0,
+   "ig_likes": 1
+  },
+  {
+   "t": "2026-12-27T17:30+00:00",
+   "yt_views": 1167,
+   "subs": null,
+   "ig_followers": 0,
+   "ig_likes": 1
+  },
+  {
+   "t": "2026-12-27T21:36+00:00",
+   "yt_views": 1171,
+   "subs": null,
+   "ig_followers": 0,
+   "ig_likes": 2
+  },
+  {
+   "t": "2026-12-28T14:51+00:00",
+   "yt_views": 1177,
+   "subs": null,
+   "ig_followers": 0,
+   "ig_likes": 3
+  },
+  {
+   "t": "2026-12-29T01:16+00:00",
+   "yt_views": 1190,
+   "subs": null,
+   "ig_followers": 0,
+   "ig_likes": 3
+  },
+  {
+   "t": "2026-12-29T13:58+00:00",
+   "yt_views": 1198,
+   "subs": null,
+   "ig_followers": 0,
+   "ig_likes": 3
+  },
+  {
+   "t": "2026-12-29T22:51+00:00",
+   "yt_views": 1200,
+   "subs": null,
+   "ig_followers": 0,
+   "ig_likes": 5
+  },
+  {
+   "t": "2026-12-30T13:11+00:00",
+   "yt_views": 1200,
+   "subs": null,
+   "ig_followers": 0,
+   "ig_likes": 6
+  },
+  {
+   "t": "2026-12-30T22:58+00:00",
+   "yt_views": 1200,
+   "subs": null,
+   "ig_followers": 0,
+   "ig_likes": 6
+  },
+  {
+   "t": "2026-12-31T13:29+00:00",
+   "yt_views": 1201,
+   "subs": null,
+   "ig_followers": 0,
+   "ig_likes": 7
+  },
+  {
+   "t": "2026-12-31T22:51+00:00",
+   "yt_views": 1202,
+   "subs": null,
+   "ig_followers": 0,
+   "ig_likes": 7
+  },
+  {
+   "t": "2027-01-01T13:57+00:00",
+   "yt_views": 1202,
+   "subs": null,
+   "ig_followers": 0,
+   "ig_likes": 7
+  },
+  {
+   "t": "2027-01-01T22:53+00:00",
+   "yt_views": 1204,
+   "subs": null,
+   "ig_followers": 0,
+   "ig_likes": 8
+  }
+ ]
+}
